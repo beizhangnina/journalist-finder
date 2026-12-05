@@ -1,0 +1,883 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>apodex · Journalist Finder</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"><style>
+:root{
+  --paper:#faf8f3;--panel:#fffdf8;--ink:#23262b;--muted:#73706a;--rule:#e4ddcf;
+  --accent:#1e3a5f;--accent-soft:#eef2f7;
+  --tier-a:#2f6b46;--tier-a-bg:#eaf3ed;--tier-b:#9a6a1a;--tier-b-bg:#f6efe1;
+  --serif:"Source Serif 4",Georgia,serif;
+  --display:"Fraunces",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{font-family:var(--serif);max-width:780px;margin:0 auto;padding:0 22px 80px;
+  line-height:1.7;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:2px}
+
+/* Letterhead */
+.letterhead{padding:50px 0 30px;border-bottom:1px solid var(--rule);animation:rise .6s ease both}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:18px;display:flex;align-items:center;gap:11px}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--accent);display:inline-block}
+h1{font-family:var(--display);font-weight:600;font-size:46px;line-height:1.05;letter-spacing:-.015em;margin:0 0 8px}
+.sub{font-family:var(--display);font-weight:400;font-style:italic;font-size:21px;color:var(--muted);margin:0 0 16px;line-height:1.4}
+.report-meta{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
+
+/* Stats */
+.statbar{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule);
+  border:1px solid var(--rule);margin:36px 0 14px;animation:rise .6s .1s ease both}
+.stat{background:var(--panel);padding:16px 14px}
+.stat-num{font-family:var(--display);font-weight:600;font-size:30px;line-height:1;color:var(--accent)}
+.stat-num.a{color:var(--tier-a)}.stat-num.b{color:var(--tier-b)}
+.stat-label{font-family:var(--sans);font-size:11px;color:var(--muted);margin-top:7px}
+
+/* Section heads */
+.sec{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);margin:46px 0 16px;padding-bottom:9px;border-bottom:1px solid var(--rule);font-weight:600}
+
+/* The Brief */
+.brief-lead{font-family:var(--display);font-size:23px;font-weight:400;line-height:1.4;margin:6px 0 14px;letter-spacing:-.01em}
+.brief-body{font-size:15.5px;color:#41454c;margin:0 0 18px}
+.chips-label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:12px;padding:5px 11px;background:var(--accent-soft);color:var(--accent);border-radius:2px}
+.chip.comp{background:#f3eee6;color:#7a5a2a}
+.legend{font-family:var(--sans);font-size:13px;color:var(--muted);margin:18px 0 0;line-height:1.7}
+.legend b{color:var(--ink)}
+
+/* Tables */
+table.media{width:100%;border-collapse:collapse;font-size:14px;border:1px solid var(--rule);margin-bottom:10px}
+table.media th{text-align:left;background:var(--panel);padding:11px 12px;color:var(--muted);font-weight:600;
+  border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+table.media td{padding:10px 12px;border-bottom:1px solid #efe9dc;vertical-align:top}
+table.media tr:last-child td{border-bottom:none}
+table.media .rp{color:var(--muted);font-size:12.5px}
+.mt{font-family:var(--mono);font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:2px;white-space:nowrap}
+.mt-0{background:var(--accent-soft);color:var(--accent)}.mt-1{background:var(--tier-a-bg);color:var(--tier-a)}
+.mt-2{background:#f3eee6;color:#7a5a2a}.mt-3{background:#efeaf3;color:#5a4a7a}.mt-4{background:var(--tier-b-bg);color:var(--tier-b)}
+.mt-9,.mt-5{background:#f0ece3;color:#73706a}
+
+/* Cards */
+.card{background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--rule);
+  padding:22px 24px;margin-bottom:14px;break-inside:avoid}
+.card.A{border-left-color:var(--tier-a)}.card.B{border-left-color:var(--tier-b)}
+.nm{font-family:var(--display);font-size:24px;font-weight:600;letter-spacing:-.01em}
+.tag{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.05em;padding:2px 8px;border-radius:2px;vertical-align:middle;margin-left:9px}
+.tag.A{background:var(--tier-a-bg);color:var(--tier-a)}
+.tag.B{background:var(--tier-b-bg);color:var(--tier-b)}
+.meta{color:var(--muted);font-family:var(--mono);font-size:12.5px;margin:6px 0 12px;letter-spacing:.02em}
+.contact{font-size:13.5px;margin:10px 0;padding:10px 13px;background:var(--accent-soft);border:1px solid #dbe3ec;border-radius:2px}
+.contact .lbl{color:var(--muted);font-family:var(--mono);font-size:11px}
+.src{color:var(--muted);font-family:var(--mono);font-size:10.5px}
+.rationale{font-size:14px;color:#555;font-style:italic;margin:8px 0}
+.angles{margin:12px 0 0;padding-left:0;list-style:none}
+.angles li{background:var(--accent-soft);border-left:2px solid var(--accent);padding:9px 13px;margin:6px 0;font-size:14.5px}
+.angles .ref{display:block;color:var(--muted);font-family:var(--mono);font-size:11.5px;margin-top:4px}
+.arts{font-size:12.5px;color:var(--muted);margin-top:10px}
+.arts a{color:var(--accent)}
+.quotes{font-size:14px;margin:10px 0 0;padding-left:18px;color:#41454c;font-style:italic}
+.pitch{margin:12px 0 0;padding:14px 16px;background:#fbf6ec;border:1px solid #ecdfc4;border-left:2px solid var(--tier-b);border-radius:2px}
+.pitch-h{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tier-b);margin-bottom:8px}
+.pitch-sub{font-size:14px;margin-bottom:7px}
+.pitch-body{font-size:13.5px;color:#41454c;line-height:1.7;white-space:normal}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);
+  font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.03em;line-height:1.9}
+
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:640px){.statbar{grid-template-columns:repeat(2,1fr)}h1{font-size:32px}}
+@media print{
+  body{background:#fff;font-size:11pt;max-width:none}
+  .letterhead,.statbar{animation:none}
+  .card,.pitch,.angles li,.contact{box-shadow:none}
+  .card{break-inside:avoid;border-left-width:3px}
+  a{color:var(--ink)}
+}
+</style></head><body><div class="letterhead">
+<div class="eyebrow">Journalist Finder · Media outreach brief</div>
+<h1>apodex</h1>
+<div class="sub">Apodex — Self-Evolving Heavy-Duty Solver. The hardest problems are heavy-duty and have no existing answer; Apodex does the deep research to find one and checks every step so you can trust the result.</div>
+<div class="report-meta">Prepared 2026-12-05 · 52 journalists · 44 outlets</div>
+</div>
+<div class="statbar">
+<div class="stat"><div class="stat-num ">52</div><div class="stat-label">journalists</div></div>
+<div class="stat"><div class="stat-num a">33</div><div class="stat-label">Tier A · pitch first</div></div>
+<div class="stat"><div class="stat-num b">19</div><div class="stat-label">Tier B · worth a pitch</div></div>
+<div class="stat"><div class="stat-num ">50</div><div class="stat-label">with LinkedIn or X</div></div>
+<div class="stat"><div class="stat-num ">44</div><div class="stat-label">outlets</div></div>
+</div>
+<div class="sec">The Brief</div>
+<div class="brief-lead">Apodex — Self-Evolving Heavy-Duty Solver. The hardest problems are heavy-duty and have no existing answer; Apodex does the deep research to find one and checks every step so you can trust the result.</div>
+<div class="brief-body">A model that thinks, verifies, and rewrites itself — optimized for being right rather than for generating plausible answers. Three pillars: Verified Reasoning (an independent agent audits every step), Causal Discovery (actively engages the external world and seeks evidence instead of guessing), and Self Evolution (continuous self-improvement loops that rewrite its own logic). Built for high-stakes domains where being wrong is not an option: scientific research (biomedical, clinical reasoning, materials science, genomics) and enterprise (finance and risk, legal and compliance, software engineering). The web app (www.apodex.ai) returns verified briefs with step-level reasoning traces and citations, not chat replies.
+</div>
+<div class="chips-label">Themes</div><div class="chips"><span class="chip">verifiable AI</span><span class="chip">heavy-duty solver</span><span class="chip">AI for science</span><span class="chip">self-evolving AI</span><span class="chip">post-training</span><span class="chip">reinforcement learning from verifiable rewards</span><span class="chip">test-time reasoning</span><span class="chip">theorem proving</span><span class="chip">hallucination-free deep research</span><span class="chip">autonomous agents</span></div>
+<div class="chips-label">Competitors</div><div class="chips"><span class="chip comp">OpenAI o3 research</span><span class="chip comp">Gemini thinking</span><span class="chip comp">Kimi k2 thinking</span><span class="chip comp">Claude Opus 4.8 adaptive</span><span class="chip comp">axiommath.ai</span><span class="chip comp">recursive.com</span></div>
+<div class="legend"><b>Tier A</b>: highly relevant, pitch first. <b>Tier B</b>: relevant, worth a pitch. Contacts are LinkedIn and X from real sources only; when none was found the field stays empty.</div>
+<div class="sec">Outlets</div>
+<table class="media"><thead><tr><th>Outlet</th><th>Type</th><th>Journalists</th><th>Tier A</th><th>Who</th></tr></thead><tbody>
+<tr><td><b>nytimes.com</b></td><td><span class="mt mt-0">Tier-1 national</span></td><td>1</td><td>●</td><td class="rp">Kenneth Chang</td></tr>
+<tr><td><b>theguardian.com</b></td><td><span class="mt mt-0">Tier-1 national</span></td><td>1</td><td>●</td><td class="rp">José Olivares</td></tr>
+<tr><td><b>wired.com</b></td><td><span class="mt mt-1">Tech</span></td><td>3</td><td>●</td><td class="rp">Isabella Ward, Will Knight, Lily Hay Newman</td></tr>
+<tr><td><b>techcrunch.com</b></td><td><span class="mt mt-1">Tech</span></td><td>1</td><td>●</td><td class="rp">Aditya Mehta</td></tr>
+<tr><td><b>semafor.com</b></td><td><span class="mt mt-1">Tech</span></td><td>1</td><td>●</td><td class="rp">Brendan Ruberry</td></tr>
+<tr><td><b>startupwiredaily.com</b></td><td><span class="mt mt-1">Tech</span></td><td>1</td><td></td><td class="rp">Priya Shah</td></tr>
+<tr><td><b>nature.com</b></td><td><span class="mt mt-4">Health / science</span></td><td>2</td><td>●</td><td class="rp">Kaia Glickman, Davide Castelvecchi</td></tr>
+<tr><td><b>science.org</b></td><td><span class="mt mt-4">Health / science</span></td><td>1</td><td>●</td><td class="rp">Zack Savitsky</td></tr>
+<tr><td><b>thesequence.substack.com</b></td><td><span class="mt mt-8">Newsletter / blog</span></td><td>1</td><td>●</td><td class="rp">Jesus Rodriguez</td></tr>
+<tr><td><b>stackoverflow.blog</b></td><td><span class="mt mt-8">Newsletter / blog</span></td><td>1</td><td></td><td class="rp">Paolo Montemurro</td></tr>
+<tr><td><b>medium.com</b></td><td><span class="mt mt-8">Newsletter / blog</span></td><td>1</td><td></td><td class="rp">Adnan Masood</td></tr>
+<tr><td><b>scientificamerican.com</b></td><td><span class="mt mt-9">Other</span></td><td>3</td><td>●</td><td class="rp">Anil Ananthaswamy, Clara Moskowitz, Dan Garisto</td></tr>
+<tr><td><b>spectrum.ieee.org</b></td><td><span class="mt mt-9">Other</span></td><td>2</td><td>●</td><td class="rp">Edd Gent, Matthew S. Smith</td></tr>
+<tr><td><b>newscientist.com</b></td><td><span class="mt mt-9">Other</span></td><td>2</td><td>●</td><td class="rp">Karmela Padavic-Callaghan, Matthew Sparkes</td></tr>
+<tr><td><b>hpcwire.com</b></td><td><span class="mt mt-9">Other</span></td><td>2</td><td></td><td class="rp">Ali Azhar, Alex Woodie</td></tr>
+<tr><td><b>newscientist.yesdonations.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Jacob Aron</td></tr>
+<tr><td><b>quantamagazine.org</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Erica Klarreich</td></tr>
+<tr><td><b>CIO</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Maria Korolov</td></tr>
+<tr><td><b>smithsonianmag.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Ellen Wexler</td></tr>
+<tr><td><b>lhc.media</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Les Heures Claires</td></tr>
+<tr><td><b>arstechnica.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Kyle Orland</td></tr>
+<tr><td><b>heise.de</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Tomislav Bezmalinović</td></tr>
+<tr><td><b>theverge.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Robert Hart</td></tr>
+<tr><td><b>the-decoder.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Maximilian Schreiner</td></tr>
+<tr><td><b>technologyreview.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Sudhi Sinha</td></tr>
+<tr><td><b>thenextweb.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Ana Maria Constantin</td></tr>
+<tr><td><b>sciencenews.org</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Emily Conover</td></tr>
+<tr><td><b>theconversation.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Courtney Gibbons</td></tr>
+<tr><td><b>adjacent.media</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Jonathan Greene</td></tr>
+<tr><td><b>newstimes.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Courtney Gibbons</td></tr>
+<tr><td><b>cryptobriefing.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Diego Almada Lopez</td></tr>
+<tr><td><b>huggingface.co</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Kyle Wiggers</td></tr>
+<tr><td><b>gadgetsnow.indiatimes.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Sahil Mohan Gupta</td></tr>
+<tr><td><b>dongascience.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Hyewon Moon</td></tr>
+<tr><td><b>latent.space</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Richard MacManus</td></tr>
+<tr><td><b>en.ilsole24ore.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Luca Tremolada</td></tr>
+<tr><td><b>tbreak.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Abbas Jaffar Ali</td></tr>
+<tr><td><b>tokenpost.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Simon Yoon</td></tr>
+<tr><td><b>theplainsignal.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Zak Novak</td></tr>
+<tr><td><b>thenextgentechinsider.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Hiren Dave</td></tr>
+<tr><td><b>casrai.org</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Gabriel Nieves Castro</td></tr>
+<tr><td><b>magazine.mindplex.ai</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Giulio Prisco</td></tr>
+<tr><td><b>scienmag.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Reid Dalton</td></tr>
+<tr><td><b>nzz.ch</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Marie-Astrid Langer</td></tr>
+</tbody></table>
+<div class="sec">Journalists · 52</div>
+<table class="media jt"><thead><tr><th>Journalist</th><th>Outlet</th><th>Type</th><th>Tier</th><th>Score</th><th>LinkedIn / X</th></tr></thead><tbody>
+<tr><td><b>Isabella Ward</b></td><td>wired.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag A">A</span></td><td>92</td><td class="rp"><span>LinkedIn: i•••</span></td></tr>
+<tr><td><b>Jacob Aron</b></td><td>newscientist.yesdonations.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>92</td><td class="rp"><span>LinkedIn: j•••</span></td></tr>
+<tr><td><b>Anil Ananthaswamy</b></td><td>scientificamerican.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>92</td><td class="rp"><span>LinkedIn: a•••</span> · <span>@a•••</span></td></tr>
+<tr><td><b>Erica Klarreich</b></td><td>quantamagazine.org</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>92</td><td class="rp"><span>@E•••</span></td></tr>
+<tr><td><b>Aditya Mehta</b></td><td>techcrunch.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag A">A</span></td><td>92</td><td class="rp"><span>LinkedIn: a•••</span> · <span>@a•••</span></td></tr>
+<tr><td><b>Maria Korolov</b></td><td>CIO</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>91</td><td class="rp"><span>LinkedIn: m•••</span> · <span>@M•••</span></td></tr>
+<tr><td><b>Kaia Glickman</b></td><td>nature.com</td><td><span class="mt mt-4">Health / science</span></td><td><span class="tag A">A</span></td><td>90</td><td class="rp"><span>LinkedIn: k•••</span></td></tr>
+<tr><td><b>Edd Gent</b></td><td>spectrum.ieee.org</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>90</td><td class="rp"><span>LinkedIn: e•••</span> · <span>@e•••</span></td></tr>
+<tr><td><b>Ellen Wexler</b></td><td>smithsonianmag.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>90</td><td class="rp"><span>LinkedIn: e•••</span> · <span>@E•••</span></td></tr>
+<tr><td><b>Les Heures Claires</b></td><td>lhc.media</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span class="lbl">not found</span></td></tr>
+<tr><td><b>Zack Savitsky</b></td><td>science.org</td><td><span class="mt mt-4">Health / science</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: z•••</span></td></tr>
+<tr><td><b>Davide Castelvecchi</b></td><td>nature.com</td><td><span class="mt mt-4">Health / science</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: d•••</span></td></tr>
+<tr><td><b>Karmela Padavic-Callaghan</b></td><td>newscientist.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: k•••</span></td></tr>
+<tr><td><b>Will Knight</b></td><td>wired.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: w•••</span> · <span>@w•••</span></td></tr>
+<tr><td><b>Kyle Orland</b></td><td>arstechnica.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: k•••</span> · <span>@K•••</span></td></tr>
+<tr><td><b>Kenneth Chang</b></td><td>nytimes.com</td><td><span class="mt mt-0">Tier-1 national</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: k•••</span> · <span>@k•••</span></td></tr>
+<tr><td><b>Tomislav Bezmalinović</b></td><td>heise.de</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span class="lbl">not found</span></td></tr>
+<tr><td><b>Matthew Sparkes</b></td><td>newscientist.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: m•••</span></td></tr>
+<tr><td><b>Brendan Ruberry</b></td><td>semafor.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: b•••</span> · <span>@b•••</span></td></tr>
+<tr><td><b>Clara Moskowitz</b></td><td>scientificamerican.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: c•••</span> · <span>@C•••</span></td></tr>
+<tr><td><b>Robert Hart</b></td><td>theverge.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: t•••</span> · <span>@T•••</span></td></tr>
+<tr><td><b>Matthew S. Smith</b></td><td>spectrum.ieee.org</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: m•••</span> · <span>@M•••</span></td></tr>
+<tr><td><b>Dan Garisto</b></td><td>scientificamerican.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: d•••</span> · <span>@d•••</span></td></tr>
+<tr><td><b>Maximilian Schreiner</b></td><td>the-decoder.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>85</td><td class="rp"><span>LinkedIn: m•••</span></td></tr>
+<tr><td><b>José Olivares</b></td><td>theguardian.com</td><td><span class="mt mt-0">Tier-1 national</span></td><td><span class="tag A">A</span></td><td>85</td><td class="rp"><span>LinkedIn: j•••</span> · <span>@j•••</span></td></tr>
+<tr><td><b>Sudhi Sinha</b></td><td>technologyreview.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>85</td><td class="rp"><span>LinkedIn: s•••</span></td></tr>
+<tr><td><b>Lily Hay Newman</b></td><td>wired.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag A">A</span></td><td>85</td><td class="rp"><span>LinkedIn: l•••</span> · <span>@l•••</span></td></tr>
+<tr><td><b>Jesus Rodriguez</b></td><td>thesequence.substack.com</td><td><span class="mt mt-8">Newsletter / blog</span></td><td><span class="tag A">A</span></td><td>85</td><td class="rp"><span>LinkedIn: j•••</span> · <span>@j•••</span></td></tr>
+<tr><td><b>Ana Maria Constantin</b></td><td>thenextweb.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>82</td><td class="rp"><span>LinkedIn: a•••</span></td></tr>
+<tr><td><b>Emily Conover</b></td><td>sciencenews.org</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>82</td><td class="rp"><span>LinkedIn: e•••</span> · <span>@e•••</span></td></tr>
+<tr><td><b>Courtney Gibbons</b></td><td>theconversation.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>82</td><td class="rp"><span>LinkedIn: c•••</span></td></tr>
+<tr><td><b>Jonathan Greene</b></td><td>adjacent.media</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>82</td><td class="rp"><span>LinkedIn: j•••</span></td></tr>
+<tr><td><b>Courtney Gibbons</b></td><td>newstimes.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>82</td><td class="rp"><span>LinkedIn: c•••</span></td></tr>
+<tr><td><b>Diego Almada Lopez</b></td><td>cryptobriefing.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>88</td><td class="rp"><span>LinkedIn: g•••</span></td></tr>
+<tr><td><b>Kyle Wiggers</b></td><td>huggingface.co</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>88</td><td class="rp"><span>LinkedIn: k•••</span></td></tr>
+<tr><td><b>Sahil Mohan Gupta</b></td><td>gadgetsnow.indiatimes.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>88</td><td class="rp"><span>LinkedIn: s•••</span></td></tr>
+<tr><td><b>Hyewon Moon</b></td><td>dongascience.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>88</td><td class="rp"><span>LinkedIn: h•••</span></td></tr>
+<tr><td><b>Richard MacManus</b></td><td>latent.space</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>88</td><td class="rp"><span>LinkedIn: r•••</span> · <span>@r•••</span></td></tr>
+<tr><td><b>Luca Tremolada</b></td><td>en.ilsole24ore.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>88</td><td class="rp"><span>LinkedIn: l•••</span></td></tr>
+<tr><td><b>Paolo Montemurro</b></td><td>stackoverflow.blog</td><td><span class="mt mt-8">Newsletter / blog</span></td><td><span class="tag B">B</span></td><td>85</td><td class="rp"><span>LinkedIn: p•••</span></td></tr>
+<tr><td><b>Abbas Jaffar Ali</b></td><td>tbreak.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>85</td><td class="rp"><span>LinkedIn: a•••</span> · <span>@a•••</span></td></tr>
+<tr><td><b>Priya Shah</b></td><td>startupwiredaily.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag B">B</span></td><td>84</td><td class="rp"><span>LinkedIn: p•••</span></td></tr>
+<tr><td><b>Simon Yoon</b></td><td>tokenpost.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: s•••</span></td></tr>
+<tr><td><b>Ali Azhar</b></td><td>hpcwire.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: a•••</span></td></tr>
+<tr><td><b>Zak Novak</b></td><td>theplainsignal.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: z•••</span></td></tr>
+<tr><td><b>Hiren Dave</b></td><td>thenextgentechinsider.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: h•••</span> · <span>@h•••</span></td></tr>
+<tr><td><b>Gabriel Nieves Castro</b></td><td>casrai.org</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: g•••</span></td></tr>
+<tr><td><b>Alex Woodie</b></td><td>hpcwire.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: a•••</span> · <span>@a•••</span></td></tr>
+<tr><td><b>Giulio Prisco</b></td><td>magazine.mindplex.ai</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: g•••</span></td></tr>
+<tr><td><b>Adnan Masood</b></td><td>medium.com</td><td><span class="mt mt-8">Newsletter / blog</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: a•••</span> · <span>@a•••</span></td></tr>
+<tr><td><b>Reid Dalton</b></td><td>scienmag.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: r•••</span></td></tr>
+<tr><td><b>Marie-Astrid Langer</b></td><td>nzz.ch</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: m•••</span></td></tr>
+</tbody></table>
+<div class="sec">Tier A · pitch first · 33</div>
+<div class="card A">
+<div class="nm">Isabella Ward<span class="tag A">[A]</span></div>
+<div class="meta">wired.com · score 92 · 2 recent articles · 2026-12-04</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/i•••</span> <span class="src">(Apollo match)</span></div>
+<div class="rationale">Why this tier: WIRED reporter directly covering AI math, verified reasoning, and AI-generated proof reliability — a direct beat match</div>
+<ul class="angles">
+<li>The verification gap she documented: her Dec 4 piece showed AI-generated math proofs littered with errors that humans must audit. Apodex inverts that — an independent auditor agent checks every reasoning step before an answer ships, turning human review from a bottleneck into a design principle. Story hook: what happens to the &#x27;humans fixing AI math&#x27; problem when verification is built into the model, not bolted on after?<span class="ref">↳ ref: AI-Generated Math Is Littered With Problems. Humans Are Trying to Fix It With AI</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<ul class="quotes">
+<li>“In the months since the release, though, it’s become clear that a lot of this AI-generated code doesn’t correspond with the claims in the accompanying natural language papers.” <span class="lbl">(<a href="https://www.wired.com/story/ai-generated-math-problems-humans-fix-it/">2026-12-04</a>)</span></li>
+<li>“Frontier labs claimed to have solved hundreds of major math problems this year in a bid to showcase that their models have the logic and reasoning capabilities to write code.” <span class="lbl">(<a href="https://www.wired.com/story/ai-generated-math-problems-humans-fix-it/">2026-12-04</a>)</span></li>
+<li>“Mathematicians are struggling to decode a 17-million-line solution to their field’s most famous problem, published by an Anthropic researcher on Friday.” <span class="lbl">(<a href="https://www.wired.com/story/ai-solved-maths-most-famous-problem/">2026-11-24</a>)</span></li>
+</ul>
+<div class="arts">Articles the angles reference: <a href="https://www.wired.com/story/ai-generated-math-problems-humans-fix-it/">AI-Generated Math Is Littered With Problems. Humans Are Trying to Fix It With AI</a> · <a href="https://www.wired.com/story/ai-solved-maths-most-famous-problem/">AI Solved Math’s Most Famous Problem. Now Humans Are Struggling to Understand It</a></div>
+<div class="arts">Recent articles: <a href="https://www.wired.com/story/ai-generated-math-problems-humans-fix-it/">AI-Generated Math Is Littered With Problems. Humans Are Tryi</a> · <a href="https://www.wired.com/story/ai-solved-maths-most-famous-problem/">AI Solved Math’s Most Famous Problem. Now Humans Are Struggl</a></div>
+</div>
+<div class="card A">
+<div class="nm">Jacob Aron<span class="tag A">[A]</span></div>
+<div class="meta">newscientist.yesdonations.com · score 92 · 1 recent articles · 2026-12-03</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/j•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: New Scientist reporter/editor writing on recursive self-improvement, squarely on-theme for a self-evolving AI launch</div>
+<ul class="angles">
+<li>Jacob&#x27;s Dec 3 piece asks whether recursive self-improvement is already happening — mostly in theory. Apodex launches as the first shipped product explicitly built on self-evolution loops that rewrite its own logic, turning a speculative question he raised into a concrete, testable commercial reality he can poke at.<span class="ref">↳ ref: What is recursive self-improvement – and is AI already doing it?</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<ul class="quotes">
+<li>“So, has that moment come? Are we at the foothills of the singularity? I don&#x27;t believe so – but I am also not entirely sure we would know if we were.” <span class="lbl">(<a href="https://newscientist.yesdonations.com/article/2602440-what-is-recursive-self-improvement-and-is-ai-already-doing-it/">2026-12-03</a>)</span></li>
+<li>“For the most part, that has been down to the work of human software engineers working at companies like OpenAI, Google and Anthropic, but more recently there has been talk of “recursive self-improvement” (RSI), or AI building AI.” <span class="lbl">(<a href="https://newscientist.yesdonations.com/article/2602440-what-is-recursive-self-improvement-and-is-ai-already-doing-it/">2026-12-03</a>)</span></li>
+<li>“It is striking to hear language that was once the preserve of the Silicon Valley rationalist movement coming from the mouth of the prime minister” <span class="lbl">(<a href="https://newscientist.yesdonations.com/article/2602440-what-is-recursive-self-improvement-and-is-ai-already-doing-it/">2026-12-03</a>)</span></li>
+</ul>
+<div class="arts">Articles the angles reference: <a href="https://newscientist.yesdonations.com/article/2602440-what-is-recursive-self-improvement-and-is-ai-already-doing-it/">What is recursive self-improvement – and is AI already doing it? | New Scientist</a></div>
+<div class="arts">Recent articles: <a href="https://newscientist.yesdonations.com/article/2602440-what-is-recursive-self-improvement-and-is-ai-already-doing-it/">What is recursive self-improvement – and is AI already doing</a></div>
+</div>
+<div class="card A">
+<div class="nm">Anil Ananthaswamy<span class="tag A">[A]</span></div>
+<div class="meta">scientificamerican.com · score 92 · 1 recent articles · 2026-12-01</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/a•••</span> <span class="src">(web search)</span> · <span class="lbl">X:</span> <span>@a•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: Scientific American coverage of OpenAI math breakthroughs maps directly to verified reasoning and AI for science</div>
+<ul class="angles">
+<li>Your Dec. 1 Scientific American piece argued that OpenAI&#x27;s math breakthroughs are promising but &#x27;someday&#x27; — verification of reasoning remains the missing bridge to real-world impact. Apodex makes that &#x27;someday&#x27; today: a heavy-duty solver where an independent agent audits every reasoning step and returns verifiable briefs with citations and step-level traces, not chat replies. The story hook: what happens when theorem-proving-grade verification moves from math benchmarks into biomedical research and financial risk — domains where a plausible-sounding wrong answer is catastrophic?<span class="ref">↳ ref: OpenAI&#x27;s new math breakthrough might yield better AI—someday | Scientific American</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<ul class="quotes">
+<li>“It’s also central to AI itself.” <span class="lbl">(<a href="https://www.scientificamerican.com/article/openais-new-math-breakthrough-might-yield-better-ai-someday/">2026-12-01</a>)</span></li>
+<li>“Hence understanding how those computations scale could, in principle, lead to better, more efficient LLMs.” <span class="lbl">(<a href="https://www.scientificamerican.com/article/openais-new-math-breakthrough-might-yield-better-ai-someday/">2026-12-01</a>)</span></li>
+</ul>
+<div class="arts">Recent articles: <a href="https://www.scientificamerican.com/article/openais-new-math-breakthrough-might-yield-better-ai-someday/">OpenAI’s new math breakthrough might yield better AI—someday</a></div>
+</div>
+<div class="card A">
+<div class="nm">Erica Klarreich<span class="tag A">[A]</span></div>
+<div class="meta">quantamagazine.org · score 92 · 1 recent articles · 2026-11-24</div>
+<div class="contact"><span class="lbl">X:</span> <span>@E•••</span> <span class="src">(from their author page)</span></div>
+<div class="rationale">Why this tier: Quanta Magazine is the leading editorial outlet for math/AI breakthroughs and theorem-proving coverage</div>
+<ul class="angles">
+<li>The trust gap in reasoning models: In your recent Quanta piece &#x27;Transformation&#x27; (2026-11-24), the thread running through the work is that genuine intellectual transformation—whether by humans or machines—requires rigor, not just fluency. Apodex inverts the current race: instead of scaling plausible generation, it treats each reasoning step as a claim to be audited by an independent verifier agent and returns step-level reasoning traces with citations. That&#x27;s a fresh architectural answer to the question your piece raises about when machine &#x27;thinking&#x27; deserves our trust.<span class="ref">↳ ref: Transformation | Quanta Magazine</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<ul class="quotes">
+<li>“As AI companies race to slay mathematical dragons, they seem to be particularly keen to resolve it.” <span class="lbl">(<a href="https://www.quantamagazine.org/updates/transformation/">2026-11-24</a>)</span></li>
+<li>“Last week, OpenAI and Anthropic both announced proofs of a simpler variant of the problem that many experts saw as a prerequisite to resolving P versus NP.” <span class="lbl">(<a href="https://www.quantamagazine.org/updates/transformation/">2026-11-24</a>)</span></li>
+<li>“The answer would have unusually significant practical implications, because lots of important real-world problems are known to be in NP.” <span class="lbl">(<a href="https://www.quantamagazine.org/updates/transformation/">2026-11-24</a>)</span></li>
+</ul>
+<div class="arts">Articles the angles reference: <a href="https://www.quantamagazine.org/updates/transformation/">Transformation | Quanta Magazine</a></div>
+<div class="arts">Recent articles: <a href="https://www.quantamagazine.org/updates/transformation/">Transformation | Quanta Magazine</a></div>
+</div>
+<div class="card A">
+<div class="nm">Aditya Mehta<span class="tag A">[A]</span></div>
+<div class="meta">techcrunch.com · score 92 · 1 recent articles · 2026-11-05</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/a•••</span> <span class="src">(from their author page)</span> · <span class="lbl">X:</span> <span>@a•••</span> <span class="src">(from their author page)</span></div>
+<div class="rationale">Why this tier: TechCrunch reporter covering AI math verification startups (e.g., Axiom) — independent journalist, direct beat match despite writing about a competitor</div>
+<ul class="angles">
+<li>Aditya&#x27;s Axiom Math piece framed AI slop in mathematics as a trust problem. Apodex makes that the whole architecture: an independent verifier agent audits every reasoning step before an answer ships, so the output isn&#x27;t a chat reply but a verified brief with step-level traces and citations. The launch is the natural next chapter of his &#x27;guardrails vs. generation&#x27; story — trust enforced at inference, not bolted on.<span class="ref">↳ ref: Axiom Math wants to keep AI slop out of mathematics | TechCrunch</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<ul class="quotes">
+<li>“Axiom Math is betting math can avoid that fate, not by slowing down, but by standing on firmer ground.” <span class="lbl">(<a href="https://techcrunch.com/2026/11/05/axiom-math-wants-to-keep-ai-slop-out-of-mathematics/">2026-11-05</a>)</span></li>
+<li>“The $1.6 billion startup wants to build a verified foundation that AI agents can rely on to write software and, eventually, do science.” <span class="lbl">(<a href="https://techcrunch.com/2026/11/05/axiom-math-wants-to-keep-ai-slop-out-of-mathematics/">2026-11-05</a>)</span></li>
+<li>“The company’s fleet of AI agents translates the library’s roughly 7,654 pages into about 16 million lines of computer-checked code.” <span class="lbl">(<a href="https://techcrunch.com/2026/11/05/axiom-math-wants-to-keep-ai-slop-out-of-mathematics/">2026-11-05</a>)</span></li>
+</ul>
+<div class="arts">Articles the angles reference: <a href="https://techcrunch.com/2026/11/05/axiom-math-wants-to-keep-ai-slop-out-of-mathematics/">Axiom Math wants to keep AI slop out of mathematics | TechCrunch</a></div>
+<div class="arts">Recent articles: <a href="https://techcrunch.com/2026/11/05/axiom-math-wants-to-keep-ai-slop-out-of-mathematics/">Axiom Math wants to keep AI slop out of mathematics | TechCr</a></div>
+</div>
+<div class="card A">
+<div class="nm">Maria Korolov<span class="tag A">[A]</span></div>
+<div class="meta">CIO · score 91 · 1 recent articles</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/m•••</span> <span class="src">(web search)</span> · <span class="lbl">X:</span> <span>@M•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: CIO.com writer on verifiable AI as a strategic enterprise topic — editorial outlet, strong relevance for enterprise positioning</div>
+<ul class="angles">
+<li>Extend the &#x27;truth problem&#x27; argument: Maria argues verifiable AI is becoming non-negotiable as AI moves into the enterprise. Apodex is a concrete architectural answer — every output is audited step-by-step by an independent verifier agent and shipped as a cited brief, not a chat reply. Her thesis made product: what happens when verifiability is the product, not a feature. Offer her a hands-on walkthrough of the reasoning traces she can inspect herself.<span class="ref">↳ ref: The truth problem: Why verifiable AI is the next strategic ...</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<ul class="quotes">
+<li>“I realised that for all its power, AI built on blind faith is a liability.” <span class="lbl">(<a href="https://www.cio.com/article/4104100/the-truth-problem-why-verifiable-ai-is-the-next-strategic-mandate.html">2025-12-10</a>)</span></li>
+</ul>
+<div class="arts">Articles the angles reference: <a href="https://www.cio.com/article/4104100/the-truth-problem-why-verifiable-ai-is-the-next-strategic-mandate.html">The truth problem: Why verifiable AI is the next strategic ...</a></div>
+<div class="arts">Recent articles: <a href="https://www.cio.com/article/4104100/the-truth-problem-why-verifiable-ai-is-the-next-strategic-mandate.html">The truth problem: Why verifiable AI is the next strategic .</a></div>
+</div>
+<div class="card A">
+<div class="nm">Kaia Glickman<span class="tag A">[A]</span></div>
+<div class="meta">nature.com · score 90 · 2 recent articles · 2026-12-03</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/k•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: Nature reporter explaining Lean-verified AI math and autonomous AI lab agents — ideal for verified reasoning and AI-for-science angles</div>
+<ul class="angles">
+<li>Verification as a product, not a plugin. Glickman&#x27;s Lean guide showed how formal proof systems became the trust layer for AI maths. Apodex extends that logic beyond maths: an independent verifier agent audits every reasoning step of a general-purpose solver, returning briefs with step-level traces and citations. The story: is step-level auditing the Lean moment for AI beyond mathematics — and can it scale outside domains with formal checkers?<span class="ref">↳ ref: What is Lean? A guide to the software verifying AI maths breakthroughs</span></li><li><span class="ref">[+1 more angle in a real run]</span></li>
+</ul>
+
+<ul class="quotes">
+<li>“For more than a decade, a small cadre of mathematicians have worked out of the spotlight to build tools that enable mathematical proofs to be machine-verified.” <span class="lbl">(<a href="https://www.nature.com/articles/d41586-026-03876-5">2026-12-03</a>)</span></li>
+<li>“This process could take years for complex problems, but Lean can verify massive proofs in hours.” <span class="lbl">(<a href="https://www.nature.com/articles/d41586-026-03876-5">2026-12-03</a>)</span></li>
+<li>“Now, a system of artificial-intelligence agents promises to help lab robots do their best work.” <span class="lbl">(<a href="https://www.nature.com/articles/d41586-026-03587-x">2026-11-06</a>)</span></li>
+</ul>
+<div class="arts">Articles the angles reference: <a href="https://www.nature.com/articles/d41586-026-03876-5">What is Lean? A guide to the software verifying AI maths breakthroughs | Nature</a> · <a href="https://www.nature.com/articles/d41586-026-03587-x">These AI agents design your perfect robot-powered lab — and run it for you | Nat</a></div>
+<div class="arts">Recent articles: <a href="https://www.nature.com/articles/d41586-026-03876-5">What is Lean? A guide to the software verifying AI maths bre</a> · <a href="https://www.nature.com/articles/d41586-026-03587-x">These AI agents design your perfect robot-powered lab — and </a></div>
+</div>
+<div class="card A">
+<div class="nm">Edd Gent<span class="tag A">[A]</span></div>
+<div class="meta">spectrum.ieee.org · score 90 · 1 recent articles · 2026-12-01</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/e•••</span> <span class="src">(web search)</span> · <span class="lbl">X:</span> <span>@e•••</span> <span class="src">(from their author page)</span></div>
+<div class="rationale">Why this tier: IEEE Spectrum coverage of formal-logic constraints on AI agents maps directly to verified reasoning and trustworthy agents</div>
+<ul class="angles">
+<li>Edd&#x27;s AWS Greenlight piece showed formal logic being bolted onto AI agents as external guardrails. Apodex inverts that architecture: instead of constraining a generative model after the fact, it builds verification into the core loop — an independent auditor agent checks every reasoning step, and the model rewrites itself based on whether its reasoning survives scrutiny. A launch story about guardrails moving from external constraint to internal constitution.<span class="ref">↳ ref: AWS Greenlight Uses Formal Logic to Constrain AI Agents</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<ul class="quotes">
+<li>“Companies are racing to deploy AI agents in everything from customer service to software engineering, but there’s no reliable way to stop them from misbehaving.” <span class="lbl">(<a href="https://spectrum.ieee.org/aws-greenlight-formal-logic-agents">2026-12-01</a>)</span></li>
+</ul>
+<div class="arts">Articles the angles reference: <a href="https://spectrum.ieee.org/aws-greenlight-formal-logic-agents">AWS Greenlight Uses Formal Logic to Constrain AI Agents - IEEE Spectrum</a></div>
+<div class="arts">Recent articles: <a href="https://spectrum.ieee.org/aws-greenlight-formal-logic-agents">AWS Greenlight Uses Formal Logic to Constrain AI Agents - IE</a></div>
+</div>
+<div class="card A">
+<div class="nm">Ellen Wexler<span class="tag A">[A]</span></div>
+<div class="meta">smithsonianmag.com · score 90 · 1 recent articles · 2026-11-24</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/e•••</span> <span class="src">(from their author page)</span> · <span class="lbl">X:</span> <span>@E•••</span> <span class="src">(from their author page)</span></div>
+<div class="rationale">Why this tier: Smithsonian Magazine writer covering AI-cracked math proofs — independent editorial outlet with strong on-topic relevance</div>
+<ul class="angles">
+<li>A 17-million-line proof is only as good as our ability to verify it. Ellen&#x27;s Riemann piece surfaced the trust problem hiding inside AI mathematics: when no human can read the proof, what makes it &#x27;solved&#x27;? Apodex&#x27;s launch offers the next chapter — a solver where an independent verifier agent audits every reasoning step and returns citations and step-level traces, arguing that verifiability, not raw capability, is the real frontier for AI math and theorem proving.<span class="ref">↳ ref: A.I. Cracked the Riemann Hypothesis, the Most Famous Unsolved Math Problem. The Proof Is 17 Million Lines Long</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<ul class="quotes">
+<li>“An Anthropic researcher has used Claude to produce a proof, but humans may need years to understand how it works” <span class="lbl">(<a href="https://www.smithsonianmag.com/innovation/ai-cracked-the-riemann-hypothesis-the-most-famous-unsolved-math-problem-the-proof-is-17-million-lines-long-180989939/">2026-11-24</a>)</span></li>
+<li>“The new proof features 17 million lines of code. Although many mathematicians feel confident that it will hold up, none of them—including Alpöge—fully grasp how it works.” <span class="lbl">(<a href="https://www.smithsonianmag.com/innovation/ai-cracked-the-riemann-hypothesis-the-most-famous-unsolved-math-problem-the-proof-is-17-million-lines-long-180989939/">2026-11-24</a>)</span></li>
+<li>“Proposed in 1859, the Riemann hypothesis is the most famous unsolved problem in the field of mathematics.” <span class="lbl">(<a href="https://www.smithsonianmag.com/innovation/ai-cracked-the-riemann-hypothesis-the-most-famous-unsolved-math-problem-the-proof-is-17-million-lines-long-180989939/">2026-11-24</a>)</span></li>
+</ul>
+<div class="arts">Articles the angles reference: <a href="https://www.smithsonianmag.com/innovation/ai-cracked-the-riemann-hypothesis-the-most-famous-unsolved-math-problem-the-proof-is-17-million-lines-long-180989939/">A.I. Cracked the Riemann Hypothesis, the Most Famous Unsolved Math Problem. The </a></div>
+<div class="arts">Recent articles: <a href="https://www.smithsonianmag.com/innovation/ai-cracked-the-riemann-hypothesis-the-most-famous-unsolved-math-problem-the-proof-is-17-million-lines-long-180989939/">A.I. Cracked the Riemann Hypothesis, the Most Famous Unsolve</a></div>
+</div>
+<div class="card A">
+<div class="nm">Les Heures Claires<span class="tag A">[A]</span></div>
+<div class="meta">lhc.media · score 88 · 3 recent articles · 2026-11-21</div>
+<div class="contact"><span class="lbl">No LinkedIn or X found. Try the byline on their latest article.</span></div>
+<div class="rationale">Why this tier: Independent AI newsletter closely tracking agentic AI, math reasoning, and benchmarks — direct beat match.</div>
+<ul class="angles">
+<li>Their Nov 21 piece on Thinking Machines compacting agentic ambition assumed the trade-off is capability vs. deployability. Apodex complicates that: a heavy-duty solver that audits every reasoning step with an independent verifier agent, shipping verification as the product itself — not a smaller model, but a different answer to the same trust problem.<span class="ref">↳ ref: Thinking Machines’ agentic ambitions take a more compact form</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<ul class="quotes">
+<li>“verifying a formal argument and verifying that it faithfully translates the mathematical text are two different tasks.” <span class="lbl">(<a href="https://www.lhc.media/en/media/ai-watch/making-ai-work-on-a-math-library-without-losing-the-meaning-of-the-theorems">2026-11-05</a>)</span></li>
+<li>“If a translation adds a hypothesis absent from the original text, the resulting proof may be correct while establishing a narrower result.” <span class="lbl">(<a href="https://www.lhc.media/en/media/ai-watch/making-ai-work-on-a-math-library-without-losing-the-meaning-of-the-theorems">2026-11-05</a>)</span></li>
+<li>“Since the repeated passes reuse the same weights, the model performs 48 layer applications per token without storing 48 different layers.” <span class="lbl">(<a href="https://www.lhc.media/en/media/ai-watch/thinking-machines-agentic-ambitions-take-a-more-compact-form">2026-11-21</a>)</span></li>
+</ul>
+<div class="arts">Articles the angles reference: <a href="https://www.lhc.media/en/media/ai-watch/thinking-machines-agentic-ambitions-take-a-more-compact-form">Thinking Machines’ agentic ambitions take a more compact form • LHC</a> · <a href="https://www.lhc.media/en/media/ai-watch/making-ai-work-on-a-math-library-without-losing-the-meaning-of-the-theorems">Making AI work on a math library without losing the meaning of the theorems • LH</a> · <a href="https://www.lhc.media/en/media/ai-watch/on-terminal-bench-a-slight-lead-claimed-for-ripple-65b">On Terminal-Bench, a slight lead claimed for Ripple-65B • LHC</a></div>
+<div class="arts">Recent articles: <a href="https://www.lhc.media/en/media/ai-watch/thinking-machines-agentic-ambitions-take-a-more-compact-form">Thinking Machines’ agentic ambitions take a more compact for</a> · <a href="https://www.lhc.media/en/media/ai-watch/making-ai-work-on-a-math-library-without-losing-the-meaning-of-the-theorems">Making AI work on a math library without losing the meaning </a> · <a href="https://www.lhc.media/en/media/ai-watch/on-terminal-bench-a-slight-lead-claimed-for-ripple-65b">On Terminal-Bench, a slight lead claimed for Ripple-65B • LH</a></div>
+</div>
+<div class="card A">
+<div class="nm">Zack Savitsky<span class="tag A">[A]</span></div>
+<div class="meta">science.org · score 88 · 2 recent articles · 2026-11-30</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/z•••</span> <span class="src">(Apollo match)</span></div>
+<div class="rationale">Why this tier: Science/AAAS staff covering AI math proofs and AI-for-science — maps directly to Apodex&#x27;s verified reasoning.</div>
+<ul class="angles">
+<li>From &#x27;can humans understand the answer?&#x27; to &#x27;can humans verify it?&#x27; — Savitsky&#x27;s November piece on the Riemann proof wrestled with the interpretability problem of frontier math AI. Apodex inverts the frame: instead of asking whether humans can follow an AI&#x27;s answer, it ships with a second agent that audits every reasoning step, so the question becomes what a proof or brief looks like when verification is machine-native. Fresh angle: verification as a product requirement, not an afterthought.<span class="ref">↳ ref: AI may have solved math&#x27;s greatest mystery. Can humans understand the answer?</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Recent articles: <a href="https://www.science.org/content/article/inside-global-effort-make-sense-ai-s-massive-riemann-proof">Inside the global effort to make sense of AI’s massive Riema</a> · <a href="https://www.science.org/content/article/ai-may-have-solved-math-s-greatest-mystery-can-humans-understand-answer">AI may have solved math’s greatest mystery. Can humans under</a></div>
+</div>
+<div class="card A">
+<div class="nm">Davide Castelvecchi<span class="tag A">[A]</span></div>
+<div class="meta">nature.com · score 88 · 2 recent articles · 2026-11-25</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/d•••</span> <span class="src">(Apollo match)</span></div>
+<div class="rationale">Why this tier: Nature&#x27;s math/AI coverage of the Riemann proofs aligns perfectly with AI-for-science and theorem proving themes.</div>
+<ul class="angles">
+<li>The &#x27;verified proof&#x27; question: your Nov 20 piece on AI and human-written proofs of the Riemann hypothesis raised the problem of trusting machine reasoning. Apodex launches today with a different architecture for exactly that problem — an independent verifier agent audits every reasoning step, and outputs come with step-level traces and citations rather than chat replies. Story hook: can &#x27;verification-native&#x27; AI change what counts as a trustworthy proof in mathematics?<span class="ref">↳ ref: Mathematicians astounded by AI and human-written proofs of iconic Riemann hypothesis</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.nature.com/articles/d41586-026-03812-7">Mathematicians astounded by AI and human-written proofs of iconic Riemann hypoth</a> · <a href="https://www.nature.com/articles/d41586-026-03854-x">What is the Riemann hypothesis? A guide to the famed conjecture that rules prime</a></div>
+<div class="arts">Recent articles: <a href="https://www.nature.com/articles/d41586-026-03854-x">What is the Riemann hypothesis? A guide to the famed conject</a> · <a href="https://www.nature.com/articles/d41586-026-03812-7">Mathematicians astounded by AI and human-written proofs of i</a></div>
+</div>
+<div class="card A">
+<div class="nm">Karmela Padavic-Callaghan<span class="tag A">[A]</span></div>
+<div class="meta">newscientist.com · score 88 · 2 recent articles · 2026-11-20</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/k•••</span> <span class="src">(Apollo match)</span></div>
+<div class="rationale">Why this tier: New Scientist coverage of AI math breakthroughs fits Apodex&#x27;s AI-for-science and verified reasoning angle.</div>
+<ul class="angles">
+<li>Machines that check mathematicians: Padavic-Callaghan just covered the &#x27;holy grail&#x27; Riemann hypothesis proof and the mathematical community&#x27;s amazement — and implicit skepticism — at a monumental result. Apodex launches as the direct answer to that moment: an AI system where an independent agent audits every reasoning step and returns theorem-grade proofs with step-level verification traces. The story: can verified-reasoning AI produce proofs mathematicians would actually trust, and what does the Riemann proof&#x27;s reception tell us about what &#x27;verification&#x27; must mean?<span class="ref">↳ ref: Mathematicians are amazed by ‘holy grail’ proof of Riemann hypothesis</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.newscientist.com/article/2600235-mathematicians-are-amazed-by-holy-grail-proof-of-riemann-hypothesis/">Mathematicians are amazed by ‘holy grail’ proof of Riemann hypothesis | New Scie</a> · <a href="https://www.newscientist.com/article/2600226-what-is-the-riemann-hypothesis-and-why-is-its-solution-so-monumental/">What is the Riemann hypothesis and why is its solution so monumental? | New Scie</a></div>
+<div class="arts">Recent articles: <a href="https://www.newscientist.com/article/2600235-mathematicians-are-amazed-by-holy-grail-proof-of-riemann-hypothesis/">Mathematicians are amazed by ‘holy grail’ proof of Riemann h</a> · <a href="https://www.newscientist.com/article/2600226-what-is-the-riemann-hypothesis-and-why-is-its-solution-so-monumental/">What is the Riemann hypothesis and why is its solution so mo</a></div>
+</div>
+<div class="card A">
+<div class="nm">Will Knight<span class="tag A">[A]</span></div>
+<div class="meta">wired.com · score 88 · 1 recent articles · 2026-12-02</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/w•••</span> <span class="src">(Apollo match)</span> · <span class="lbl">X:</span> <span>@w•••</span> <span class="src">(from their author page)</span></div>
+<div class="rationale">Why this tier: WIRED staff writing directly on AI self-improvement — core beat match for Self Evolution pillar.</div>
+<ul class="angles">
+<li>Knight&#x27;s piece argues AI is &#x27;too lazy to improve itself&#x27; — Apodex is a direct counterpoint: a heavy-duty solver with continuous self-evolution loops that literally rewrites its own logic, built specifically for problems with no existing answer. The story isn&#x27;t &#x27;we achieved AGI&#x27;; it&#x27;s &#x27;here&#x27;s a shipping product whose core bet contradicts the laziness thesis&#x27; — and crucially, it doesn&#x27;t self-improve unsupervised: an independent verifier agent audits every step, addressing exactly the risk concerns his piece raises.<span class="ref">↳ ref: Don&#x27;t Panic: AI Is Still Too Lazy to Improve Itself (For Now) | WIRED</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Recent articles: <a href="https://www.wired.com/story/dont-panic-ai-is-still-too-lazy-to-improve-itself-for-now/">Don’t Panic: AI Is Still Too Lazy to Improve Itself (For Now</a></div>
+</div>
+<div class="card A">
+<div class="nm">Kyle Orland<span class="tag A">[A]</span></div>
+<div class="meta">arstechnica.com · score 88 · 1 recent articles · 2026-11-30</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/k•••</span> <span class="src">(Apollo match)</span> · <span class="lbl">X:</span> <span>@K•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: Ars Technica reporter covering AI self-improvement and safety — directly on-topic for Apodex themes.</div>
+<ul class="angles">
+<li>Kyle covered Anthropic&#x27;s delay of AI training over &#x27;self-improvement&#x27; safety concerns. Apodex launches with self-evolution as its core design principle — but instead of a closed loop, its Self Evolution pillar pairs self-rewriting logic with an independent verifier agent auditing every reasoning step. That&#x27;s a concrete, shipping counterpoint to the &#x27;uncontrolled self-improvement&#x27; framing: a system that improves itself only under continuous third-party-style verification. The story isn&#x27;t &#x27;scary self-improvement&#x27; or &#x27;safe self-improvement&#x27; — it&#x27;s a real product arguing verification is the mechanism that makes self-improvement deployable, with implications for whether labs&#x27; caution is a ceiling or a design problem.<span class="ref">↳ ref: Anthropic delays AI model training to address safety, &#x27;self improvement&#x27; concerns</span></li><li><span class="ref">[+1 more angle in a real run]</span></li>
+</ul>
+
+<div class="arts">Recent articles: <a href="https://arstechnica.com/ai/2026/11/anthropic-delays-ai-model-training-to-address-safety-self-improvement-concerns/">Anthropic delays AI model training to address safety, &quot;self </a></div>
+</div>
+<div class="card A">
+<div class="nm">Kenneth Chang<span class="tag A">[A]</span></div>
+<div class="meta">nytimes.com · score 88 · 1 recent articles · 2026-11-28</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/k•••</span> <span class="src">(web search)</span> · <span class="lbl">X:</span> <span>@k•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: NYT science reporter covering AI&#x27;s impact on mathematics — direct fit for verified reasoning/theorem proving themes.</div>
+<ul class="angles">
+<li>Chang asked whether physics is &#x27;next&#x27; after AI upended math. Apodex is the direct answer: a heavy-duty solver built for problems with no existing answer, where an independent verifier agent audits every reasoning step and the model rewrites its own logic through reinforcement learning from verifiable rewards. Physics-style problems — proof, causal discovery, evidence-gathering against the external world — are exactly what it&#x27;s built for, offering a concrete case study for his &#x27;what&#x27;s next&#x27; question.<span class="ref">↳ ref: A.I. Has Upended Math. Is Physics Next?</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.nytimes.com/2026/11/28/science/ai-math-physics-next.html">A.I. Has Upended Math. Is Physics Next?</a></div>
+<div class="arts">Recent articles: <a href="https://www.nytimes.com/2026/11/28/science/ai-math-physics-next.html">A.I. Has Upended Math. Is Physics Next?</a></div>
+</div>
+<div class="card A">
+<div class="nm">Tomislav Bezmalinović<span class="tag A">[A]</span></div>
+<div class="meta">heise.de · score 88 · 1 recent articles · 2026-11-24</div>
+<div class="contact"><span class="lbl">No LinkedIn or X found. Try the byline on their latest article.</span></div>
+<div class="rationale">Why this tier: Heise reporter covering frontier AI math proofs, directly on-topic for verifiable AI and theorem proving.</div>
+<ul class="angles">
+<li>From proving theorems to verifying the prover: their piece on near-simultaneous VP ≠ VNP proofs showed machine-generated math is now headline-worthy — but left open who audits the proof. Apodex&#x27;s Verified Reasoning pillar (an independent agent auditing every reasoning step) directly answers that question, turning &#x27;we proved it&#x27; into &#x27;here&#x27;s a step-level trace anyone can check.&#x27;<span class="ref">↳ ref: Math race: Anthropic and OpenAI offer near-simultaneous proofs of VP ≠ VNP</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.heise.de/en/news/Math-race-Anthropic-and-OpenAI-offer-near-simultaneous-proofs-of-VP-VNP-11536759.html">Math race: Anthropic and OpenAI offer near-simultaneous proofs of VP ≠ VNP | hei</a></div>
+<div class="arts">Recent articles: <a href="https://www.heise.de/en/news/Math-race-Anthropic-and-OpenAI-offer-near-simultaneous-proofs-of-VP-VNP-11536759.html">Math race: Anthropic and OpenAI offer near-simultaneous proo</a></div>
+</div>
+<div class="card A">
+<div class="nm">Matthew Sparkes<span class="tag A">[A]</span></div>
+<div class="meta">newscientist.com · score 88 · 1 recent articles · 2026-11-24</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/m•••</span> <span class="src">(Apollo match)</span></div>
+<div class="rationale">Why this tier: New Scientist science writer covering AI mathematical breakthroughs — strong fit for AI-for-science and verified reasoning.</div>
+<ul class="angles">
+<li>The &#x27;Earth-shattering&#x27; maths solutions Sparkes covered were judged credible only because humans could verify the proofs. Apodex launches a system where verification is built in: an independent agent audits every reasoning step before an answer is delivered — a structural answer to the trust question his piece raised about frontier maths claims.<span class="ref">↳ ref: Two AI companies reveal &#x27;Earth-shattering&#x27; solutions to major maths problem</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.newscientist.com/article/2600542-two-ai-companies-reveal-earth-shattering-solutions-to-major-maths-problem/">Two AI companies reveal &#x27;Earth-shattering&#x27; solutions to major maths problem | Ne</a></div>
+<div class="arts">Recent articles: <a href="https://www.newscientist.com/article/2600542-two-ai-companies-reveal-earth-shattering-solutions-to-major-maths-problem/">Two AI companies reveal &#x27;Earth-shattering&#x27; solutions to majo</a></div>
+</div>
+<div class="card A">
+<div class="nm">Brendan Ruberry<span class="tag A">[A]</span></div>
+<div class="meta">semafor.com · score 88 · 1 recent articles · 2026-11-22</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/b•••</span> <span class="src">(Apollo match)</span> · <span class="lbl">X:</span> <span>@b•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: Semafor tech reporter covering AI research milestones — independent and directly on-topic.</div>
+<ul class="angles">
+<li>Your piece on Claude helping topple the Riemann problem showed frontier models can land a single celebrated proof. The natural follow-up question: is that repeatable, or a one-off? Apodex is a direct answer — a self-evolving solver built specifically to grind on open, unsolved problems, where an independent verifier agent audits every reasoning step and the model rewrites its own logic between attempts. It reframes &#x27;AI solves famous math&#x27; as &#x27;AI does the unglamorous heavy-duty research reliably, with auditable traces.&#x27;<span class="ref">↳ ref: Claude helps topple Riemann problem | Semafor</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.semafor.com/article/11/22/2026/claude-helps-topple-riemann-problem">Claude helps topple Riemann problem | Semafor</a></div>
+<div class="arts">Recent articles: <a href="https://www.semafor.com/article/11/22/2026/claude-helps-topple-riemann-problem">Claude helps topple Riemann problem | Semafor</a></div>
+</div>
+<div class="card A">
+<div class="nm">Clara Moskowitz<span class="tag A">[A]</span></div>
+<div class="meta">scientificamerican.com · score 88 · 1 recent articles · 2026-11-20</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/c•••</span> <span class="src">(Apollo match)</span> · <span class="lbl">X:</span> <span>@C•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: Scientific American editor covering independent confirmation of AI proofs — ideal for verified reasoning narrative.</div>
+<ul class="angles">
+<li>Clara&#x27;s piece on the independently confirmed AI Riemann hypothesis proof showed that verification — not generation — is the real bottleneck for trusting AI in mathematics. Apodex launches with that exact principle built in as architecture, not afterthought: an independent agent audits every reasoning step before an answer ships. The story: after the community hand-verified one landmark proof, what does it look like when &#x27;independent verification&#x27; is the product itself?<span class="ref">↳ ref: The AI Riemann hypothesis proof is true, independent mathematicians confirm</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/">The AI Riemann hypothesis proof is true, independent mathematicians confirm | Sc</a></div>
+<div class="arts">Recent articles: <a href="https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/">The AI Riemann hypothesis proof is true, independent mathema</a></div>
+</div>
+<div class="card A">
+<div class="nm">Robert Hart<span class="tag A">[A]</span></div>
+<div class="meta">theverge.com · score 88 · 1 recent articles · 2026-11-20</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/t•••</span> <span class="src">(from their author page)</span> · <span class="lbl">X:</span> <span>@T•••</span> <span class="src">(from their author page)</span></div>
+<div class="rationale">Why this tier: The Verge reporter covering frontier AI research claims — independent and directly relevant.</div>
+<ul class="angles">
+<li>His piece on an Anthropic mathematician claiming a Millennium Prize solution with Claude raised the exact tension Apodex was built to resolve: who verifies a frontier-model claim? Apodex&#x27;s launch — an AI where an independent agent audits every reasoning step before an answer ships — is the direct answer to the &#x27;trust me, the model found it&#x27; problem that story surfaced.<span class="ref">↳ ref: Anthropic mathematician claims to have solved prestigious Millennium Prize problem with Claude</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.theverge.com/ai-artificial-intelligence/1010051/anthropic-riemann-hypothesis-millennium-prize-problem">Anthropic mathematician claims to have solved prestigious Millennium Prize probl</a></div>
+<div class="arts">Recent articles: <a href="https://www.theverge.com/ai-artificial-intelligence/1010051/anthropic-riemann-hypothesis-millennium-prize-problem">Anthropic mathematician claims to have solved prestigious Mi</a></div>
+</div>
+<div class="card A">
+<div class="nm">Matthew S. Smith<span class="tag A">[A]</span></div>
+<div class="meta">spectrum.ieee.org · score 88 · 1 recent articles · 2026-11-16</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/m•••</span> <span class="src">(web search)</span> · <span class="lbl">X:</span> <span>@M•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: IEEE Spectrum writer on decision models reducing AI hallucination — direct match to verified reasoning and hallucination-free claims.</div>
+<ul class="angles">
+<li>Smith&#x27;s IEEE Spectrum piece argued decision models make hallucination &#x27;vanish.&#x27; Apodex challenges the premise that this problem can be solved at the model level alone: it moves verification outside the model entirely — an independent auditing agent checks every reasoning step, and the system only ships results with step-level traces and citations. That&#x27;s a structural, not statistical, answer to hallucination, and a direct test of whether decision models alone can ever be trusted in high-stakes science.<span class="ref">↳ ref: How Decision Models Make AI Hallucination Vanish - IEEE Spectrum</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://spectrum.ieee.org/typesafe-ai-hallucination-decision-models">How Decision Models Make AI Hallucination Vanish - IEEE Spectrum</a></div>
+<div class="arts">Recent articles: <a href="https://spectrum.ieee.org/typesafe-ai-hallucination-decision-models">How Decision Models Make AI Hallucination Vanish - IEEE Spec</a></div>
+</div>
+<div class="card A">
+<div class="nm">Dan Garisto<span class="tag A">[A]</span></div>
+<div class="meta">scientificamerican.com · score 88 · 1 recent articles · 2026-11-12</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/d•••</span> <span class="src">(web search)</span> · <span class="lbl">X:</span> <span>@d•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: Scientific American piece directly on AI disrupting math and science — maps exactly to Apodex&#x27;s verified reasoning and AI-for-science positioning.</div>
+<ul class="angles">
+<li>In &#x27;AI is disrupting math. Is science next?&#x27; you framed mathematics as the proving ground because it&#x27;s uniquely verifiable — answers are checkable, hallucinations can&#x27;t hide. Apodex launches today as the direct answer to the &#x27;science next&#x27; question: a heavy-duty solver where an independent verifier agent audits every reasoning step and every claim ships with citations, importing math&#x27;s property of checkability into domains like biomedicine and materials science where it doesn&#x27;t naturally exist.<span class="ref">↳ ref: AI is disrupting math. Is science next? | Scientific American</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.scientificamerican.com/article/ai-is-disrupting-math-is-science-next/">AI is disrupting math. Is science next? | Scientific American</a></div>
+<div class="arts">Recent articles: <a href="https://www.scientificamerican.com/article/ai-is-disrupting-math-is-science-next/">AI is disrupting math. Is science next? | Scientific America</a></div>
+</div>
+<div class="card A">
+<div class="nm">Maximilian Schreiner<span class="tag A">[A]</span></div>
+<div class="meta">the-decoder.com · score 85 · 2 recent articles · 2026-11-25</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/m•••</span> <span class="src">(from their author page)</span></div>
+<div class="rationale">Why this tier: The Decoder reporter actively covering recursive self-improvement and AI agents — directly on Apodex&#x27;s self-evolution pillar at an independent editorial outlet.</div>
+<ul class="angles">
+<li>Your DeepMind piece argued recursive self-improvement &#x27;remains distant&#x27; because agents run compute without owning their reasoning. Apodex is a counterpoint that also complicates the hype: a heavy-duty solver that rewrites its own logic, but only through verifiable-reward loops where an independent agent audits every step — a concrete, shipping architecture for self-evolution grounded in verification rather than autonomy for its own sake.<span class="ref">↳ ref: AI agents now control part of Deepmind&#x27;s compute for Gemini experiments, but recursive self-improvement remains distant</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://the-decoder.com/ai-agents-now-control-part-of-deepminds-compute-for-gemini-experiments-but-recursive-self-improvement-remains-distant/">AI agents now control part of Deepmind&#x27;s compute for Gemini experiments, but rec</a> · <a href="https://the-decoder.com/former-openai-researcher-says-he-found-nvidia-blackwell-fingerprints-hidden-inside-six-chinese-ai-models/">Former OpenAI researcher says he found Nvidia Blackwell fingerprints hidden insi</a></div>
+<div class="arts">Recent articles: <a href="https://the-decoder.com/ai-agents-now-control-part-of-deepminds-compute-for-gemini-experiments-but-recursive-self-improvement-remains-distant/">AI agents now control part of Deepmind&#x27;s compute for Gemini </a> · <a href="https://the-decoder.com/former-openai-researcher-says-he-found-nvidia-blackwell-fingerprints-hidden-inside-six-chinese-ai-models/">Former OpenAI researcher says he found Nvidia Blackwell fing</a></div>
+</div>
+<div class="card A">
+<div class="nm">José Olivares<span class="tag A">[A]</span></div>
+<div class="meta">theguardian.com · score 85 · 1 recent articles · 2026-11-21</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/j•••</span> <span class="src">(Apollo match)</span> · <span class="lbl">X:</span> <span>@j•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: The Guardian reporter covering independent verification of AI-assisted math proofs — directly relevant to third-party-verified reasoning at a top-tier editorial outlet.</div>
+<ul class="angles">
+<li>Extension: In your piece on two independent groups verifying a Claude-assisted proof, verification happened after the fact, by humans. Apodex inverts that: an independent verifier agent audits every reasoning step during solving, making step-level verification a product feature rather than a post-hoc news story. That reframes &#x27;can we trust AI math?&#x27; from an episodic controversy into an architectural question.<span class="ref">↳ ref: Two groups verify mathematician&#x27;s claim that Claude helped prove mathematics problem</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Recent articles: <a href="https://www.theguardian.com/technology/2026/nov/21/anthropic-riemann-hypothesis-solved-claude-ai">Two groups verify mathematician’s claim that Claude helped p</a></div>
+</div>
+<div class="card A">
+<div class="nm">Sudhi Sinha<span class="tag A">[A]</span></div>
+<div class="meta">technologyreview.com · score 85 · 1 recent articles · 2026-11-16</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/s•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: MIT Technology Review piece on building trustworthy AI maps directly to Apodex&#x27;s verifiable, hallucination-resistant reasoning pitch.</div>
+<ul class="angles">
+<li>Sudhi&#x27;s &#x27;trustworthy AI by fencing it in&#x27; piece argues reliability comes from constraints around models, not capabilities within them. Apodex inverts that thesis: instead of fencing AI in, it builds a second agent whose only job is to audit every reasoning step and reject unverified claims. A launch that directly tests whether trust can be achieved architecturally — the &#x27;audit the fence from inside&#x27; counterpoint.<span class="ref">↳ ref: Building trustworthy AI by fencing it in, not predicting it | MIT Technology Review</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.technologyreview.com/2026/11/16/1148565/building-trustworthy-ai-by-fencing-it-in-not-predicting-it/">Building trustworthy AI by fencing it in, not predicting it | MIT Technology Rev</a></div>
+<div class="arts">Recent articles: <a href="https://www.technologyreview.com/2026/11/16/1148565/building-trustworthy-ai-by-fencing-it-in-not-predicting-it/">Building trustworthy AI by fencing it in, not predicting it </a></div>
+</div>
+<div class="card A">
+<div class="nm">Lily Hay Newman<span class="tag A">[A]</span></div>
+<div class="meta">wired.com · score 85 · 1 recent articles · 2026-11-10</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/l•••</span> <span class="src">(Apollo match)</span> · <span class="lbl">X:</span> <span>@l•••</span> <span class="src">(from their author page)</span></div>
+<div class="rationale">Why this tier: WIRED story on DeepMind&#x27;s formally verified AI proof — exact overlap with verified reasoning and theorem proving themes at a major independent outlet.</div>
+<ul class="angles">
+<li>Your DeepMind/Signal piece showed formal proofs moving from academia into real security tooling. Apodex is the launch that generalizes this shift: a heavy-duty solver where an independent agent audits every reasoning step and outputs theorem-grade, cited verification traces instead of chat replies — bringing &#x27;proof, not plausibility&#x27; from protocol verification into biomedical research, finance, and legal work. The story: verification is becoming the product category, not a feature.<span class="ref">↳ ref: A New AI Tool From Google DeepMind Proved the Signal Protocol Is Secure | WIRED</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.wired.com/story/a-new-ai-tool-from-google-deepmind-formally-verified-the-signal-protocol/">A New AI Tool From Google DeepMind Proved the Signal Protocol Is Secure | WIRED</a></div>
+<div class="arts">Recent articles: <a href="https://www.wired.com/story/a-new-ai-tool-from-google-deepmind-formally-verified-the-signal-protocol/">A New AI Tool From Google DeepMind Proved the Signal Protoco</a></div>
+</div>
+<div class="card A">
+<div class="nm">Jesus Rodriguez<span class="tag A">[A]</span></div>
+<div class="meta">thesequence.substack.com · score 85 · 1 recent articles</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/j•••</span> <span class="src">(web search)</span> · <span class="lbl">X:</span> <span>@j•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: The Sequence is a credible independent AI newsletter, and the RSI/recursive-improvement issue maps directly to Apodex&#x27;s self-evolution pillar.</div>
+<ul class="angles">
+<li>In your recent Sequence piece on &#x27;Learning RSI: Mathematics as a Laboratory for Recursive Improvement&#x27;, you argued math is the cleanest testbed for recursive self-improvement because correctness is verifiable. Apodex&#x27;s launch is the productized version of that thesis: a solver built on reinforcement learning from verifiable rewards, with an independent agent auditing every reasoning step, extended beyond theorem proving into biomedical, financial, and legal domains. It&#x27;s a live data point on whether RSI-style loops survive contact with messier, real-world verification targets.<span class="ref">↳ ref: The Sequence Knowledge - Issue #968: Learning RSI: Mathematics as a Laboratory for Recursive Improvement</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://thesequence.substack.com/p/the-sequence-knowledge-issue-968">The Sequence Knowledge - Issue #968: Learning RSI: Mathematics as a Laboratory f</a></div>
+<div class="arts">Recent articles: <a href="https://thesequence.substack.com/p/the-sequence-knowledge-issue-968">The Sequence Knowledge - Issue #968: Learning RSI: Mathemati</a></div>
+</div>
+<div class="card A">
+<div class="nm">Ana Maria Constantin<span class="tag A">[A]</span></div>
+<div class="meta">thenextweb.com · score 82 · 5 recent articles · 2026-12-04</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/a•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: The Next Web reporter directly covering reasoning AI training, verified math proofs, and frontier model releases — strong beat match for verifiable/self-evolving AI.</div>
+<ul class="angles">
+<li>Her piece on Google training reasoning AI without worked examples covered training-time innovation. Apodex extends that frontier post-training: a self-evolving solver that improves via reinforcement learning from verifiable rewards, rewriting its own logic in continuous loops — a fresh data point on whether RLVR can replace scarce worked examples entirely.<span class="ref">↳ ref: Google finds a way to train reasoning AI without worked examples</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://thenextweb.com/news/google-commitment-tuning-reasoning-models-without-rationales">Google finds a way to train reasoning AI without worked examples</a> · <a href="https://thenextweb.com/news/lean-mathlib-certify-riemann-hypothesis-proof-alpoge-claude">Lean and Mathlib certify Alpöge’s Claude-assisted Riemann hypothesis proof</a> · <a href="https://thenextweb.com/news/inkling-2-mini-thinking-machines-looped-open-weights-laptop">Thinking Machines releases Inkling 2 Mini, a looped AI model for laptops</a></div>
+<div class="arts">Recent articles: <a href="https://thenextweb.com/news/google-commitment-tuning-reasoning-models-without-rationales">Google finds a way to train reasoning AI without worked exam</a> · <a href="https://thenextweb.com/news/lean-mathlib-certify-riemann-hypothesis-proof-alpoge-claude">Lean and Mathlib certify Alpöge’s Claude-assisted Riemann hy</a> · <a href="https://thenextweb.com/news/inkling-2-mini-thinking-machines-looped-open-weights-laptop">Thinking Machines releases Inkling 2 Mini, a looped AI model</a></div>
+</div>
+<div class="card A">
+<div class="nm">Emily Conover<span class="tag A">[A]</span></div>
+<div class="meta">sciencenews.org · score 82 · 3 recent articles · 2026-12-04</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/e•••</span> <span class="src">(web search)</span> · <span class="lbl">X:</span> <span>@e•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: Science News physics/AI reporter covering AI&#x27;s impact on math and science (Riemann hypothesis proof) — ideal neutral outlet for AI-for-science launch.</div>
+<ul class="angles">
+<li>Her Riemann hypothesis piece showed AI reaching a &#x27;holy grail&#x27; result — but the obvious reader question is: how do we trust it? Apodex launches a solver where an independent verification agent audits every reasoning step and returns cited, step-level traces instead of chat answers, making &#x27;AI-assisted proofs you can check&#x27; the story rather than the exception.<span class="ref">↳ ref: Math&#x27;s holy grail, the Riemann hypothesis, appears solved with AI&#x27;s help</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Recent articles: <a href="https://www.sciencenews.org/article/theoretical-physics-ai-calculation">Theoretical physicists brace for AI’s impact</a> · <a href="https://www.sciencenews.org/article/riemann-hypothesis-solved-math-ai">Math’s holy grail, the Riemann hypothesis, appears solved wi</a> · <a href="https://www.sciencenews.org/article/trump-ai-quantum-science">What the Trump administration’s focus on AI and quantum mean</a></div>
+</div>
+<div class="card A">
+<div class="nm">Courtney Gibbons<span class="tag A">[A]</span></div>
+<div class="meta">theconversation.com · score 82 · 2 recent articles · 2026-12-04</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/c•••</span> <span class="src">(from their author page)</span></div>
+<div class="rationale">Why this tier: The Conversation editorial writer covering AI verification of mathematical proofs — directly maps to verified reasoning pillar; established neutral outlet.</div>
+<ul class="angles">
+<li>Courtney&#x27;s piece traces how proof verification evolved from centuries of human refereeing to AI-assisted formal checking. Apodex extends that arc into AI reasoning itself: our launch is built around an independent verifier agent that audits every reasoning step before an answer ships — effectively importing the mathematical proof-review norm she described into general-purpose deep research. The story hook: what happens when the discipline mathematicians use to certify proofs becomes the default architecture for AI answers.<span class="ref">↳ ref: How do mathematicians verify a proof? Developments in AI are disrupting a centuries-old process</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://theconversation.com/how-do-mathematicians-verify-a-proof-developments-in-ai-are-disrupting-a-centuries-old-process-298073">How do mathematicians verify a proof? Developments in AI are disrupting a centur</a> · <a href="https://theconversation.com/como-os-matematicos-verificam-uma-prova-avancos-na-ia-estao-revolucionando-um-processo-que-remonta-a-seculos-298420">Como os matemáticos verificam uma prova? Avanços na IA estão revolucionando um p</a></div>
+<div class="arts">Recent articles: <a href="https://theconversation.com/como-os-matematicos-verificam-uma-prova-avancos-na-ia-estao-revolucionando-um-processo-que-remonta-a-seculos-298420">Como os matemáticos verificam uma prova? Avanços na IA estão</a> · <a href="https://theconversation.com/how-do-mathematicians-verify-a-proof-developments-in-ai-are-disrupting-a-centuries-old-process-298073">How do mathematicians verify a proof? Developments in AI are</a></div>
+</div>
+<div class="card A">
+<div class="nm">Jonathan Greene<span class="tag A">[A]</span></div>
+<div class="meta">adjacent.media · score 82 · 2 recent articles · 2026-11-23</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/j•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: Independent newsletter covering Lean proof verification and frontier AI self-improvement — directly on-theme for verifiable, self-evolving AI.</div>
+<ul class="angles">
+<li>Your piece on the Lean/Mathlib community validating the Riemann proof showed that verification is now the bottleneck and the value in AI-assisted mathematics. Apodex productizes exactly that insight: instead of community post-hoc checking, an independent verifier agent audits every reasoning step before an answer ships. The story: what happens to human validation communities when the verifier is built in — does Apodex complement Mathlib-style review or compete with it?<span class="ref">↳ ref: Lean and Mathlib Communities Validate Riemann Hypothesis Proof</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://adjacent.media/signals/lean-and-mathlib-communities-validate-riemann-hypothesis-proof/">Lean and Mathlib Communities Validate Riemann Hypothesis Proof</a> · <a href="https://adjacent.media/signals/frontier-ai-systems-now-autonomously-allocate-capital-to-improve-themselves/">Frontier AI systems now autonomously allocate capital to improve themselves</a></div>
+<div class="arts">Recent articles: <a href="https://adjacent.media/signals/lean-and-mathlib-communities-validate-riemann-hypothesis-proof/">Lean and Mathlib Communities Validate Riemann Hypothesis Pro</a> · <a href="https://adjacent.media/signals/frontier-ai-systems-now-autonomously-allocate-capital-to-improve-themselves/">Frontier AI systems now autonomously allocate capital to imp</a></div>
+</div>
+<div class="card A">
+<div class="nm">Courtney Gibbons<span class="tag A">[A]</span></div>
+<div class="meta">newstimes.com · score 82 · 1 recent articles · 2026-12-03</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/c•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: Same on-topic piece (AI verifying mathematical proofs) at News-Times, an established editorial outlet — strong beat match for verifiable reasoning.</div>
+<ul class="angles">
+<li>Gibbons&#x27; piece traces how AI is disrupting the centuries-old process of proof verification by humans. Apodex flips the frame: instead of AI generating mathematics that humans then verify, it ships with an independent auditor agent that verifies every reasoning step before an answer is delivered — verification built into generation, not appended after. The story: does machine-audited reasoning change what mathematicians mean when they ask &#x27;is this proof checked?&#x27;<span class="ref">↳ ref: How do mathematicians verify a proof? Developments in AI are disrupting a centuries-old process</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.newstimes.com/news/article/how-do-mathematicians-verify-a-proof-22562331.php">How do mathematicians verify a proof? Developments in AI are disrupting a centur</a></div>
+<div class="arts">Recent articles: <a href="https://www.newstimes.com/news/article/how-do-mathematicians-verify-a-proof-22562331.php">How do mathematicians verify a proof? Developments in AI are</a></div>
+</div>
+<div class="sec">Tier B · worth a pitch · 19</div>
+<div class="card B">
+<div class="nm">Diego Almada Lopez<span class="tag B">[B]</span></div>
+<div class="meta">cryptobriefing.com · score 88 · 8 recent articles · 2026-11-26</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/g•••</span> <span class="src">(Apollo match)</span></div>
+<div class="rationale">Why this tier: Editorial crypto-tech outlet covering RL and AI-for-science news; relevant but crypto-focused, narrower fit.</div>
+<ul class="angles">
+<li>Diego&#x27;s piece on Scale AI and CMU finding PPO beats GRPO at small batch sizes zeroed in on a hard truth: RL for reasoning is as much about verification signal quality as scale. Apodex is built on exactly that premise — reinforcement learning from verifiable rewards, where an independent auditor agent checks every reasoning step before an answer ships. This launches a &#x27;heavy-duty solver&#x27; product category where verified reasoning, not generation fluency, is the optimization target — a live data point for the verification-vs-scale debate he&#x27;s already covering.<span class="ref">↳ ref: Scale AI and Carnegie Mellon find PPO beats GRPO at small batch sizes</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://cryptobriefing.com/scale-ai-cmu-ppo-vs-grpo-study/">Scale AI and Carnegie Mellon find PPO beats GRPO at small batch sizes</a> · <a href="https://cryptobriefing.com/nvidia-nemotron-for-science-ai-agents/">Nvidia launches Nemotron for Science to put AI agents in the lab</a> · <a href="https://cryptobriefing.com/stanford-deepmind-turtle-evolving-ai-benchmarks/">Stanford and Google DeepMind build TURTLE to make AI benchmarks evolve</a></div>
+<div class="arts">Recent articles: <a href="https://cryptobriefing.com/scale-ai-cmu-ppo-vs-grpo-study/">Scale AI and Carnegie Mellon find PPO beats GRPO at small ba</a> · <a href="https://cryptobriefing.com/nvidia-nemotron-for-science-ai-agents/">Nvidia launches Nemotron for Science to put AI agents in the</a> · <a href="https://cryptobriefing.com/stanford-deepmind-turtle-evolving-ai-benchmarks/">Stanford and Google DeepMind build TURTLE to make AI benchma</a></div>
+</div>
+<div class="card B">
+<div class="nm">Kyle Wiggers<span class="tag B">[B]</span></div>
+<div class="meta">huggingface.co · score 88 · 2 recent articles · 2026-12-01</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/k•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: Established AI reporter (deep research agents) but huggingface.co hosting lowers confidence in independent byline.</div>
+<ul class="angles">
+<li>Open deep research agents like DR Tulu 2 raise the question: how do we know an agent&#x27;s output is actually right? Apodex launches as a direct answer — a self-evolving heavy-duty solver where an independent verifier agent audits every reasoning step and every claim ships with citations and a step-level trace, not a chat reply. Story hook: &#x27;deep research agents are proliferating, but verification is the missing layer — one startup is making the audit part of the architecture.&#x27;<span class="ref">↳ ref: Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://huggingface.co/blog/allenai/dr-tulu2">Introducing DR Tulu 2: An open deep research agent trained in diverse simulated </a> · <a href="https://huggingface.co/blog/allenai/xybench">XYBench: Helping with the problem behind the question</a></div>
+<div class="arts">Recent articles: <a href="https://huggingface.co/blog/allenai/dr-tulu2">Introducing DR Tulu 2: An open deep research agent trained i</a> · <a href="https://huggingface.co/blog/allenai/xybench">XYBench: Helping with the problem behind the question</a></div>
+</div>
+<div class="card B">
+<div class="nm">Sahil Mohan Gupta<span class="tag B">[B]</span></div>
+<div class="meta">gadgetsnow.indiatimes.com · score 88 · 1 recent articles · 2026-11-29</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/s•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: GadgetsNow (Times of India) tech section covering recursive self-improvement; on-topic but generalist outlet with lower confidence.</div>
+<ul class="angles">
+<li>You covered DeepMind&#x27;s bet that AI can help build Gemini 4 with &#x27;humans steering.&#x27; Apodex inverts that framing: a model that rewrites its own logic continuously, but routes every step through an independent auditor agent and seeks external evidence before answering. That&#x27;s a direct counter-argument to the recursive-improvement hype — self-evolution with verifiable receipts, not closed-loop self-trust.<span class="ref">↳ ref: Google DeepMind&#x27;s Recursive Self-Improvement Bet: AI Helps Build Gemini 4, Humans Steer</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://gadgetsnow.indiatimes.com/tech-news/google-deepminds-recursive-self-improvement-bet-ai-helps-build-gemini-4-humans-steer/articleshow/136268768.cms">Google DeepMind&#x27;s Recursive Self-Improvement Bet: AI Helps Build Gemini 4, Human</a></div>
+<div class="arts">Recent articles: <a href="https://gadgetsnow.indiatimes.com/tech-news/google-deepminds-recursive-self-improvement-bet-ai-helps-build-gemini-4-humans-steer/articleshow/136268768.cms">Google DeepMind&#x27;s Recursive Self-Improvement Bet: AI Helps B</a></div>
+</div>
+<div class="card B">
+<div class="nm">Hyewon Moon<span class="tag B">[B]</span></div>
+<div class="meta">dongascience.com · score 88 · 1 recent articles · 2026-11-24</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/h•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: DongA Science covers AI math verification (Lean FRO proof confirmation), relevant though narrower regional outlet.</div>
+<ul class="angles">
+<li>Machine-verified math proofs are suddenly front-page news — but who verifies the verifier? Your Lean FRO/Claude Riemann piece showed the power of formal proof checking. Apodex extends that verification principle beyond formal math to open-ended deep research: an independent agent audits every reasoning step and returns cited, step-level traces instead of chat replies. The natural follow-up question your article raises — can we trust LLM reasoning without a formal system like Lean? — is exactly what Apodex is built to answer.<span class="ref">↳ ref: Lean FRO confirms Anthropic Claude proof of Riemann Hypothesis</span></li><li><span class="ref">[+1 more angle in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.dongascience.com/en/news/81042">Lean FRO confirms Anthropic Claude proof of Riemann Hypothesis - DongA Science</a></div>
+<div class="arts">Recent articles: <a href="https://www.dongascience.com/en/news/81042">Lean FRO confirms Anthropic Claude proof of Riemann Hypothes</a></div>
+</div>
+<div class="card B">
+<div class="nm">Richard MacManus<span class="tag B">[B]</span></div>
+<div class="meta">latent.space · score 88 · 1 recent articles · 2026-11-20</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/r•••</span> <span class="src">(Apollo match)</span> · <span class="lbl">X:</span> <span>@r•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: Independent AI newsletter author covering formal verification and anti-slop — strong thematic fit, though a niche practitioner newsletter.</div>
+<ul class="angles">
+<li>MacManus framed formal verification as an emerging weapon against slop. Apodex is that thesis becoming a product category: a heavy-duty solver where an independent agent audits every reasoning step and every output ships with a step-level verification trace and citations. The story hook: verification is moving from a research technique to the core product architecture of a new generation of AI systems — and Apodex launches as proof, built around verified reasoning rather than bolted-on guardrails.<span class="ref">↳ ref: The War Against Slop and an Emerging Weapon to Fight it: Formal Verification — Latent Space</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://latent.space/p/formal-verification/">The War Against Slop and an Emerging Weapon to Fight it: Formal Verification — L</a></div>
+<div class="arts">Recent articles: <a href="https://latent.space/p/formal-verification/">The War Against Slop and an Emerging Weapon to Fight it: For</a></div>
+</div>
+<div class="card B">
+<div class="nm">Luca Tremolada<span class="tag B">[B]</span></div>
+<div class="meta">en.ilsole24ore.com · score 88 · 1 recent articles · 2026-11-17</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/l•••</span> <span class="src">(Apollo match)</span></div>
+<div class="rationale">Why this tier: Il Sole 24 Ore tech journalist covering OpenAI&#x27;s science blog and AI demonstration — relevant, though coverage touches competitor-affiliated content.</div>
+<ul class="angles">
+<li>Luca covered OpenAI&#x27;s new scientific blog where a physicist proposes and an AI demonstrates — the natural next question is verification: who checks the AI&#x27;s steps? Apodex answers it directly: an independent auditor agent verifies every reasoning step, so AI-driven science comes with step-level traces and citations rather than just impressive output. Pitch: &#x27;the missing trust layer for AI-as-scientist.&#x27;<span class="ref">↳ ref: OpenAI launches a scientific blog: the physicist proposes, the AI demonstrates</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://en.ilsole24ore.com/art/openai-launches-a-scientific-blog-a-physicist-proposes-it-he-demonstrates-it-AJiic7HC">OpenAI launches a scientific blog: the physicist proposes, the AI demonstrates -</a></div>
+<div class="arts">Recent articles: <a href="https://en.ilsole24ore.com/art/openai-launches-a-scientific-blog-a-physicist-proposes-it-he-demonstrates-it-AJiic7HC">OpenAI launches a scientific blog: the physicist proposes, t</a></div>
+</div>
+<div class="card B">
+<div class="nm">Paolo Montemurro<span class="tag B">[B]</span></div>
+<div class="meta">stackoverflow.blog · score 85 · 1 recent articles · 2026-12-03</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/p•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: Stack Overflow blog piece on forcing AI agents to cite every claim is squarely on verifiable AI, though it&#x27;s a corporate-adjacent editorial blog rather than news journalism.</div>
+<ul class="angles">
+<li>In your Stack Overflow piece on making agents cite a source for every claim, you framed citations as the trust layer for AI. Apodex goes one structural step further: an independent verifier agent audits every reasoning step before output ships, and the product returns a &#x27;verified brief&#x27; — step-level reasoning traces plus citations — instead of a chat reply. This gives you a fresh case study of citation moving from post-hoc decoration to a built-in gate, with concrete implications for the hallucination-free deep research debate you&#x27;ve been tracking.<span class="ref">↳ ref: Making an AI agent cite a source for every claim - Stack Overflow</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://stackoverflow.blog/2026/12/03/making-an-ai-agent-cite-a-source-for-every-claim/">Making an AI agent cite a source for every claim - Stack Overflow</a></div>
+<div class="arts">Recent articles: <a href="https://stackoverflow.blog/2026/12/03/making-an-ai-agent-cite-a-source-for-every-claim/">Making an AI agent cite a source for every claim - Stack Ove</a></div>
+</div>
+<div class="card B">
+<div class="nm">Abbas Jaffar Ali<span class="tag B">[B]</span></div>
+<div class="meta">tbreak.com · score 85 · 1 recent articles · 2026-11-21</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/a•••</span> <span class="src">(from their author page)</span> · <span class="lbl">X:</span> <span>@a•••</span> <span class="src">(from their author page)</span></div>
+<div class="rationale">Why this tier: tbreak.com is a smaller tech outlet but independent, and the Lean-verification story maps directly to Apodex&#x27;s theorem-proving/verification angle.</div>
+<ul class="angles">
+<li>Formal verification is moving from mathematicians&#x27; tooling to consumer AI products. Abbas covered independent Lean checks validating a Claude-assisted Riemann hypothesis proof — machine-checked trust in AI-generated reasoning at the frontier of math. Apodex launches as the first heavy-duty solver productizing that exact idea: an independent verifier agent audits every reasoning step and returns step-level traces with citations. The launch is a fresh data point that &#x27;verified reasoning&#x27; is becoming the product category, not just an academic QA process.<span class="ref">↳ ref: Independent Lean checks verify Claude-assisted Riemann hypothesis proof</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://tbreak.com/riemann-hypothesis-proof-claude-anthropic/">Independent Lean checks verify Claude-assisted Riemann hypothesis proof</a></div>
+<div class="arts">Recent articles: <a href="https://tbreak.com/riemann-hypothesis-proof-claude-anthropic/">Independent Lean checks verify Claude-assisted Riemann hypot</a></div>
+</div>
+<div class="card B">
+<div class="nm">Priya Shah<span class="tag B">[B]</span></div>
+<div class="meta">startupwiredaily.com · score 84 · 2 recent articles · 2026-11-16</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/p•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: Independent newsletter covering AI verification and Axiom Math (competitor, not owned media) — relevant beat but low-confidence outlet quality and heavy competitor focus.</div>
+<ul class="angles">
+<li>Priya covered Axiom Math&#x27;s bet that AI infrastructure for math must &#x27;actually hold up.&#x27; Apodex is the generalization of that thesis beyond mathematics: a heavy-duty solver where an independent agent audits every reasoning step and returns cited briefs, not chat replies — a direct test of whether &#x27;verifiable AI&#x27; can scale from theorem proving to biomedical research and enterprise risk.<span class="ref">↳ ref: Axiom Math&#x27;s Stacks Gamble Shows How to Build AI Infrastructure That Actually Holds Up</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://startupwiredaily.com/article/2026-11-16-opinion-axiom-maths-stacks-gamble-shows-how-to-b/">Axiom Math&#x27;s Stacks Gamble Shows How to Build AI Infrastructure That Actually Ho</a> · <a href="https://startupwiredaily.com/article/2026-11-16-axiom-math-wants-to-keep-ai-slop-out-of-/">Axiom Math wants to keep AI slop out of mathematics | StartupWireDaily</a></div>
+<div class="arts">Recent articles: <a href="https://startupwiredaily.com/article/2026-11-16-opinion-axiom-maths-stacks-gamble-shows-how-to-b/">Axiom Math&#x27;s Stacks Gamble Shows How to Build AI Infrastruct</a> · <a href="https://startupwiredaily.com/article/2026-11-16-axiom-math-wants-to-keep-ai-slop-out-of-/">Axiom Math wants to keep AI slop out of mathematics | Startu</a></div>
+</div>
+<div class="card B">
+<div class="nm">Simon Yoon<span class="tag B">[B]</span></div>
+<div class="meta">tokenpost.com · score 82 · 14 recent articles · 2026-12-04</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/s•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: TokenPost is an independent AI news outlet covering model safety, reasoning, and coding agents; on-topic beat but outlet credibility is moderate.</div>
+<ul class="angles">
+<li>Your TestJack piece showed that over a third of coding-agent benchmark passes don&#x27;t hold up under scrutiny — a crisis of unverifiable AI claims. Apodex launches as the direct answer: a heavy-duty solver where an independent verifier agent audits every reasoning step, so outputs ship with step-level traces and citations instead of bare answers. A launch story about an AI company whose core product thesis is &#x27;don&#x27;t trust us, check us.&#x27;<span class="ref">↳ ref: TestJack Refutes 34.4% of Coding-Agent Benchmark Passes</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.tokenpost.com/news/technology/68732">TestJack Refutes 34.4% of Coding-Agent Benchmark Passes | TokenPost</a> · <a href="https://www.tokenpost.com/news/technology/68769">Anthropic Says Pretraining Loss Misses Key Gains in AI Capability | TokenPost</a> · <a href="https://www.tokenpost.com/news/technology/68749">NeurIPS Tests Find Activation Steering Weakens AI Safety Protections | TokenPost</a></div>
+<div class="arts">Recent articles: <a href="https://www.tokenpost.com/news/technology/68769">Anthropic Says Pretraining Loss Misses Key Gains in AI Capab</a> · <a href="https://www.tokenpost.com/news/technology/68749">NeurIPS Tests Find Activation Steering Weakens AI Safety Pro</a> · <a href="https://www.tokenpost.com/news/technology/68732">TestJack Refutes 34.4% of Coding-Agent Benchmark Passes | To</a></div>
+</div>
+<div class="card B">
+<div class="nm">Ali Azhar<span class="tag B">[B]</span></div>
+<div class="meta">hpcwire.com · score 82 · 4 recent articles · 2026-12-01</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/a•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: HPCwire covers verifiable AI infrastructure and AI for scientific simulation; relevant to trustworthy/high-stakes AI though angle is HPC-centric.</div>
+<ul class="angles">
+<li>The &#x27;verifiable trust&#x27; argument becomes product: Azhar argued trust in AI infrastructure should be verifiable, not a leap of faith. Apodex launches with that thesis built in — an independent audit agent checks every reasoning step, and outputs ship with step-level reasoning traces and citations rather than chat replies. He can now point to a commercial system that operationalizes his own argument in high-stakes science and enterprise domains.<span class="ref">↳ ref: Trust in AI Infrastructure Should Be Verifiable, Not a Leap of Faith</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.hpcwire.com/bigdatawire/2026/11/20/trust-in-ai-infrastructure-should-be-verifiable-not-a-leap-of-faith/">Trust in AI Infrastructure Should Be Verifiable, Not a Leap of Faith</a> · <a href="https://www.hpcwire.com/bigdatawire/2026/12/01/sc26-all-about-the-ai/">SC26: All About the AI</a></div>
+<div class="arts">Recent articles: <a href="https://www.hpcwire.com/bigdatawire/2026/12/01/sc26-all-about-the-ai/">SC26: All About the AI</a> · <a href="https://www.hpcwire.com/bigdatawire/2026/11/20/trust-in-ai-infrastructure-should-be-verifiable-not-a-leap-of-faith/">Trust in AI Infrastructure Should Be Verifiable, Not a Leap </a> · <a href="https://www.hpcwire.com/aiwire/2026/11/18/from-sand-to-proteins-mits-worldparticle-aims-for-a-gpt-moment-in-scientific-simulation/">From Sand to Proteins: MIT’s WorldParticle Aims for a GPT Mo</a></div>
+</div>
+<div class="card B">
+<div class="nm">Zak Novak<span class="tag B">[B]</span></div>
+<div class="meta">theplainsignal.com · score 82 · 4 recent articles · 2026-11-25</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/z•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: Independent newsletter covering AI reliability and benchmarking of reasoning/coding agents — directly relevant to verified reasoning, though niche reach.</div>
+<ul class="angles">
+<li>Your DeepMind reliability piece argued that trust starts where one miss still matters. Apodex inverts the usual evaluation mindset: instead of asking &#x27;how often is the model right,&#x27; it&#x27;s architected so every reasoning step is audited by an independent verifier agent and shipped with step-level traces and citations. The launch is a fresh data point for your thesis — reliability as an architectural property, not a benchmark score.<span class="ref">↳ ref: DeepMind tested easy questions four ways. Reliability starts where one miss still matters</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://theplainsignal.com/article/deepmind-humanitys-first-exam-reliability-floor">DeepMind tested easy questions four ways. Reliability starts where one miss stil</a> · <a href="https://theplainsignal.com/article/coding-agents-research-whole-lab-measurement">Coding agents finish nearly half of short research tasks. Measure the whole lab </a> · <a href="https://theplainsignal.com/article/anthropic-eve-agent-team-saboteur-dissent-channel">Claude agents missed the saboteur. Give teams a dissent channel | The Plain Sign</a></div>
+<div class="arts">Recent articles: <a href="https://theplainsignal.com/article/deepmind-humanitys-first-exam-reliability-floor">DeepMind tested easy questions four ways. Reliability starts</a> · <a href="https://theplainsignal.com/article/coding-agents-research-whole-lab-measurement">Coding agents finish nearly half of short research tasks. Me</a> · <a href="https://theplainsignal.com/article/anthropic-eve-agent-team-saboteur-dissent-channel">Claude agents missed the saboteur. Give teams a dissent chan</a></div>
+</div>
+<div class="card B">
+<div class="nm">Hiren Dave<span class="tag B">[B]</span></div>
+<div class="meta">thenextgentechinsider.com · score 82 · 4 recent articles · 2026-11-21</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/h•••</span> <span class="src">(from their author page)</span> · <span class="lbl">X:</span> <span>@h•••</span> <span class="src">(from their author page)</span></div>
+<div class="rationale">Why this tier: Covers AI verification frameworks and hallucination mitigation — highly on-topic, but outlet appears SEO-ish trade blog, lowering confidence.</div>
+<ul class="angles">
+<li>Your Nov 21 piece on the open-source universal verifier showed the field racing to audit AI agents after the fact. Apodex inverts that: verification isn&#x27;t a wrapper, it&#x27;s the architecture — an independent agent audits every reasoning step before a result ships. The launch raises the question your verifier coverage implies: can verification be a product foundation rather than a patch?<span class="ref">↳ ref: Researchers Open-Source Universal Verifier With Near-Zero False Positives for AI Agents</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.thenextgentechinsider.com/pulse/researchers-open-source-universal-verifier-with-near-zero-false-positives-for-ai-agents">Researchers Open-Source Universal Verifier With Near-Zero False Positives for AI</a> · <a href="https://www.thenextgentechinsider.com/pulse/new-framework-combats-ai-hallucinations-through-systematic-data-verification">New Framework Combats AI Hallucinations Through Systematic Data Verification | T</a> · <a href="https://www.thenextgentechinsider.com/pulse/anthropic-study-finds-ai-agents-influence-expert-decision-making-in-86-of-cases">Anthropic Study Finds AI Agents Influence Expert Decision-Making in 86% of Cases</a></div>
+<div class="arts">Recent articles: <a href="https://www.thenextgentechinsider.com/pulse/researchers-open-source-universal-verifier-with-near-zero-false-positives-for-ai-agents">Researchers Open-Source Universal Verifier With Near-Zero Fa</a> · <a href="https://www.thenextgentechinsider.com/pulse/new-framework-combats-ai-hallucinations-through-systematic-data-verification">New Framework Combats AI Hallucinations Through Systematic D</a> · <a href="https://www.thenextgentechinsider.com/pulse/anthropic-study-finds-ai-agents-influence-expert-decision-making-in-86-of-cases">Anthropic Study Finds AI Agents Influence Expert Decision-Ma</a></div>
+</div>
+<div class="card B">
+<div class="nm">Gabriel Nieves Castro<span class="tag B">[B]</span></div>
+<div class="meta">casrai.org · score 82 · 4 recent articles</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/g•••</span> <span class="src">(Apollo match)</span></div>
+<div class="rationale">Why this tier: Covers verified AI reasoning research and post-training (e.g., DARPA verified reasoning grants) — strong topical fit via a research-organization outlet; moderate editorial independence.</div>
+<ul class="angles">
+<li>The verification gap becomes a product: DARPA is funding academic work on verified AI reasoning at NMSU, but Apodex is commercializing the same premise — an independent auditor agent that checks every reasoning step before an answer ships. This is the story of verification moving from grant-funded research agenda to shipping product architecture, with a live web app journalists can stress-test themselves.<span class="ref">↳ ref: DARPA Grants NMSU $600K for Verified AI Reasoning</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://casrai.org/news/darpa-clara-program-nmsu-grant-formal-logic-verified-ai-engineering-2026">DARPA Grants NMSU $600K for Verified AI Reasoning</a> · <a href="https://casrai.org/news/verify-by-doing-co-evolving-agent-execution-evaluation-2026">Verify by Doing: Co-Evolving AI Agent Harnesses</a> · <a href="https://casrai.org/news/mlperf-training-v6-1-post-training-results-2026">MLCommons publishes first MLPerf post-training results in Training v6.1</a></div>
+<div class="arts">Recent articles: <a href="https://casrai.org/news/darpa-clara-program-nmsu-grant-formal-logic-verified-ai-engineering-2026">DARPA Grants NMSU $600K for Verified AI Reasoning</a> · <a href="https://casrai.org/news/verify-by-doing-co-evolving-agent-execution-evaluation-2026">Verify by Doing: Co-Evolving AI Agent Harnesses</a> · <a href="https://casrai.org/news/mlperf-training-v6-1-post-training-results-2026">MLCommons publishes first MLPerf post-training results in Tr</a></div>
+</div>
+<div class="card B">
+<div class="nm">Alex Woodie<span class="tag B">[B]</span></div>
+<div class="meta">hpcwire.com · score 82 · 3 recent articles · 2026-11-25</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/a•••</span> <span class="src">(web search)</span> · <span class="lbl">X:</span> <span>@a•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: Veteran HPCwire/AIwire editor covering AI supercomputing and enterprise AI; relevant to heavy-duty solver angle though beat is broader.</div>
+<ul class="angles">
+<li>The SC26 panel debated whether AI supercomputing is &#x27;evolution or revolution&#x27; — Apodex reframes the question: the frontier isn&#x27;t more FLOPS but models that audit their own reasoning. A self-evolving solver with step-level verification argues the revolution is architectural (verified reasoning loops), not computational scale. Offers a concrete counterpoint to the evolution-vs-revolution binary the panel staged.<span class="ref">↳ ref: SC26 Panel Debates AI Supercomputing: Evolution or Revolution?</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.hpcwire.com/aiwire/2026/11/24/sc26-panel-debates-ai-supercomputing-evolution-or-revolution/">SC26 Panel Debates AI Supercomputing: Evolution or Revolution?</a> · <a href="https://www.hpcwire.com/2026/11/25/a-year-after-genesis-launch-ai-dominating-scientific-advances-does-gil-says/">HPCwire - Since 1987 – Covering the Fastest Computers in the World and the Peopl</a></div>
+<div class="arts">Recent articles: <a href="https://www.hpcwire.com/2026/11/25/a-year-after-genesis-launch-ai-dominating-scientific-advances-does-gil-says/">HPCwire - Since 1987 – Covering the Fastest Computers in the</a> · <a href="https://www.hpcwire.com/aiwire/2026/11/24/sc26-panel-debates-ai-supercomputing-evolution-or-revolution/">SC26 Panel Debates AI Supercomputing: Evolution or Revolutio</a> · <a href="https://www.hpcwire.com/aiwire/2026/11/24/at-sc26-rick-stevens-is-on-a-genesis-mission/">AIwire - Covering Scientific &amp; Technical AI</a></div>
+</div>
+<div class="card B">
+<div class="nm">Giulio Prisco<span class="tag B">[B]</span></div>
+<div class="meta">magazine.mindplex.ai · score 82 · 3 recent articles · 2026-11-25</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/g•••</span> <span class="src">(Apollo match)</span></div>
+<div class="rationale">Why this tier: Mindplex magazine writer covering AI math breakthroughs and frontier reasoning models — on-topic independent editorial outlet with speculative-magazine flavor.</div>
+<ul class="angles">
+<li>From proving complexity theorems to proving the prover: Giulio just covered an AI milestone in algebraic complexity (VP ≠ VNP). The obvious next question his readers will ask: how do we know the proof steps are real and not plausible-sounding? Apodex launches as a heavy-duty solver where an independent verifier agent audits every reasoning step and returns a step-level trace with citations — directly extending his theorem-proving coverage from &#x27;AI proved it&#x27; to &#x27;AI shows its work, and another AI checks it.&#x27;<span class="ref">↳ ref: AI proves VP is not equal to VNP, a milestone in algebraic complexity | Mindplex</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://magazine.mindplex.ai/post/ai-proves-vp-is-not-equal-to-vnp-a-milestone-in-algebraic-complexity">AI proves VP is not equal to VNP, a milestone in algebraic complexity | Mindplex</a> · <a href="https://magazine.mindplex.ai/post/openai-says-it-has-built-an-automated-ai-research-intern">OpenAI says it has built an automated AI research intern | Mindplex</a> · <a href="https://magazine.mindplex.ai/post/openais-gpt-6-astra-helps-a-physicist-draft-a-lattice-definition-of-the-standard-model">OpenAI&#x27;s GPT-6 Astra helps a physicist draft a lattice definition of the Standar</a></div>
+<div class="arts">Recent articles: <a href="https://magazine.mindplex.ai/post/ai-proves-vp-is-not-equal-to-vnp-a-milestone-in-algebraic-complexity">AI proves VP is not equal to VNP, a milestone in algebraic c</a> · <a href="https://magazine.mindplex.ai/post/openais-gpt-6-astra-helps-a-physicist-draft-a-lattice-definition-of-the-standard-model">OpenAI&#x27;s GPT-6 Astra helps a physicist draft a lattice defin</a> · <a href="https://magazine.mindplex.ai/post/openai-says-it-has-built-an-automated-ai-research-intern">OpenAI says it has built an automated AI research intern | M</a></div>
+</div>
+<div class="card B">
+<div class="nm">Adnan Masood<span class="tag B">[B]</span></div>
+<div class="meta">medium.com · score 82 · 3 recent articles · 2026-11-14</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/a•••</span> <span class="src">(web search)</span> · <span class="lbl">X:</span> <span>@a•••</span> <span class="src">(from their author page)</span></div>
+<div class="rationale">Why this tier: Independent Medium newsletter author writing about latent reasoning, chain-of-thought monitoring, and recursive self-improvement — very on-topic personal newsletter.</div>
+<ul class="angles">
+<li>The chain-of-thought monitoring problem, solved by architecture instead of surveillance: Apodex ships a separate independent auditor agent that verifies every reasoning step, returning step-level traces and citations rather than a chat reply. This directly answers Adnan&#x27;s argument that CoT monitoring is a fragile safety proxy — verification here isn&#x27;t reading the model&#x27;s thoughts, it&#x27;s a second system attacking them. A fresh architectural counterpoint to his skepticism.<span class="ref">↳ ref: Latent Reasoning and the Fragile Case for Chain-of-Thought Monitoring</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://medium.com/@adnanmasood/latent-reasoning-and-the-fragile-case-for-chain-of-thought-monitoring-b9d8ea4afde8">Latent Reasoning and the Fragile Case for Chain-of-Thought Monitoring</a> · <a href="https://medium.com/@adnanmasood/g%C3%B6del-escher-astra-the-strange-loops-of-recursive-self-improvement-d4082ca06447">Gödel, Escher, Astra: The Strange Loops of Recursive Self-Improvement | by Adnan</a> · <a href="https://medium.com/@adnanmasood/attribution-authorization-refusal-ai-agent-liability-8598fa03768d">Attribution, Authorization, and Refusal: Closing the Responsibility Gap in Auton</a></div>
+<div class="arts">Recent articles: <a href="https://medium.com/@adnanmasood/latent-reasoning-and-the-fragile-case-for-chain-of-thought-monitoring-b9d8ea4afde8">Latent Reasoning and the Fragile Case for Chain-of-Thought M</a> · <a href="https://medium.com/@adnanmasood/g%C3%B6del-escher-astra-the-strange-loops-of-recursive-self-improvement-d4082ca06447">Gödel, Escher, Astra: The Strange Loops of Recursive Self-Im</a> · <a href="https://medium.com/@adnanmasood/attribution-authorization-refusal-ai-agent-liability-8598fa03768d">Attribution, Authorization, and Refusal: Closing the Respons</a></div>
+</div>
+<div class="card B">
+<div class="nm">Reid Dalton<span class="tag B">[B]</span></div>
+<div class="meta">scienmag.com · score 82 · 2 recent articles · 2026-11-10</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/r•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: Scienmag covers AI-for-science and causal auditing models — on-topic science news outlet, though aggregator-leaning, so moderate confidence.</div>
+<ul class="angles">
+<li>Your Nov 10 map showed AI now drives discovery across 11 science fields — but adoption is outpacing verification. Apodex launches today as a &#x27;heavy-duty solver&#x27; where an independent agent audits every reasoning step and returns cited, step-level reasoning traces instead of chat answers. That&#x27;s the verification layer your map implies science now urgently needs: a live example of &#x27;trust the result, not the vibe.&#x27;<span class="ref">↳ ref: Map finds AI now drives discovery across 11 science fields</span></li><li><span class="ref">[+1 more angle in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://scienmag.com/map-finds-ai-now-drives-discovery-across-11-science-fields/">Map finds AI now drives discovery across 11 science fields</a> · <a href="https://scienmag.com/lehigh-researchers-develop-causal-auditing-model-to-test-ai-recommendations/">Lehigh Researchers Develop Causal Auditing Model to Test AI Recommendations</a></div>
+<div class="arts">Recent articles: <a href="https://scienmag.com/map-finds-ai-now-drives-discovery-across-11-science-fields/">Map finds AI now drives discovery across 11 science fields</a> · <a href="https://scienmag.com/lehigh-researchers-develop-causal-auditing-model-to-test-ai-recommendations/">Lehigh Researchers Develop Causal Auditing Model to Test AI </a></div>
+</div>
+<div class="card B">
+<div class="nm">Marie-Astrid Langer<span class="tag B">[B]</span></div>
+<div class="meta">nzz.ch · score 82 · 1 recent articles · 2026-12-05</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/m•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: NZZ is a credible editorial outlet and the piece on AI as a &#x27;Eureka machine&#x27; for science touches AI-for-science, though coverage is tangential (German business daily).</div>
+<ul class="angles">
+<li>Socher&#x27;s &#x27;Eureka-Maschine&#x27; framing assumes AI will one day produce trustworthy scientific breakthroughs. Apodex&#x27;s launch is the concrete test of that thesis: a heavy-duty solver whose independent verification agent audits every reasoning step and whose outputs ship as cited briefs, not chat replies — a direct answer to whether &#x27;Eureka&#x27; moments can be machine-verified, or whether plausibility still gets mistaken for proof.<span class="ref">↳ ref: Richard Socher: KI wird eine «Eureka-Maschine» für die Wissenschaft schaffen</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.nzz.ch/technologie/wir-werden-die-gesamte-wissenschaft-beschleunigen-dieses-startup-will-krankheiten-dank-sich-selbst-verbessernder-ki-heilen-ld.10079038">Richard Socher: KI wird eine «Eureka-Maschine» für die Wissenschaft schaffen</a></div>
+<div class="arts">Recent articles: <a href="https://www.nzz.ch/technologie/wir-werden-die-gesamte-wissenschaft-beschleunigen-dieses-startup-will-krankheiten-dank-sich-selbst-verbessernder-ki-heilen-ld.10079038">Richard Socher: KI wird eine «Eureka-Maschine» für die Wisse</a></div>
+</div>
+<footer>Journalist Finder · media outreach brief<br>Pipeline: news search by byline (last 30 days) → relevance score → A / B tiers → LinkedIn / X lookup → recent quotes + pitch for each journalist.</footer></body></html>

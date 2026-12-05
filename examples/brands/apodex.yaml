@@ -1,0 +1,56 @@
+# Journalist Finder campaign config: Apodex launch.
+# Facts from the public site: www.apodex.com / web app www.apodex.ai /
+#   API platform.apodex.ai / GitHub github.com/ApodexAI / HuggingFace huggingface.co/apodex.
+# Run with:  journofinder campaign examples/brands/apodex.yaml
+brand: apodex
+
+one_liner: "Apodex — Self-Evolving Heavy-Duty Solver. The hardest problems are heavy-duty and have no existing answer; Apodex does the deep research to find one and checks every step so you can trust the result."
+
+positioning: >
+  A model that thinks, verifies, and rewrites itself — optimized for being right rather
+  than for generating plausible answers. Three pillars: Verified Reasoning (an independent
+  agent audits every step), Causal Discovery (actively engages the external world and seeks
+  evidence instead of guessing), and Self Evolution (continuous self-improvement loops that
+  rewrite its own logic). Built for high-stakes domains where being wrong is not an option:
+  scientific research (biomedical, clinical reasoning, materials science, genomics) and
+  enterprise (finance and risk, legal and compliance, software engineering). The web app
+  (www.apodex.ai) returns verified briefs with step-level reasoning traces and citations,
+  not chat replies.
+
+themes:
+  - verifiable AI
+  - heavy-duty solver
+  - AI for science
+  - self-evolving AI
+  - post-training
+  - reinforcement learning from verifiable rewards
+  - test-time reasoning
+  - theorem proving
+  - hallucination-free deep research
+  - autonomous agents
+
+competitors:
+  - OpenAI o3 research
+  - Gemini thinking
+  - Kimi k2 thinking
+  - Claude Opus 4.8 adaptive
+  - axiommath.ai
+  - recursive.com
+
+# Red lines — never fabricate these in pitch angles (the launch site lists no
+# metrics or customers, so neither do we).
+do_not:
+  - fabricated benchmark numbers or percentages
+  - named customers or logos
+  - unverifiable claims
+
+discovery:
+  providers: [exa, firecrawl]
+  date_window_days: 30
+
+tiering:
+  min_score: 60
+  max_journalists: 60
+
+enrich:
+  quotes_top_n: 10

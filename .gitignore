@@ -1,0 +1,27 @@
+# secrets
+.env
+*.key
+
+# your own brand configs (may hold unannounced launch details); examples live in examples/brands
+/brands/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# data / output
+*.db
+reports/*.html
+reports/*.csv
+reports/*.md
+!reports/.gitkeep
+
+# os
+.DS_Store
+.bench-cache/
+sample-reports/

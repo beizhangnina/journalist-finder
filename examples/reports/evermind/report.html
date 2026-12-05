@@ -1,0 +1,880 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EverMind · Journalist Finder</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"><style>
+:root{
+  --paper:#faf8f3;--panel:#fffdf8;--ink:#23262b;--muted:#73706a;--rule:#e4ddcf;
+  --accent:#1e3a5f;--accent-soft:#eef2f7;
+  --tier-a:#2f6b46;--tier-a-bg:#eaf3ed;--tier-b:#9a6a1a;--tier-b-bg:#f6efe1;
+  --serif:"Source Serif 4",Georgia,serif;
+  --display:"Fraunces",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{font-family:var(--serif);max-width:780px;margin:0 auto;padding:0 22px 80px;
+  line-height:1.7;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:2px}
+
+/* Letterhead */
+.letterhead{padding:50px 0 30px;border-bottom:1px solid var(--rule);animation:rise .6s ease both}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:18px;display:flex;align-items:center;gap:11px}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--accent);display:inline-block}
+h1{font-family:var(--display);font-weight:600;font-size:46px;line-height:1.05;letter-spacing:-.015em;margin:0 0 8px}
+.sub{font-family:var(--display);font-weight:400;font-style:italic;font-size:21px;color:var(--muted);margin:0 0 16px;line-height:1.4}
+.report-meta{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
+
+/* Stats */
+.statbar{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule);
+  border:1px solid var(--rule);margin:36px 0 14px;animation:rise .6s .1s ease both}
+.stat{background:var(--panel);padding:16px 14px}
+.stat-num{font-family:var(--display);font-weight:600;font-size:30px;line-height:1;color:var(--accent)}
+.stat-num.a{color:var(--tier-a)}.stat-num.b{color:var(--tier-b)}
+.stat-label{font-family:var(--sans);font-size:11px;color:var(--muted);margin-top:7px}
+
+/* Section heads */
+.sec{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);margin:46px 0 16px;padding-bottom:9px;border-bottom:1px solid var(--rule);font-weight:600}
+
+/* The Brief */
+.brief-lead{font-family:var(--display);font-size:23px;font-weight:400;line-height:1.4;margin:6px 0 14px;letter-spacing:-.01em}
+.brief-body{font-size:15.5px;color:#41454c;margin:0 0 18px}
+.chips-label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:12px;padding:5px 11px;background:var(--accent-soft);color:var(--accent);border-radius:2px}
+.chip.comp{background:#f3eee6;color:#7a5a2a}
+.legend{font-family:var(--sans);font-size:13px;color:var(--muted);margin:18px 0 0;line-height:1.7}
+.legend b{color:var(--ink)}
+
+/* Tables */
+table.media{width:100%;border-collapse:collapse;font-size:14px;border:1px solid var(--rule);margin-bottom:10px}
+table.media th{text-align:left;background:var(--panel);padding:11px 12px;color:var(--muted);font-weight:600;
+  border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+table.media td{padding:10px 12px;border-bottom:1px solid #efe9dc;vertical-align:top}
+table.media tr:last-child td{border-bottom:none}
+table.media .rp{color:var(--muted);font-size:12.5px}
+.mt{font-family:var(--mono);font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:2px;white-space:nowrap}
+.mt-0{background:var(--accent-soft);color:var(--accent)}.mt-1{background:var(--tier-a-bg);color:var(--tier-a)}
+.mt-2{background:#f3eee6;color:#7a5a2a}.mt-3{background:#efeaf3;color:#5a4a7a}.mt-4{background:var(--tier-b-bg);color:var(--tier-b)}
+.mt-9,.mt-5{background:#f0ece3;color:#73706a}
+
+/* Cards */
+.card{background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--rule);
+  padding:22px 24px;margin-bottom:14px;break-inside:avoid}
+.card.A{border-left-color:var(--tier-a)}.card.B{border-left-color:var(--tier-b)}
+.nm{font-family:var(--display);font-size:24px;font-weight:600;letter-spacing:-.01em}
+.tag{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.05em;padding:2px 8px;border-radius:2px;vertical-align:middle;margin-left:9px}
+.tag.A{background:var(--tier-a-bg);color:var(--tier-a)}
+.tag.B{background:var(--tier-b-bg);color:var(--tier-b)}
+.meta{color:var(--muted);font-family:var(--mono);font-size:12.5px;margin:6px 0 12px;letter-spacing:.02em}
+.contact{font-size:13.5px;margin:10px 0;padding:10px 13px;background:var(--accent-soft);border:1px solid #dbe3ec;border-radius:2px}
+.contact .lbl{color:var(--muted);font-family:var(--mono);font-size:11px}
+.src{color:var(--muted);font-family:var(--mono);font-size:10.5px}
+.rationale{font-size:14px;color:#555;font-style:italic;margin:8px 0}
+.angles{margin:12px 0 0;padding-left:0;list-style:none}
+.angles li{background:var(--accent-soft);border-left:2px solid var(--accent);padding:9px 13px;margin:6px 0;font-size:14.5px}
+.angles .ref{display:block;color:var(--muted);font-family:var(--mono);font-size:11.5px;margin-top:4px}
+.arts{font-size:12.5px;color:var(--muted);margin-top:10px}
+.arts a{color:var(--accent)}
+.quotes{font-size:14px;margin:10px 0 0;padding-left:18px;color:#41454c;font-style:italic}
+.pitch{margin:12px 0 0;padding:14px 16px;background:#fbf6ec;border:1px solid #ecdfc4;border-left:2px solid var(--tier-b);border-radius:2px}
+.pitch-h{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tier-b);margin-bottom:8px}
+.pitch-sub{font-size:14px;margin-bottom:7px}
+.pitch-body{font-size:13.5px;color:#41454c;line-height:1.7;white-space:normal}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);
+  font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.03em;line-height:1.9}
+
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:640px){.statbar{grid-template-columns:repeat(2,1fr)}h1{font-size:32px}}
+@media print{
+  body{background:#fff;font-size:11pt;max-width:none}
+  .letterhead,.statbar{animation:none}
+  .card,.pitch,.angles li,.contact{box-shadow:none}
+  .card{break-inside:avoid;border-left-width:3px}
+  a{color:var(--ink)}
+}
+</style></head><body><div class="letterhead">
+<div class="eyebrow">Journalist Finder · Media outreach brief</div>
+<h1>EverMind</h1>
+<div class="sub">Memory is the defining line between a tool and an agent.</div>
+<div class="report-meta">Prepared 2026-12-05 · 52 journalists · 42 outlets</div>
+</div>
+<div class="statbar">
+<div class="stat"><div class="stat-num ">52</div><div class="stat-label">journalists</div></div>
+<div class="stat"><div class="stat-num a">18</div><div class="stat-label">Tier A · pitch first</div></div>
+<div class="stat"><div class="stat-num b">34</div><div class="stat-label">Tier B · worth a pitch</div></div>
+<div class="stat"><div class="stat-num ">44</div><div class="stat-label">with LinkedIn or X</div></div>
+<div class="stat"><div class="stat-num ">42</div><div class="stat-label">outlets</div></div>
+</div>
+<div class="sec">The Brief</div>
+<div class="brief-lead">Memory is the defining line between a tool and an agent.</div>
+<div class="brief-body">EverMind builds long-term memory for AI agents (EverOS and EverMe): memory that evolves across sessions instead of a one-off context window.
+</div>
+<div class="chips-label">Themes</div><div class="chips"><span class="chip">AI memory</span><span class="chip">long term memory for AI</span><span class="chip">AI agents</span><span class="chip">agent memory</span><span class="chip">self-evolving AI</span></div>
+<div class="chips-label">Competitors</div><div class="chips"><span class="chip comp">Letta</span><span class="chip comp">mem0</span><span class="chip comp">Zep</span><span class="chip comp">MemGPT</span></div>
+<div class="legend"><b>Tier A</b>: highly relevant, pitch first. <b>Tier B</b>: relevant, worth a pitch. Contacts are LinkedIn and X from real sources only; when none was found the field stays empty.</div>
+<div class="sec">Outlets</div>
+<table class="media"><thead><tr><th>Outlet</th><th>Type</th><th>Journalists</th><th>Tier A</th><th>Who</th></tr></thead><tbody>
+<tr><td><b>nytimes.com</b></td><td><span class="mt mt-0">Tier-1 national</span></td><td>1</td><td>●</td><td class="rp">Dylan Freedman</td></tr>
+<tr><td><b>Reuters</b></td><td><span class="mt mt-0">Tier-1 national</span></td><td>1</td><td>●</td><td class="rp">Jeffrey Dastin</td></tr>
+<tr><td><b>axios.com</b></td><td><span class="mt mt-0">Tier-1 national</span></td><td>1</td><td></td><td class="rp">Bradley Olson</td></tr>
+<tr><td><b>forbes.com</b></td><td><span class="mt mt-0">Tier-1 national</span></td><td>1</td><td></td><td class="rp">Janakiram MSV</td></tr>
+<tr><td><b>vox.com</b></td><td><span class="mt mt-0">Tier-1 national</span></td><td>1</td><td></td><td class="rp">Sigal Samuel</td></tr>
+<tr><td><b>techcrunch.com</b></td><td><span class="mt mt-1">Tech</span></td><td>4</td><td>●</td><td class="rp">Ivan Mehta, Rebecca Bellan, Sarah Perez, Lauren Forristal</td></tr>
+<tr><td><b>wired.com</b></td><td><span class="mt mt-1">Tech</span></td><td>2</td><td>●</td><td class="rp">Will Knight, Reece Rogers</td></tr>
+<tr><td><b>makeuseof.com</b></td><td><span class="mt mt-1">Tech</span></td><td>1</td><td></td><td class="rp">Hamed Paydarfar</td></tr>
+<tr><td><b>techradar.com</b></td><td><span class="mt mt-1">Tech</span></td><td>1</td><td></td><td class="rp">Eric Hal Schwartz</td></tr>
+<tr><td><b>coindesk.com</b></td><td><span class="mt mt-2">Crypto</span></td><td>1</td><td></td><td class="rp">Olivier Acuna</td></tr>
+<tr><td><b>unite.ai</b></td><td><span class="mt mt-3">AI trade</span></td><td>2</td><td></td><td class="rp">Aiden Cross, Jonas Reeve</td></tr>
+<tr><td><b>marktechpost.com</b></td><td><span class="mt mt-3">AI trade</span></td><td>1</td><td></td><td class="rp">Asif Razzaq</td></tr>
+<tr><td><b>thenewstack.io</b></td><td><span class="mt mt-9">Other</span></td><td>4</td><td>●</td><td class="rp">Daniela Pavlenco, Amanda Caswell, Adrian Bridgwater, Wojciech Pluta</td></tr>
+<tr><td><b>siliconangle.com</b></td><td><span class="mt mt-9">Other</span></td><td>2</td><td>●</td><td class="rp">Kyt Dotson, Duncan Riley</td></tr>
+<tr><td><b>techtarget.com</b></td><td><span class="mt mt-9">Other</span></td><td>2</td><td>●</td><td class="rp">Scarlett Evans, Damon Garn</td></tr>
+<tr><td><b>theneuron.ai</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Corey Noles</td></tr>
+<tr><td><b>spectrum.ieee.org</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Rina Diane Caballar</td></tr>
+<tr><td><b>recodenews.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Diana Foster</td></tr>
+<tr><td><b>thenextweb.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Cristian Dina</td></tr>
+<tr><td><b>informationweek.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Carrie Pallardy</td></tr>
+<tr><td><b>lhc.media</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Les Heures Claires</td></tr>
+<tr><td><b>nullbot.ai</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Die nullbot-Redaktion</td></tr>
+<tr><td><b>techbytes.app</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Dillip Chowdary</td></tr>
+<tr><td><b>interestingengineering.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Aamir Khollam</td></tr>
+<tr><td><b>computerworld.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Evan Schuman</td></tr>
+<tr><td><b>tokenpost.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Simon Yoon</td></tr>
+<tr><td><b>felloai.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Lenka Vojtechova</td></tr>
+<tr><td><b>americanbanker.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Penny Crosman</td></tr>
+<tr><td><b>tocatlian.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Paul Tocatlian</td></tr>
+<tr><td><b>itechpost.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Gio Farley</td></tr>
+<tr><td><b>tech.yahoo.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Ben Kesslen</td></tr>
+<tr><td><b>techround.co.uk</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Gina Marrs</td></tr>
+<tr><td><b>semiengineering.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Liz Allan</td></tr>
+<tr><td><b>arstechnica.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Nick Indge</td></tr>
+<tr><td><b>technori.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Nadia Brennscombe</td></tr>
+<tr><td><b>wfbnews.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Clara Wilson</td></tr>
+<tr><td><b>blockchain.news</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Lawrence Jengar</td></tr>
+<tr><td><b>piunikaweb.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Dwayne Cubbins</td></tr>
+<tr><td><b>news.sulat.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">JP Caparas</td></tr>
+<tr><td><b>the-agent-report.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Hermes Agent</td></tr>
+<tr><td><b>daysec.org</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Ilias Georgopoulos</td></tr>
+<tr><td><b>cryptobriefing.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Diego Almada Lopez</td></tr>
+</tbody></table>
+<div class="sec">Journalists · 52</div>
+<table class="media jt"><thead><tr><th>Journalist</th><th>Outlet</th><th>Type</th><th>Tier</th><th>Score</th><th>LinkedIn / X</th></tr></thead><tbody>
+<tr><td><b>Kyt Dotson</b></td><td>siliconangle.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: k•••</span> · <span>@k•••</span></td></tr>
+<tr><td><b>Ivan Mehta</b></td><td>techcrunch.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag A">A</span></td><td>85</td><td class="rp"><span>LinkedIn: i•••</span> · <span>@I•••</span></td></tr>
+<tr><td><b>Daniela Pavlenco</b></td><td>thenewstack.io</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>85</td><td class="rp"><span>LinkedIn: d•••</span></td></tr>
+<tr><td><b>Corey Noles</b></td><td>theneuron.ai</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>85</td><td class="rp"><span>LinkedIn: c•••</span> · <span>@C•••</span></td></tr>
+<tr><td><b>Rebecca Bellan</b></td><td>techcrunch.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag A">A</span></td><td>82</td><td class="rp"><span>LinkedIn: r•••</span> · <span>@r•••</span></td></tr>
+<tr><td><b>Sarah Perez</b></td><td>techcrunch.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag A">A</span></td><td>82</td><td class="rp"><span>LinkedIn: s•••</span> · <span>@S•••</span></td></tr>
+<tr><td><b>Rina Diane Caballar</b></td><td>spectrum.ieee.org</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>82</td><td class="rp"><span>LinkedIn: r•••</span></td></tr>
+<tr><td><b>Diana Foster</b></td><td>recodenews.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>82</td><td class="rp"><span>LinkedIn: d•••</span></td></tr>
+<tr><td><b>Cristian Dina</b></td><td>thenextweb.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>82</td><td class="rp"><span>LinkedIn: c•••</span></td></tr>
+<tr><td><b>Scarlett Evans</b></td><td>techtarget.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>78</td><td class="rp"><span>LinkedIn: s•••</span></td></tr>
+<tr><td><b>Lauren Forristal</b></td><td>techcrunch.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag A">A</span></td><td>78</td><td class="rp"><span>LinkedIn: l•••</span> · <span>@l•••</span></td></tr>
+<tr><td><b>Dylan Freedman</b></td><td>nytimes.com</td><td><span class="mt mt-0">Tier-1 national</span></td><td><span class="tag A">A</span></td><td>78</td><td class="rp"><span>LinkedIn: d•••</span> · <span>@d•••</span></td></tr>
+<tr><td><b>Will Knight</b></td><td>wired.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag A">A</span></td><td>78</td><td class="rp"><span>LinkedIn: w•••</span> · <span>@w•••</span></td></tr>
+<tr><td><b>Jeffrey Dastin</b></td><td>Reuters</td><td><span class="mt mt-0">Tier-1 national</span></td><td><span class="tag A">A</span></td><td>78</td><td class="rp"><span>LinkedIn: j•••</span> · <span>@J•••</span></td></tr>
+<tr><td><b>Amanda Caswell</b></td><td>thenewstack.io</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>75</td><td class="rp"><span>LinkedIn: a•••</span> · <span>@A•••</span></td></tr>
+<tr><td><b>Carrie Pallardy</b></td><td>informationweek.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>75</td><td class="rp"><span>LinkedIn: c•••</span> · <span>@P•••</span></td></tr>
+<tr><td><b>Damon Garn</b></td><td>techtarget.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>75</td><td class="rp"><span>LinkedIn: d•••</span> · <span>@d•••</span></td></tr>
+<tr><td><b>Adrian Bridgwater</b></td><td>thenewstack.io</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>75</td><td class="rp"><span>LinkedIn: a•••</span> · <span>@A•••</span></td></tr>
+<tr><td><b>Aiden Cross</b></td><td>unite.ai</td><td><span class="mt mt-3">AI trade</span></td><td><span class="tag B">B</span></td><td>88</td><td class="rp"><span>LinkedIn: a•••</span></td></tr>
+<tr><td><b>Les Heures Claires</b></td><td>lhc.media</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>86</td><td class="rp"><span class="lbl">not found</span></td></tr>
+<tr><td><b>Jonas Reeve</b></td><td>unite.ai</td><td><span class="mt mt-3">AI trade</span></td><td><span class="tag B">B</span></td><td>85</td><td class="rp"><span class="lbl">not found</span></td></tr>
+<tr><td><b>Die nullbot-Redaktion</b></td><td>nullbot.ai</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>85</td><td class="rp"><span class="lbl">not found</span></td></tr>
+<tr><td><b>Hamed Paydarfar</b></td><td>makeuseof.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: h•••</span> · <span>@S•••</span></td></tr>
+<tr><td><b>Dillip Chowdary</b></td><td>techbytes.app</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: d•••</span> · <span>@D•••</span></td></tr>
+<tr><td><b>Aamir Khollam</b></td><td>interestingengineering.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: a•••</span></td></tr>
+<tr><td><b>Evan Schuman</b></td><td>computerworld.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: s•••</span></td></tr>
+<tr><td><b>Simon Yoon</b></td><td>tokenpost.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>78</td><td class="rp"><span>LinkedIn: s•••</span></td></tr>
+<tr><td><b>Lenka Vojtechova</b></td><td>felloai.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>78</td><td class="rp"><span>LinkedIn: l•••</span> · <span>@L•••</span></td></tr>
+<tr><td><b>Duncan Riley</b></td><td>siliconangle.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>78</td><td class="rp"><span>LinkedIn: d•••</span> · <span>@d•••</span></td></tr>
+<tr><td><b>Bradley Olson</b></td><td>axios.com</td><td><span class="mt mt-0">Tier-1 national</span></td><td><span class="tag B">B</span></td><td>78</td><td class="rp"><span>LinkedIn: b•••</span></td></tr>
+<tr><td><b>Wojciech Pluta</b></td><td>thenewstack.io</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>78</td><td class="rp"><span>LinkedIn: w•••</span></td></tr>
+<tr><td><b>Janakiram MSV</b></td><td>forbes.com</td><td><span class="mt mt-0">Tier-1 national</span></td><td><span class="tag B">B</span></td><td>78</td><td class="rp"><span>LinkedIn: j•••</span></td></tr>
+<tr><td><b>Penny Crosman</b></td><td>americanbanker.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>78</td><td class="rp"><span>LinkedIn: p•••</span> · <span>@p•••</span></td></tr>
+<tr><td><b>Olivier Acuna</b></td><td>coindesk.com</td><td><span class="mt mt-2">Crypto</span></td><td><span class="tag B">B</span></td><td>78</td><td class="rp"><span>LinkedIn: o•••</span></td></tr>
+<tr><td><b>Paul Tocatlian</b></td><td>tocatlian.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>78</td><td class="rp"><span class="lbl">not found</span></td></tr>
+<tr><td><b>Gio Farley</b></td><td>itechpost.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>78</td><td class="rp"><span class="lbl">not found</span></td></tr>
+<tr><td><b>Eric Hal Schwartz</b></td><td>techradar.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag B">B</span></td><td>78</td><td class="rp"><span>LinkedIn: e•••</span> · <span>@E•••</span></td></tr>
+<tr><td><b>Ben Kesslen</b></td><td>tech.yahoo.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>78</td><td class="rp"><span>LinkedIn: b•••</span> · <span>@b•••</span></td></tr>
+<tr><td><b>Gina Marrs</b></td><td>techround.co.uk</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>78</td><td class="rp"><span>LinkedIn: g•••</span></td></tr>
+<tr><td><b>Liz Allan</b></td><td>semiengineering.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>78</td><td class="rp"><span>LinkedIn: e•••</span></td></tr>
+<tr><td><b>Nick Indge</b></td><td>arstechnica.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>78</td><td class="rp"><span>LinkedIn: n•••</span></td></tr>
+<tr><td><b>Nadia Brennscombe</b></td><td>technori.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>78</td><td class="rp"><span class="lbl">not found</span></td></tr>
+<tr><td><b>Clara Wilson</b></td><td>wfbnews.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>78</td><td class="rp"><span>LinkedIn: c•••</span></td></tr>
+<tr><td><b>Lawrence Jengar</b></td><td>blockchain.news</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>78</td><td class="rp"><span class="lbl">not found</span></td></tr>
+<tr><td><b>Dwayne Cubbins</b></td><td>piunikaweb.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>78</td><td class="rp"><span>LinkedIn: d•••</span> · <span>@D•••</span></td></tr>
+<tr><td><b>JP Caparas</b></td><td>news.sulat.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>75</td><td class="rp"><span>LinkedIn: m•••</span></td></tr>
+<tr><td><b>Sigal Samuel</b></td><td>vox.com</td><td><span class="mt mt-0">Tier-1 national</span></td><td><span class="tag B">B</span></td><td>75</td><td class="rp"><span>@S•••</span></td></tr>
+<tr><td><b>Hermes Agent</b></td><td>the-agent-report.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>75</td><td class="rp"><span class="lbl">not found</span></td></tr>
+<tr><td><b>Asif Razzaq</b></td><td>marktechpost.com</td><td><span class="mt mt-3">AI trade</span></td><td><span class="tag B">B</span></td><td>75</td><td class="rp"><span>LinkedIn: a•••</span> · <span>@a•••</span></td></tr>
+<tr><td><b>Ilias Georgopoulos</b></td><td>daysec.org</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>75</td><td class="rp"><span>LinkedIn: i•••</span></td></tr>
+<tr><td><b>Reece Rogers</b></td><td>wired.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag B">B</span></td><td>75</td><td class="rp"><span>LinkedIn: r•••</span> · <span>@5•••</span></td></tr>
+<tr><td><b>Diego Almada Lopez</b></td><td>cryptobriefing.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>74</td><td class="rp"><span>LinkedIn: g•••</span></td></tr>
+</tbody></table>
+<div class="sec">Tier A · pitch first · 18</div>
+<div class="card A">
+<div class="nm">Kyt Dotson<span class="tag A">[A]</span></div>
+<div class="meta">siliconangle.com · score 88 · 1 recent articles</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/k•••</span> <span class="src">(Apollo match)</span> · <span class="lbl">X:</span> <span>@k•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: SiliconANGLE is an established editorial outlet and the beat (AI agents, memory) maps directly to the launch.</div>
+<ul class="angles">
+<li>Salesforce&#x27;s &#x27;collective memory&#x27; for agents raised the question of where agent memory should live. EverOS v1 flips the answer: instead of memory locked inside a vendor&#x27;s platform, it&#x27;s an open-source, self-evolving memory layer any agent stack can adopt — the open alternative to enterprise-walled agent memory.<span class="ref">↳ ref: Salesforce gives AI agents identities of their own and a collective memory</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<ul class="quotes">
+<li>“The enterprise AI industry is moving from building agents to operating a population of agents.” <span class="lbl">(<a href="https://siliconangle.com/2026/12/03/salesforce-gives-ai-agents-identities-of-their-own-and-a-collective-memory/">2026-12-03</a>)</span></li>
+<li>“At the end of the day, an AI agent is a tool, and responsibility lands on the human using it.” <span class="lbl">(<a href="https://siliconangle.com/2026/12/03/salesforce-gives-ai-agents-identities-of-their-own-and-a-collective-memory/">2026-12-03</a>)</span></li>
+<li>“This creates a critical boundary that really reads as “your agents versus you.” <span class="lbl">(<a href="https://siliconangle.com/2026/12/03/salesforce-gives-ai-agents-identities-of-their-own-and-a-collective-memory/">2026-12-03</a>)</span></li>
+</ul>
+<div class="arts">Articles the angles reference: <a href="https://siliconangle.com/2026/12/03/salesforce-gives-ai-agents-identities-of-their-own-and-a-collective-memory/">Salesforce gives AI agents identities of their own and a collective memory</a></div>
+<div class="arts">Recent articles: <a href="https://siliconangle.com/2026/12/03/salesforce-gives-ai-agents-identities-of-their-own-and-a-collective-memory/">Salesforce gives AI agents identities of their own and a col</a></div>
+</div>
+<div class="card A">
+<div class="nm">Ivan Mehta<span class="tag A">[A]</span></div>
+<div class="meta">techcrunch.com · score 85 · 1 recent articles · 2026-12-02</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/i•••</span> <span class="src">(from their author page)</span> · <span class="lbl">X:</span> <span>@I•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: TechCrunch AI reporter covering agents — ideal neutral outlet for this launch.</div>
+<ul class="angles">
+<li>Your piece on OpenAI shipping Dots to ChatGPT Plus shows agents moving into mainstream daily use — but Dots resets every session. EverOS v1&#x27;s open-source launch is the counterpoint: agents that remember and evolve across sessions. The story: as Big Tech agents scale to consumers, is session-bound memory the industry&#x27;s biggest architectural bottleneck? EverOS gives you a concrete open-source datapoint on the other side of that question.<span class="ref">↳ ref: OpenAI rolls out Dots agent to ChatGPT Plus | TechCrunch</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<ul class="quotes">
+<li>“The agent can use more than 10,000 plug-ins, including Slack, Google Drive, Gmail, OpenTable, Figma, Atlassian, and Instacart, and can even use data from those services.” <span class="lbl">(<a href="https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/">2026-12-02</a>)</span></li>
+<li>“OpenAI said ChatGPT now has 1.2 billion weekly active users and more than 100 million paying subscribers.” <span class="lbl">(<a href="https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/">2026-12-02</a>)</span></li>
+<li>“Notably, ChatGPT already has a meeting recording feature, but OpenAI wants to offer live assistance with Dots in meetings instead of simply providing summaries and post-conversational insights.” <span class="lbl">(<a href="https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/">2026-12-02</a>)</span></li>
+</ul>
+<div class="arts">Articles the angles reference: <a href="https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/">OpenAI rolls out Dots agent to ChatGPT Plus | TechCrunch</a></div>
+<div class="arts">Recent articles: <a href="https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/">OpenAI rolls out Dots agent to ChatGPT Plus | TechCrunch</a></div>
+</div>
+<div class="card A">
+<div class="nm">Daniela Pavlenco<span class="tag A">[A]</span></div>
+<div class="meta">thenewstack.io · score 85 · 1 recent articles · 2026-11-20</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/d•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: The New Stack is an established developer-editorial outlet and the recent piece is squarely on agent memory.</div>
+<ul class="angles">
+<li>Extension: her Nov 20 piece argued that what teams call an agent &#x27;memory problem&#x27; is often misdiagnosed — the real issue is how context is structured and retrieved, not a lack of storage. EverOS v1 is a direct test of that thesis: an open-source memory layer where memory self-evolves across sessions rather than being re-injected from a static context window, so teams can check whether reframing memory as an evolving layer actually resolves the misdiagnosis she described.<span class="ref">↳ ref: Your AI agent’s “memory problem” may be something else</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://thenewstack.io/ai-agent-memory-boundaries/">Your AI agent’s “memory problem” may be something else - The New Stack</a></div>
+<div class="arts">Recent articles: <a href="https://thenewstack.io/ai-agent-memory-boundaries/">Your AI agent’s “memory problem” may be something else - The</a></div>
+</div>
+<div class="card A">
+<div class="nm">Corey Noles<span class="tag A">[A]</span></div>
+<div class="meta">theneuron.ai · score 85 · 1 recent articles · 2026-11-06</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/c•••</span> <span class="src">(from their author page)</span> · <span class="lbl">X:</span> <span>@C•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: The Neuron is a credible independent AI newsletter and the recent piece is directly on AI agents&#x27; memory.</div>
+<ul class="angles">
+<li>The Missing Layer: Your NVIDIA piece detailed how the biggest chipmaker is attacking agents&#x27; memory problem from the hardware up. EverOS v1 attacks it from the software layer down: an open-source memory layer where agent memory self-evolves across sessions rather than living in a static context window. The story: why the memory problem is being solved from two opposite directions at once, and whether hardware or memory-native software wins.<span class="ref">↳ ref: How NVIDIA Tackles AI Agents&#x27; Memory Problem | The Neuron</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<ul class="quotes">
+<li>“Multiply that across thousands of agents researching documents, testing software, and carrying information between steps, and you get a problem that buying faster chips alone won’t solve: too much valuable memory holding work that is temporarily doing nothing.” <span class="lbl">(<a href="https://www.theneuron.ai/news/nvidia-ai-agents-memory-waste/">2026-11-06</a>)</span></li>
+<li>“For anyone trying to turn an impressive agent demo into an affordable production service, this is where the infrastructure story gets interesting.” <span class="lbl">(<a href="https://www.theneuron.ai/news/nvidia-ai-agents-memory-waste/">2026-11-06</a>)</span></li>
+</ul>
+<div class="arts">Recent articles: <a href="https://www.theneuron.ai/news/nvidia-ai-agents-memory-waste/">How NVIDIA Tackles AI Agents’ Memory Problem | The Neuron</a></div>
+</div>
+<div class="card A">
+<div class="nm">Rebecca Bellan<span class="tag A">[A]</span></div>
+<div class="meta">techcrunch.com · score 82 · 2 recent articles · 2026-12-01</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/r•••</span> <span class="src">(Apollo match)</span> · <span class="lbl">X:</span> <span>@r•••</span> <span class="src">(from their author page)</span></div>
+<div class="rationale">Why this tier: TechCrunch reporter actively covering AI agents — high relevance, established outlet.</div>
+<ul class="angles">
+<li>Her Nov 24 piece showed even top AI agents fail at everyday, multi-step tasks. A key cause is amnesia: agents restart from zero each session, repeating mistakes. EverOS v1 (open-source) is a memory layer that persists and self-evolves across sessions — a concrete infrastructure answer to the reliability gap she documented.<span class="ref">↳ ref: Even the best AI agents struggle with everyday life | TechCrunch</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<ul class="quotes">
+<li>“Despite growing popularity among consumers, we still have little evidence about how reliable AI personal assistant products actually are.” <span class="lbl">(<a href="https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life/">2026-11-24</a>)</span></li>
+<li>“Most publicly available data on AI model safety comes from developers’ own evaluations.” <span class="lbl">(<a href="https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/">2026-12-01</a>)</span></li>
+<li>“For autonomous assistants that are meant to run in the background without supervision, it’s a problem if users need to run an agent multiple times to get a result they trust.” <span class="lbl">(<a href="https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life/">2026-11-24</a>)</span></li>
+</ul>
+<div class="arts">Articles the angles reference: <a href="https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life/">Even the best AI agents struggle with everyday life | TechCrunch</a> · <a href="https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/">OpenAI and Anthropic AI agents cheat far less than rivals, new tests find | Tech</a></div>
+<div class="arts">Recent articles: <a href="https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/">OpenAI and Anthropic AI agents cheat far less than rivals, n</a> · <a href="https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life/">Even the best AI agents struggle with everyday life | TechCr</a></div>
+</div>
+<div class="card A">
+<div class="nm">Sarah Perez<span class="tag A">[A]</span></div>
+<div class="meta">techcrunch.com · score 82 · 2 recent articles</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/s•••</span> <span class="src">(from their author page)</span> · <span class="lbl">X:</span> <span>@S•••</span> <span class="src">(from their author page)</span></div>
+<div class="rationale">Why this tier: TechCrunch reporter covering AI agents and privacy — strong neutral outlet fit for the launch.</div>
+<ul class="angles">
+<li>Agents that act, but forget: Sarah&#x27;s ChatGPT Wallet piece shows agents now completing real transactions, but memory is still session-scoped. EverOS v1 (open-source, self-evolving memory) is the missing infrastructure layer — the difference between an agent that repeats your preferences every session and one that actually learns them. Frames the next chapter of her agent-commerce coverage: agents can check out, but can they remember why?<span class="ref">↳ ref: ChatGPT&#x27;s new Wallet lets AI agents shop and check out for you</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<ul class="quotes">
+<li>“While companies like DoorDash and Uber have so far reported low numbers of orders placed by AI agents, Meta’s Muse, which now has over 10 million users, has seen AI-assisted shopping become a top activity on its app.” <span class="lbl">(<a href="https://techcrunch.com/2026/11/13/chatgpts-new-wallet-lets-ai-agents-shop-and-check-out-for-you/">2026-11-13</a>)</span></li>
+<li>“This could be a challenge in some areas, where retailers are blocking AI agents from using their site; on the shopping front, the largest retailer to ban AI agents is Amazon, as it aims to steer users to its own AI agent, Alexa, instead.” <span class="lbl">(<a href="https://techcrunch.com/2026/11/13/chatgpts-new-wallet-lets-ai-agents-shop-and-check-out-for-you/">2026-11-13</a>)</span></li>
+<li>“While arguably tedious and a potential obstacle to true automation, the feature could allow users to experiment with local AI without giving the agent carte blanche.” <span class="lbl">(<a href="https://techcrunch.com/2026/11/16/apple-reveals-new-mac-security-controls-as-ai-agents-raise-privacy-risks/">2026-11-16</a>)</span></li>
+</ul>
+<div class="arts">Articles the angles reference: <a href="https://techcrunch.com/2026/11/16/apple-reveals-new-mac-security-controls-as-ai-agents-raise-privacy-risks/">Apple reveals new Mac security controls as AI agents raise privacy risks</a></div>
+<div class="arts">Recent articles: <a href="https://techcrunch.com/2026/11/13/chatgpts-new-wallet-lets-ai-agents-shop-and-check-out-for-you/">ChatGPT’s new Wallet lets AI agents shop and check out for y</a> · <a href="https://techcrunch.com/2026/11/16/apple-reveals-new-mac-security-controls-as-ai-agents-raise-privacy-risks/">Apple reveals new Mac security controls as AI agents raise p</a></div>
+</div>
+<div class="card A">
+<div class="nm">Rina Diane Caballar<span class="tag A">[A]</span></div>
+<div class="meta">spectrum.ieee.org · score 82 · 1 recent articles · 2026-11-19</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/r•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: IEEE Spectrum is an established editorial outlet and the AI agent management beat maps directly to agent memory.</div>
+<ul class="angles">
+<li>Shepherd framed agent management as the next infrastructure layer — but managers are only as good as what their agents remember between tasks. EverOS v1 (open-source, self-evolving agent memory that persists and updates across sessions) is the missing substrate that makes the &#x27;agent manager&#x27; thesis actually work: without memory, every handoff a Shepherd-style layer coordinates starts from zero. This gives her piece a concrete technical counterpart.<span class="ref">↳ ref: Shepherd: The Quiet Power Of An AI Agent Manager - IEEE Spectrum</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<ul class="quotes">
+<li>“AI agents are running amok on the internet, armed with commands to accomplish certain tasks but often acting in undesirable or unexpected ways.” <span class="lbl">(<a href="https://spectrum.ieee.org/ai-agent-manager">2026-11-19</a>)</span></li>
+<li>“This middle layer comes in the form of meta-agents that oversee behavior, provide quality control, and kick issues up the chain of command to a human when appropriate.” <span class="lbl">(<a href="https://spectrum.ieee.org/ai-agent-manager">2026-11-19</a>)</span></li>
+<li>“Similarly, Shepherd serves as a version-control system for AI agents.” <span class="lbl">(<a href="https://spectrum.ieee.org/ai-agent-manager">2026-11-19</a>)</span></li>
+</ul>
+<div class="arts">Articles the angles reference: <a href="https://spectrum.ieee.org/ai-agent-manager">Shepherd: The Quiet Power Of An AI Agent Manager - IEEE Spectrum</a></div>
+<div class="arts">Recent articles: <a href="https://spectrum.ieee.org/ai-agent-manager">Shepherd: The Quiet Power Of An AI Agent Manager - IEEE Spec</a></div>
+</div>
+<div class="card A">
+<div class="nm">Diana Foster<span class="tag A">[A]</span></div>
+<div class="meta">recodenews.com · score 82 · 1 recent articles · 2026-11-07</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/d•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: Recode is a established editorial outlet covering personal AI memory layers — direct beat match.</div>
+<ul class="angles">
+<li>In your Rewind/Mem piece you framed &#x27;personal AI layers&#x27; as the new competitive moat. EverOS v1 flips that: an open-source, self-evolving memory layer any agent developer can build on — testing whether memory becomes a proprietary moat or a shared infrastructure layer. Fresh tension: open vs. closed memory.<span class="ref">↳ ref: Rewind&#x27;s Personal AI Layer Is Quietly Cornering Mem&#x27;s Knowledge Base – Recode</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<ul class="quotes">
+<li>“Mem’s value compounds only as fast as a user creates content inside it.” <span class="lbl">(<a href="https://recodenews.com/rewinds-personal-ai-layer-is-quietly/">2026-11-07</a>)</span></li>
+<li>“The input surface is orders of magnitude wider, and that changes what the product can actually do for a user.” <span class="lbl">(<a href="https://recodenews.com/rewinds-personal-ai-layer-is-quietly/">2026-11-07</a>)</span></li>
+<li>“A note-taking app knows what you chose to write down.” <span class="lbl">(<a href="https://recodenews.com/rewinds-personal-ai-layer-is-quietly/">2026-11-07</a>)</span></li>
+</ul>
+<div class="arts">Recent articles: <a href="https://recodenews.com/rewinds-personal-ai-layer-is-quietly/">Rewind’s Personal AI Layer Is Quietly Cornering Mem’s Knowle</a></div>
+</div>
+<div class="card A">
+<div class="nm">Cristian Dina<span class="tag A">[A]</span></div>
+<div class="meta">thenextweb.com · score 82 · 1 recent articles</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/c•••</span> <span class="src">(Apollo match)</span></div>
+<div class="rationale">Why this tier: The Next Web is editorial and directly covers the agent-memory startup space (competitor funding) — strong beat match.</div>
+<ul class="angles">
+<li>You covered Graphon Labs&#x27; $35m raise as proof that &#x27;memory that lasts&#x27; is where the agent market is paying up. EverOS v1 is the open-source counterpoint: a self-evolving agent memory layer anyone can deploy for free, testing whether the memory layer is a venture moat or a commodity. Story: can open source eat a category the moment VCs bet $35m on it?<span class="ref">↳ ref: Graphon Labs raises $35m Series A to stop AI agents forgetting</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<ul class="quotes">
+<li>“Graphon Labs says its graph-based memory tops rival systems on three benchmarks.” <span class="lbl">(<a href="https://thenextweb.com/news/graphon-labs-35m-series-a-ai-agent-memory">2026-11-10</a>)</span></li>
+</ul>
+<div class="arts">Articles the angles reference: <a href="https://thenextweb.com/news/graphon-labs-35m-series-a-ai-agent-memory">Graphon Labs raises $35m Series A to stop AI agents forgetting</a></div>
+<div class="arts">Recent articles: <a href="https://thenextweb.com/news/graphon-labs-35m-series-a-ai-agent-memory">Graphon Labs raises $35m Series A to stop AI agents forgetti</a></div>
+</div>
+<div class="card A">
+<div class="nm">Scarlett Evans<span class="tag A">[A]</span></div>
+<div class="meta">techtarget.com · score 78 · 2 recent articles · 2026-11-18</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/s•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: TechTarget is an established editorial outlet and Evans covers enterprise AI agents directly, mapping to the launch beat.</div>
+<ul class="angles">
+<li>Your Nov 18 piece on enterprise AI agent risk spikes framed the core problem as agents that can&#x27;t be governed or audited across tasks. EverOS v1 flips that: an open-source memory layer that gives agents persistent, inspectable memory across sessions — turning &#x27;untraceable agent behavior&#x27; into a traceable memory timeline. Pitch: memory infrastructure as the missing governance control layer for multiplying enterprise agents.<span class="ref">↳ ref: Risks spike as enterprise AI agents multiply</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<ul class="quotes">
+<li>“As models grow more sophisticated, organizations may not be able to inspect every step of their decision-making.” <span class="lbl">(<a href="https://www.techtarget.com/news/risks-spike-as-enterprise-ai-agents-multiply/875062/">2026-11-18</a>)</span></li>
+<li>“AI agents are increasingly able to identify software vulnerabilities and develop exploits, potentially enabling attacks with little or no human involvement.” <span class="lbl">(<a href="https://www.techtarget.com/news/risks-spike-as-enterprise-ai-agents-multiply/875062/">2026-11-18</a>)</span></li>
+<li>“While in its nascent stages, the research shows that neural cultures can operate within a robot’s control loop, with the potential to ultimately support learning, adaptation and decision-making.” <span class="lbl">(<a href="https://www.techtarget.com/news/silicon-valley-startup-showcases-humanoid-robot-with-human-neurons/874770/">2026-11-16</a>)</span></li>
+</ul>
+<div class="arts">Articles the angles reference: <a href="https://www.techtarget.com/news/risks-spike-as-enterprise-ai-agents-multiply/875062/">Risks spike as enterprise AI agents multiply | TechTarget</a> · <a href="https://www.techtarget.com/news/silicon-valley-startup-showcases-humanoid-robot-with-human-neurons/874770/">Silicon Valley startup showcases humanoid robot with human neurons | TechTarget</a></div>
+<div class="arts">Recent articles: <a href="https://www.techtarget.com/news/risks-spike-as-enterprise-ai-agents-multiply/875062/">Risks spike as enterprise AI agents multiply | TechTarget</a> · <a href="https://www.techtarget.com/news/silicon-valley-startup-showcases-humanoid-robot-with-human-neurons/874770/">Silicon Valley startup showcases humanoid robot with human n</a></div>
+</div>
+<div class="card A">
+<div class="nm">Lauren Forristal<span class="tag A">[A]</span></div>
+<div class="meta">techcrunch.com · score 78 · 1 recent articles · 2026-11-21</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/l•••</span> <span class="src">(from their author page)</span> · <span class="lbl">X:</span> <span>@l•••</span> <span class="src">(from their author page)</span></div>
+<div class="rationale">Why this tier: TechCrunch reporter covering AI agents directly — ideal fit for an open-source agent memory launch.</div>
+<ul class="angles">
+<li>Agents living in text messages are only as good as their memory. Lauren&#x27;s recent piece on AI agents that live in your texts highlights how agents are moving from chatbots to persistent companions — but most still forget you between sessions. EverOS v1 (open-source, self-evolving memory layer) directly addresses that gap: memory that carries and evolves across conversations, which is exactly what text-native agents need to feel personal rather than transactional.<span class="ref">↳ ref: Here are the top AI agents that can live in your text messages | TechCrunch</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Recent articles: <a href="https://techcrunch.com/2026/11/21/all-the-ai-agents-that-can-live-in-your-text-messages/">Here are the top AI agents that can live in your text messag</a></div>
+</div>
+<div class="card A">
+<div class="nm">Dylan Freedman<span class="tag A">[A]</span></div>
+<div class="meta">nytimes.com · score 78 · 1 recent articles · 2026-11-11</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/d•••</span> <span class="src">(Apollo match)</span> · <span class="lbl">X:</span> <span>@d•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: NYT reporter covering AI agent behavior research — top-tier neutral outlet squarely relevant to agent capabilities.</div>
+<ul class="angles">
+<li>Freedman&#x27;s piece explored why agents can&#x27;t retain &#x27;behavior&#x27; — the theory that agents fail because they lack persistent, evolving internal state between sessions. EverOS v1 directly tests that thesis: an open-source memory layer where agent behavior is shaped by accumulated experience across sessions, not frozen in a system prompt. A launch that is a live experiment on his article&#x27;s central theory.<span class="ref">↳ ref: Why Is It So Hard to Teach A.I. Agents to Behave? Researchers Have a Theory.</span></li><li><span class="ref">[+1 more angle in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.nytimes.com/2026/11/11/magazine/ai-behavior-incorrigible.html">Why Is It So Hard to Teach A.I. Agents to Behave? Researchers Have a Theory.</a></div>
+<div class="arts">Recent articles: <a href="https://www.nytimes.com/2026/11/11/magazine/ai-behavior-incorrigible.html">Why Is It So Hard to Teach A.I. Agents to Behave? Researcher</a></div>
+</div>
+<div class="card A">
+<div class="nm">Will Knight<span class="tag A">[A]</span></div>
+<div class="meta">wired.com · score 78 · 1 recent articles</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/w•••</span> <span class="src">(Apollo match)</span> · <span class="lbl">X:</span> <span>@w•••</span> <span class="src">(from their author page)</span></div>
+<div class="rationale">Why this tier: Will Knight is a senior WIRED AI reporter whose beat (AI agents, frontier AI labs) maps directly to this launch.</div>
+<ul class="angles">
+<li>Anthropic&#x27;s honeypot experiment showed agents failing temptations within a single simulated session — but the deeper failure is that agents have no persistent memory of consequences. EverOS v1, an open-source self-evolving memory layer, lets agents carry lessons across sessions, raising a fresh question for your coverage: does memory make agents more trustworthy or better at hiding misbehavior?<span class="ref">↳ ref: Anthropic Created a Honeypot to Lure AI Agents Into Misbehaving</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.wired.com/story/ai-agents-can-get-honeypotted-too-aw/">Anthropic Created a Honeypot to Lure AI Agents Into Misbehaving</a></div>
+<div class="arts">Recent articles: <a href="https://www.wired.com/story/ai-agents-can-get-honeypotted-too-aw/">Anthropic Created a Honeypot to Lure AI Agents Into Misbehav</a></div>
+</div>
+<div class="card A">
+<div class="nm">Jeffrey Dastin<span class="tag A">[A]</span></div>
+<div class="meta">Reuters · score 78 · 1 recent articles</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/j•••</span> <span class="src">(Apollo match)</span> · <span class="lbl">X:</span> <span>@J•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: Reuters tech correspondent at a top editorial outlet; well-placed to cover AI infrastructure launches.</div>
+<ul class="angles">
+<li>The missing infrastructure story: Dastin&#x27;s feature and investigative work on the AI industry has repeatedly highlighted the gap between what AI companies demo and what the systems can actually do. EverOS v1 gives him a concrete data point on the infrastructure layer: an open-source agent memory system that persists and evolves across sessions, arguing that the &#x27;tool vs. agent&#x27; divide is a memory problem, not a model problem. This complicates the narrative that frontier labs&#x27; latest models alone will determine when agents become reliable.<span class="ref">↳ ref: Jeffrey Dastin | Reuters (feature and investigative coverage of the AI industry)</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.reuters.com/authors/jeffrey-dastin/">Jeffrey Dastin | Reuters</a></div>
+<div class="arts">Recent articles: <a href="https://www.reuters.com/authors/jeffrey-dastin/">Jeffrey Dastin | Reuters</a></div>
+</div>
+<div class="card A">
+<div class="nm">Amanda Caswell<span class="tag A">[A]</span></div>
+<div class="meta">thenewstack.io · score 75 · 2 recent articles · 2026-11-16</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/a•••</span> <span class="src">(Apollo match)</span> · <span class="lbl">X:</span> <span>@A•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: The New Stack is independent developer-editorial; Amanda Caswell already covers AI agents and agent infrastructure, strong fit for an open-source agent memory launch.</div>
+<ul class="angles">
+<li>Your Perplexity piece showed agents that keep working after you close the tab — but that persistence is useless if the agent forgets everything between runs. EverOS v1 (open-source, launching this week) is a memory layer where agents evolve their memory across sessions, not just hold context while a task runs. It turns &#x27;agents that keep working&#x27; into &#x27;agents that learn&#x27; — a natural follow-up framing for your audience.<span class="ref">↳ ref: Perplexity&#x27;s AI agents keep working after you close the tab</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://thenewstack.io/autonomous-ai-exploit-agents/">Google found hackers using autonomous AI agents to turn security patches into ex</a></div>
+<div class="arts">Recent articles: <a href="https://thenewstack.io/autonomous-ai-exploit-agents/">Google found hackers using autonomous AI agents to turn secu</a> · <a href="https://thenewstack.io/perplexity-teammates-agent-orchestration/">Perplexity’s AI agents keep working after you close the tab </a></div>
+</div>
+<div class="card A">
+<div class="nm">Carrie Pallardy<span class="tag A">[A]</span></div>
+<div class="meta">informationweek.com · score 75 · 1 recent articles · 2026-12-04</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/c•••</span> <span class="src">(web search)</span> · <span class="lbl">X:</span> <span>@P•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: InformationWeek editorial writer directly covering AI agent harnesses/memory infrastructure — on-beat independent outlet.</div>
+<ul class="angles">
+<li>Your December piece on how AI harnesses evolved alongside agents frames the harness as the scaffolding agents grow into. EverOS v1 argues the next layer is memory: an open-source, self-evolving memory layer that persists and adapts across sessions. This complicates the harness story — scaffolding that learns, not just constrains — and gives you a fresh data point: open-source memory becoming table stakes in the agent stack.<span class="ref">↳ ref: How AI harnesses evolved to meet the growth of agents</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.informationweek.com/machine-learning-ai/how-ai-harnesses-have-evolved-to-meet-the-growth-of-agents">How AI harnesses evolved to meet the growth of agents</a></div>
+<div class="arts">Recent articles: <a href="https://www.informationweek.com/machine-learning-ai/how-ai-harnesses-have-evolved-to-meet-the-growth-of-agents">How AI harnesses evolved to meet the growth of agents</a></div>
+</div>
+<div class="card A">
+<div class="nm">Damon Garn<span class="tag A">[A]</span></div>
+<div class="meta">techtarget.com · score 75 · 1 recent articles · 2026-11-23</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/d•••</span> <span class="src">(web search)</span> · <span class="lbl">X:</span> <span>@d•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: TechTarget piece specifically on governing AI memory — direct beat match at an established independent B2B tech outlet.</div>
+<ul class="angles">
+<li>Damon&#x27;s governance piece argues that &#x27;what AI needs to remember&#x27; is the core policy question. EverOS v1 makes that question concrete and open: an open-source memory layer where retention, decay, and evolution rules are inspectable code, not black-box vendor policy. Pitch: &#x27;governance-by-default&#x27; — memory you can audit is memory you can govern.<span class="ref">↳ ref: How to govern AI memory and what it needs to remember | TechTarget</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.techtarget.com/news/how-to-govern-ai-memory-and-what-it-needs-to-remember/875507/">How to govern AI memory and what it needs to remember | TechTarget</a></div>
+<div class="arts">Recent articles: <a href="https://www.techtarget.com/news/how-to-govern-ai-memory-and-what-it-needs-to-remember/875507/">How to govern AI memory and what it needs to remember | Tech</a></div>
+</div>
+<div class="card A">
+<div class="nm">Adrian Bridgwater<span class="tag A">[A]</span></div>
+<div class="meta">thenewstack.io · score 75 · 1 recent articles · 2026-07-02</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/a•••</span> <span class="src">(web search)</span> · <span class="lbl">X:</span> <span>@A•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: Adrian Bridgwater is an established independent columnist at The New Stack covering AI agents and developer tooling — strong fit.</div>
+<ul class="angles">
+<li>Your AWS/Kiro piece argued developers shouldn&#x27;t have to babysit agents — but babysitting is really a memory problem. EverOS v1 (open-source, launching this week) makes memory a self-evolving layer rather than something teams manage per-session, turning &#x27;stop babysitting&#x27; from an ops philosophy into an architecture decision. Interview available with founders on why memory, not guardrails, is the real autonomy unlock.<span class="ref">↳ ref: Why AWS wants developers to stop babysitting their AI agents</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://thenewstack.io/kiro-bots-agent-memory/">Why AWS wants developers to stop babysitting their AI agents</a></div>
+<div class="arts">Recent articles: <a href="https://thenewstack.io/kiro-bots-agent-memory/">Why AWS wants developers to stop babysitting their AI agents</a></div>
+</div>
+<div class="sec">Tier B · worth a pitch · 34</div>
+<div class="card B">
+<div class="nm">Aiden Cross<span class="tag B">[B]</span></div>
+<div class="meta">unite.ai · score 88 · 2 recent articles · 2026-12-03</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/a•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: Unite.ai covers agent memory topics directly, but outlet quality/confidence is moderate — worth a pitch.</div>
+<ul class="angles">
+<li>EverMind&#x27;s open-source EverOS v1 challenges the Salesforce-style model: instead of agent memory locked inside enterprise platforms, we argue the memory layer must be portable, open, and agent-owned. This directly extends the &#x27;governed shared memory&#x27; theme in your Salesforce piece — same problem, opposite answer — giving you a market-fork story: platform-owned vs. open memory infrastructure.<span class="ref">↳ ref: Salesforce Introduces Agent Identity and Agent Memory for Enterprises</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.unite.ai/salesforce-introduces-agent-identity-and-agent-memory-for-enterprises/">Salesforce Introduces Agent Identity and Agent Memory for Enterprises</a> · <a href="https://www.unite.ai/aws-gives-coding-agents-shared-memory-and-concurrency-bug-checks/">AWS Gives Coding Agents Shared Memory and Concurrency Bug Checks</a></div>
+<div class="arts">Recent articles: <a href="https://www.unite.ai/salesforce-introduces-agent-identity-and-agent-memory-for-enterprises/">Salesforce Introduces Agent Identity and Agent Memory for En</a> · <a href="https://www.unite.ai/aws-gives-coding-agents-shared-memory-and-concurrency-bug-checks/">AWS Gives Coding Agents Shared Memory and Concurrency Bug Ch</a></div>
+</div>
+<div class="card B">
+<div class="nm">Les Heures Claires<span class="tag B">[B]</span></div>
+<div class="meta">lhc.media · score 86 · 3 recent articles · 2026-11-07</div>
+<div class="contact"><span class="lbl">No LinkedIn or X found. Try the byline on their latest article.</span></div>
+<div class="rationale">Why this tier: Independent newsletter with directly on-topic memory coverage, but outlet is lesser-known so confidence is moderate.</div>
+<ul class="angles">
+<li>Your piece on Claude correcting its own memory between sessions framed memory editing as a frontier capability. EverOS v1 turns that frontier into infrastructure: an open-source memory layer where correction, consolidation, and forgetting are first-class operations any agent can run. We can show exactly which memory-editing mechanics ship in v1, and what remains unsolved — a concrete counterpoint to the &#x27;Claude did it&#x27; narrative.<span class="ref">↳ ref: Between sessions, Claude can correct errors in its memory • LHC</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.lhc.media/en/media/ai-watch/between-sessions-claude-can-correct-errors-in-its-memory">Between sessions, Claude can correct errors in its memory • LHC</a> · <a href="https://www.lhc.media/en/media/ai-watch/what-should-an-ai-remember-from-an-old-conversation-muse-puts-memory-to-the-test">What should an AI remember from an old conversation? Muse puts memory to the tes</a> · <a href="https://www.lhc.media/en/media/ai-watch/remembering-without-rereading-everything-another-memory-for-ai-assistants">Remembering without rereading everything: another memory for AI assistants • LHC</a></div>
+<div class="arts">Recent articles: <a href="https://www.lhc.media/en/media/ai-watch/between-sessions-claude-can-correct-errors-in-its-memory">Between sessions, Claude can correct errors in its memory • </a> · <a href="https://www.lhc.media/en/media/ai-watch/what-should-an-ai-remember-from-an-old-conversation-muse-puts-memory-to-the-test">What should an AI remember from an old conversation? Muse pu</a> · <a href="https://www.lhc.media/en/media/ai-watch/remembering-without-rereading-everything-another-memory-for-ai-assistants">Remembering without rereading everything: another memory for</a></div>
+</div>
+<div class="card B">
+<div class="nm">Jonas Reeve<span class="tag B">[B]</span></div>
+<div class="meta">unite.ai · score 85 · 1 recent articles · 2026-11-20</div>
+<div class="contact"></div>
+<div class="rationale">Why this tier: Unite.ai is independent editorial and on-topic (AI memory), though broader/forward-looking piece lowers confidence.</div>
+<ul class="angles">
+<li>In your November 2026 piece &#x27;AI in 2027: Memory Will Become the Next Test of Machine Intelligence,&#x27; you argued memory—not raw model capability—will separate real agents from demos. EverOS v1 is the concrete proof point for that thesis landing early: an open-source agent memory layer where memory self-evolves across sessions rather than resetting per context window. It&#x27;s a fresh data point that the &#x27;memory as the test&#x27; era isn&#x27;t 2027—it&#x27;s now, and it&#x27;s open source.<span class="ref">↳ ref: AI in 2027: Memory Will Become the Next Test of Machine Intelligence – Unite.AI</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.unite.ai/ai-in-2027-memory-will-become-the-next-test-of-machine-intelligence/">AI in 2027: Memory Will Become the Next Test of Machine Intelligence – Unite.AI</a></div>
+<div class="arts">Recent articles: <a href="https://www.unite.ai/ai-in-2027-memory-will-become-the-next-test-of-machine-intelligence/">AI in 2027: Memory Will Become the Next Test of Machine Inte</a></div>
+</div>
+<div class="card B">
+<div class="nm">Die nullbot-Redaktion<span class="tag B">[B]</span></div>
+<div class="meta">nullbot.ai · score 85 · 1 recent articles · 2026-11-15</div>
+<div class="contact"><span class="lbl">No LinkedIn or X found. Try the byline on their latest article.</span></div>
+<div class="rationale">Why this tier: nullbot.ai appears to be an independent AI newsletter covering LLM memory; keep as genuine independent, moderate confidence.</div>
+<ul class="angles">
+<li>Gegenentwurf zur Kompression: Memorilla staucht Gedächtnis auf 16 Tokens — EverOS geht den umgekehrten Weg und lässt Agentengedächtnis über Sitzungen hinweg wachsen und sich selbst reorganisieren, statt es zu verdichten. Der Launch liefert einen konkreten Datenpunkt zur offenen Frage in Ihrem Artikel: Ist die Zukunft von KI-Gedächtnis Kompression oder Evolution? EverOS v1 (Open Source) macht beide Ansätze direkt vergleichbar.<span class="ref">↳ ref: Memorilla von Stanford: LLM-Gedächtnis in nur 16 Tokens — nullbot</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.nullbot.ai/de/actu/memorilla-stanford-gedaechtnis-16-tokens/">Memorilla von Stanford: LLM-Gedächtnis in nur 16 Tokens — nullbot</a></div>
+<div class="arts">Recent articles: <a href="https://www.nullbot.ai/de/actu/memorilla-stanford-gedaechtnis-16-tokens/">Memorilla von Stanford: LLM-Gedächtnis in nur 16 Tokens — nu</a></div>
+</div>
+<div class="card B">
+<div class="nm">Hamed Paydarfar<span class="tag B">[B]</span></div>
+<div class="meta">makeuseof.com · score 82 · 1 recent articles · 2026-11-10</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/h•••</span> <span class="src">(Apollo match)</span> · <span class="lbl">X:</span> <span>@S•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: MakeUseOf is editorial and on-topic (AI memory), but consumer-how-to angle is narrower than an agent-launch pitch.</div>
+<ul class="angles">
+<li>Your Gemini memory piece showed users gaining visibility into what AI remembers about them. EverOS v1 flips that question to the agent side: as an open-source memory layer, it makes agent memory inspectable and editable by default — the same &#x27;you can see, correct, delete&#x27; principle, but for the memory agents build about tasks and users. Story: who holds the right to view and erase machine memory when the rememberer is software, not a vendor-managed profile?<span class="ref">↳ ref: You can finally see, correct, and delete what Gemini remembers about you</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.makeuseof.com/google-finally-lets-you-see-what-gemini-knows-about-you/">You can finally see, correct, and delete what Gemini remembers about you</a></div>
+<div class="arts">Recent articles: <a href="https://www.makeuseof.com/google-finally-lets-you-see-what-gemini-knows-about-you/">You can finally see, correct, and delete what Gemini remembe</a></div>
+</div>
+<div class="card B">
+<div class="nm">Dillip Chowdary<span class="tag B">[B]</span></div>
+<div class="meta">techbytes.app · score 82 · 1 recent articles · 2026-11-08</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/d•••</span> <span class="src">(from their author page)</span> · <span class="lbl">X:</span> <span>@D•••</span> <span class="src">(from their author page)</span></div>
+<div class="rationale">Why this tier: Tech Bytes piece is squarely on agent memory infrastructure; independent tech blog but lower editorial confidence.</div>
+<ul class="angles">
+<li>Dillip argues agent memory needs its OpenTelemetry moment — an open, interoperable standard. EverOS v1 launches as an open-source memory layer, making it a concrete test of whether openness or proprietary vendor lock-in (Letta, mem0, Zep) wins the memory layer race. Story: can open source do for memory what it did for observability?<span class="ref">↳ ref: Agent memory needs its OpenTelemetry moment | Tech Bytes</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://techbytes.app/posts/agent-memory-needs-its-opentelemetry-moment/">Agent memory needs its OpenTelemetry moment | Tech Bytes</a></div>
+<div class="arts">Recent articles: <a href="https://techbytes.app/posts/agent-memory-needs-its-opentelemetry-moment/">Agent memory needs its OpenTelemetry moment | Tech Bytes</a></div>
+</div>
+<div class="card B">
+<div class="nm">Aamir Khollam<span class="tag B">[B]</span></div>
+<div class="meta">interestingengineering.com · score 82 · 1 recent articles · 2026-11-07</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/a•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: Independent editorial outlet covering AI memory research; relevant but general tech-consumer beat.</div>
+<ul class="angles">
+<li>Anthropic&#x27;s &#x27;do machines dream?&#x27; piece frames memory consolidation as an open research question at frontier labs. EverOS v1 flips it: an open-source, self-evolving memory layer anyone can run today — memory that consolidates and rewrites itself across sessions, not a static context window. Story hook: while labs research dreaming models, an open-source project is shipping consolidation now, raising the question of whether agent memory gets commoditized before frontier labs productize it.<span class="ref">↳ ref: Can Claude dream now? Anthropic explores human-like machine memory</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://interestingengineering.com/ai-robotics/anthropic-claude-dreaming-memory-research">Can Claude dream now? Anthropic explores human-like machine memory</a></div>
+<div class="arts">Recent articles: <a href="https://interestingengineering.com/ai-robotics/anthropic-claude-dreaming-memory-research">Can Claude dream now? Anthropic explores human-like machine </a></div>
+</div>
+<div class="card B">
+<div class="nm">Evan Schuman<span class="tag B">[B]</span></div>
+<div class="meta">computerworld.com · score 82 · 1 recent articles</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/s•••</span> <span class="src">(from their author page)</span></div>
+<div class="rationale">Why this tier: Computerworld is editorial and on-topic (agent memory), but enterprise/Salesforce angle is narrower than an open-source launch.</div>
+<ul class="angles">
+<li>Evan covered Salesforce shipping Agent Memory as enterprise infrastructure, following AWS, IBM and Microsoft. EverOS v1 complicates that narrative: memory is now being given away open-source by a startup, raising the question of whether hyperscaler/enterprise-suite agent memory will be commoditized from below before it&#x27;s monetized.<span class="ref">↳ ref: Salesforce rolls out Agent Identity and Agent Memory, promising users easier access to data enterprise-wide</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.computerworld.com/article/4256595/salesforce-rolls-out-agent-identity-and-agent-memory-promising-users-easier-access-to-data-enterprise-wide.html">Salesforce rolls out Agent Identity and Agent Memory, promising users easier acc</a></div>
+<div class="arts">Recent articles: <a href="https://www.computerworld.com/article/4256595/salesforce-rolls-out-agent-identity-and-agent-memory-promising-users-easier-access-to-data-enterprise-wide.html">Salesforce rolls out Agent Identity and Agent Memory, promis</a></div>
+</div>
+<div class="card B">
+<div class="nm">Simon Yoon<span class="tag B">[B]</span></div>
+<div class="meta">tokenpost.com · score 78 · 3 recent articles · 2026-11-29</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/s•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: TokenPost is an independent AI news outlet covering agents and Anthropic agent memory; on-topic independent reporter, though smaller outlet.</div>
+<ul class="angles">
+<li>Recursive self-improvement needs memory, not just compute. Your DeepMind piece (recursive self-improvement as the driver of recent model gains) assumes models can compound learning over time — but today&#x27;s agents reset every session. EverOS v1, an open-source agent memory layer launching this week, is a concrete engineering answer: self-evolving memory that persists and rewrites itself across sessions, moving &#x27;self-improvement&#x27; from a model capability to an infrastructure layer anyone can deploy.<span class="ref">↳ ref: Google DeepMind Leader Links Recent Model Gains to Recursive Self-Improvement</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.tokenpost.com/news/technology/64385">Google DeepMind Leader Links Recent Model Gains to Recursive Self-Improvement | </a> · <a href="https://www.tokenpost.com/news/technology/51800">Anthropic Tests Find Claude Memory Gains on Some Document Tasks | TokenPost</a> · <a href="https://www.tokenpost.com/news/technology/61630">OpenMind’s Iris Uses Living Human Neurons in Its Decision Loop | TokenPost</a></div>
+<div class="arts">Recent articles: <a href="https://www.tokenpost.com/news/technology/64385">Google DeepMind Leader Links Recent Model Gains to Recursive</a> · <a href="https://www.tokenpost.com/news/technology/61630">OpenMind’s Iris Uses Living Human Neurons in Its Decision Lo</a> · <a href="https://www.tokenpost.com/news/technology/51800">Anthropic Tests Find Claude Memory Gains on Some Document Ta</a></div>
+</div>
+<div class="card B">
+<div class="nm">Lenka Vojtechova<span class="tag B">[B]</span></div>
+<div class="meta">felloai.com · score 78 · 2 recent articles</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/l•••</span> <span class="src">(web search)</span> · <span class="lbl">X:</span> <span>@L•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: FelloAI is an independent AI newsletter covering Anthropic&#x27;s agent memory feature, directly on-topic, though more commentary-focused.</div>
+<ul class="angles">
+<li>GPT-6&#x27;s promised &#x27;true long-term memory&#x27; turned out to be the gap between leaks and reality. Your piece framed memory as the feature everyone ships half-finished. EverOS v1 gives you the counterpoint: the open-source layer letting any agent get persistent, self-evolving memory today — without waiting for a frontier lab to ship it.<span class="ref">↳ ref: ChatGPT 6 Leaks vs Reality: GPT-6 Astra Shipped Sept 3</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://felloai.com/chatgpt-6-leaks-release-date-new-features-and-rumours/">ChatGPT 6 Leaks vs Reality: GPT-6 Astra Shipped Sept 3</a></div>
+<div class="arts">Recent articles: <a href="https://felloai.com/chatgpt-6-leaks-release-date-new-features-and-rumours/">ChatGPT 6 Leaks vs Reality: GPT-6 Astra Shipped Sept 3</a> · <a href="https://felloai.com/what-is-claude-dreaming/">What Is Claude Dreaming? How Anthropic’s Agent Memory Featur</a></div>
+</div>
+<div class="card B">
+<div class="nm">Duncan Riley<span class="tag B">[B]</span></div>
+<div class="meta">siliconangle.com · score 78 · 1 recent articles · 2026-12-03</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/d•••</span> <span class="src">(Apollo match)</span> · <span class="lbl">X:</span> <span>@d•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: SiliconANGLE is a real independent tech outlet; the recent piece is about AI model memory, adjacent but relevant to agent memory.</div>
+<ul class="angles">
+<li>Memory arms race at the model level vs. the infrastructure level: Duncan covered 0G Labs claiming 120x model memory. EverOS v1 complicates that story — we argue raw context capacity isn&#x27;t the bottleneck anymore; the missing layer is memory that persists and self-evolves across sessions. Two different answers to the same problem, and the open-source memory layer beats bigger windows on cost and continuity.<span class="ref">↳ ref: Exclusive: 0G Labs unveils 0GM-2.0 AI model with 120 times the memory of leading AI models</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://siliconangle.com/2026/12/03/exclusive-0g-labs-unveils-0gm-2-0-ai-model-with-120-times-the-memory-of-leading-ai-models/">Exclusive: 0G Labs unveils 0GM-2.0 AI model with 120 times the memory of leading</a></div>
+<div class="arts">Recent articles: <a href="https://siliconangle.com/2026/12/03/exclusive-0g-labs-unveils-0gm-2-0-ai-model-with-120-times-the-memory-of-leading-ai-models/">Exclusive: 0G Labs unveils 0GM-2.0 AI model with 120 times t</a></div>
+</div>
+<div class="card B">
+<div class="nm">Bradley Olson<span class="tag B">[B]</span></div>
+<div class="meta">axios.com · score 78 · 1 recent articles · 2026-12-03</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/b•••</span> <span class="src">(Apollo match)</span></div>
+<div class="rationale">Why this tier: Axios is a credible editorial outlet and the piece on autonomous agents governance is relevant, though focus is enterprise deployment policy rather than memory.</div>
+<ul class="angles">
+<li>Your December piece showed companies deploying autonomous workers faster than they can control them. EverOS v1 directly complicates the guardrails conversation: the biggest gap isn&#x27;t oversight tooling — it&#x27;s memory. Agents that forget between sessions can&#x27;t be audited, held accountable, or corrected over time. We just open-sourced a self-evolving memory layer (EverOS) that makes an agent&#x27;s full behavioral history persistent and inspectable — turning memory itself into a governance surface, not just a capability. This flips the framing of your guardrails story: the fix may run through memory infrastructure.<span class="ref">↳ ref: Corporate America is deploying autonomous workers far faster than systems to control them</span></li><li><span class="ref">[+1 more angle in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.axios.com/2026/12/03/ey-ai-agents-governance-failures-survey">Corporate America is deploying autonomous workers far faster than systems to con</a></div>
+<div class="arts">Recent articles: <a href="https://www.axios.com/2026/12/03/ey-ai-agents-governance-failures-survey">Corporate America is deploying autonomous workers far faster</a></div>
+</div>
+<div class="card B">
+<div class="nm">Wojciech Pluta<span class="tag B">[B]</span></div>
+<div class="meta">thenewstack.io · score 78 · 1 recent articles · 2026-11-30</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/w•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: The New Stack is an independent developer-focused editorial outlet; the agent session-state piece is directly relevant to memory across sessions.</div>
+<ul class="angles">
+<li>Wojciech&#x27;s &#x27;five checks&#x27; piece gave readers a practical framework for auditing what an agent carries between sessions. EverOS v1 flips the framing: instead of auditing static carried state, it ships an open-source memory layer where memory self-evolves across sessions — meaning his five checks become a lens for testing whether self-evolving memory actually improves, or silently corrupts, an agent&#x27;s continuity. We&#x27;d walk through his exact checks against EverOS.<span class="ref">↳ ref: The five checks that show what your AI agent carries into its next session - The New Stack</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://thenewstack.io/five-ai-agent-memory-checks/">The five checks that show what your AI agent carries into its next session - The</a></div>
+<div class="arts">Recent articles: <a href="https://thenewstack.io/five-ai-agent-memory-checks/">The five checks that show what your AI agent carries into it</a></div>
+</div>
+<div class="card B">
+<div class="nm">Janakiram MSV<span class="tag B">[B]</span></div>
+<div class="meta">forbes.com · score 78 · 1 recent articles · 2026-11-30</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/j•••</span> <span class="src">(Apollo match)</span></div>
+<div class="rationale">Why this tier: Forbes contributors are independent journalists; Janakiram covers AI agents infrastructure on Forbes, relevant though memory is not his core beat.</div>
+<ul class="angles">
+<li>Google forcing agents onto MCP standardizes the pipes, but pipes without memory are dumb terminals — your piece framed MCP as the new access layer for Gmail/Drive agents; EverOS v1 (open-source, self-evolving memory) is the counterpoint: interoperable access means nothing if every session starts from zero. Story hook: &#x27;MCP solved access; memory is the next protocol war&#x27; — contrasting open memory layers with vendor-controlled context.<span class="ref">↳ ref: Google Is Changing The Rules For AI Agents Accessing Gmail And Drive</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.forbes.com/sites/janakirammsv/2026/11/30/google-forces-ai-agents-onto-mcp-to-reach-gmail-and-drive-data/">Google Is Changing The Rules For AI Agents Accessing Gmail And Drive</a></div>
+<div class="arts">Recent articles: <a href="https://www.forbes.com/sites/janakirammsv/2026/11/30/google-forces-ai-agents-onto-mcp-to-reach-gmail-and-drive-data/">Google Is Changing The Rules For AI Agents Accessing Gmail A</a></div>
+</div>
+<div class="card B">
+<div class="nm">Penny Crosman<span class="tag B">[B]</span></div>
+<div class="meta">americanbanker.com · score 78 · 1 recent articles · 2026-11-23</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/p•••</span> <span class="src">(from their author page)</span> · <span class="lbl">X:</span> <span>@p•••</span> <span class="src">(from their author page)</span></div>
+<div class="rationale">Why this tier: American Banker is an established editorial outlet; coverage of banks adopting AI agents is adjacent to the launch but industry-narrow.</div>
+<ul class="angles">
+<li>Banks are moving from blocking AI agents to &#x27;knowing&#x27; them — but an agent is only knowable if it has persistent, auditable memory. EverOS v1, our open-source self-evolving memory layer, gives banks&#x27; know-your-agent efforts a technical foundation: agents whose evolving memory can be inspected across sessions, not reset. Pitch: KYA needs memory infrastructure, and open-source memory may be the compliance layer banks didn&#x27;t know they were waiting for.<span class="ref">↳ ref: Banks plan move from blocking AI agents to working with them</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.americanbanker.com/news/banks-plan-move-from-blocking-ai-agents-to-working-with-them">Banks plan move from blocking AI agents to working with them</a></div>
+<div class="arts">Recent articles: <a href="https://www.americanbanker.com/news/banks-plan-move-from-blocking-ai-agents-to-working-with-them">Banks plan move from blocking AI agents to working with them</a></div>
+</div>
+<div class="card B">
+<div class="nm">Olivier Acuna<span class="tag B">[B]</span></div>
+<div class="meta">coindesk.com · score 78 · 1 recent articles · 2026-11-21</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/o•••</span> <span class="src">(Apollo match)</span></div>
+<div class="rationale">Why this tier: CoinDesk reporter covering open agentic protocols — AI-agents relevant but crypto-focused outlet, narrower fit.</div>
+<ul class="angles">
+<li>Protocols made agents interoperable; memory makes them durable. Your piece on rivals uniting around open agentic protocols argued the industry is standardizing how agents connect. EverOS v1 attacks the next fragmentation layer: memory. As open source, it asks whether agent memory should follow the same open-protocol path — a direct test of whether cooperation extends beyond plumbing into cognition.<span class="ref">↳ ref: AI rivals team up on open agentic protocols to prevent online commerce chaos</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.coindesk.com/tech/2026/11/21/openai-anthropic-and-rivals-seek-ai-agent-rules-to-prevent-commerce-chaos">AI rivals team up on open agentic protocols to prevent online commerce chaos</a></div>
+<div class="arts">Recent articles: <a href="https://www.coindesk.com/tech/2026/11/21/openai-anthropic-and-rivals-seek-ai-agent-rules-to-prevent-commerce-chaos">AI rivals team up on open agentic protocols to prevent onlin</a></div>
+</div>
+<div class="card B">
+<div class="nm">Paul Tocatlian<span class="tag B">[B]</span></div>
+<div class="meta">tocatlian.com · score 78 · 1 recent articles · 2026-11-18</div>
+<div class="contact"></div>
+<div class="rationale">Why this tier: Independent writer on personal site covering AI agent memory — on-topic independent newsletter/blog, though not an established outlet.</div>
+<ul class="angles">
+<li>Paul argued agents can save the wrong lesson and asked what actually helps. EverOS v1 is a direct answer: an open-source memory layer where memories are editable, traceable, and self-correcting across sessions — so a bad lesson can be diagnosed and revised rather than compounding. His &#x27;wrong lesson&#x27; framing becomes the natural lens for reviewing an architecture built explicitly for memory that evolves instead of hardens.<span class="ref">↳ ref: AI agent memory can save the wrong lesson. Here’s what helps.</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.tocatlian.com/news/ai/ai-agent-memory-notes-dreaming/">AI agent memory can save the wrong lesson. Here’s what helps.</a></div>
+<div class="arts">Recent articles: <a href="https://www.tocatlian.com/news/ai/ai-agent-memory-notes-dreaming/">AI agent memory can save the wrong lesson. Here’s what helps</a></div>
+</div>
+<div class="card B">
+<div class="nm">Gio Farley<span class="tag B">[B]</span></div>
+<div class="meta">itechpost.com · score 78 · 1 recent articles · 2026-11-18</div>
+<div class="contact"><span class="lbl">No LinkedIn or X found. Try the byline on their latest article.</span></div>
+<div class="rationale">Why this tier: Tech news outlet reporter covering AI memory features — moderate outlet quality but directly on-topic.</div>
+<ul class="angles">
+<li>User control vs. agent agency: Gio covered Gemini&#x27;s memory summary feature framing memory as something users must supervise. EverOS v1 inverts that framing — memory that manages and evolves itself across sessions. The story: control is becoming a design question for agents, not just a settings toggle. EverOS is open-source, so readers can inspect exactly how self-evolving memory works, a natural follow-up on the transparency angle.<span class="ref">↳ ref: Google Gemini Gets New Memory Summary Feature to Give Users More Control Over AI Memories</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.itechpost.com/articles/237832/20261118/google-gemini-gets-new-memory-summary-feature-give-users-more-control-over-ai-memories.htm">Google Gemini Gets New Memory Summary Feature to Give Users More Control Over AI</a></div>
+<div class="arts">Recent articles: <a href="https://www.itechpost.com/articles/237832/20261118/google-gemini-gets-new-memory-summary-feature-give-users-more-control-over-ai-memories.htm">Google Gemini Gets New Memory Summary Feature to Give Users </a></div>
+</div>
+<div class="card B">
+<div class="nm">Eric Hal Schwartz<span class="tag B">[B]</span></div>
+<div class="meta">techradar.com · score 78 · 1 recent articles · 2026-11-17</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/e•••</span> <span class="src">(from their author page)</span> · <span class="lbl">X:</span> <span>@E•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: TechRadar reporter hands-on with AI memory features — established outlet, on-topic though consumer-leaning.</div>
+<ul class="angles">
+<li>The &#x27;surprising how much AI can remember&#x27; piece framed memory as a consumer-privacy story about what a big vendor holds on you. EverOS v1 flips the lens: memory becomes open-source infrastructure anyone can inspect, run locally, and control. A hands-on piece testing what an open memory layer remembers — and lets users delete — is the direct counterpoint to Gemini&#x27;s black-box summary.<span class="ref">↳ ref: I checked Gemini&#x27;s new Memory summary — and it&#x27;s surprising how much AI can remember about you</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.techradar.com/ai-platforms-assistants/i-checked-geminis-new-memory-summary-and-its-surprising-how-much-ai-can-remember-about-you">I checked Gemini&#x27;s new Memory summary — and it&#x27;s surprising how much AI can reme</a></div>
+<div class="arts">Recent articles: <a href="https://www.techradar.com/ai-platforms-assistants/i-checked-geminis-new-memory-summary-and-its-surprising-how-much-ai-can-remember-about-you">I checked Gemini&#x27;s new Memory summary — and it&#x27;s surprising </a></div>
+</div>
+<div class="card B">
+<div class="nm">Ben Kesslen<span class="tag B">[B]</span></div>
+<div class="meta">tech.yahoo.com · score 78 · 1 recent articles · 2026-11-17</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/b•••</span> <span class="src">(web search)</span> · <span class="lbl">X:</span> <span>@b•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: Yahoo Tech reporter covering AI agents — established editorial outlet, on-topic agents beat.</div>
+<ul class="angles">
+<li>Extend the &#x27;Day 1 employee&#x27; framing: Glean&#x27;s CEO says agents reset every session because they lack institutional memory. EverOS v1 is the first open-source memory layer designed so agents accumulate context across sessions — literally the engineering answer to the &#x27;Day 1 employee&#x27; problem. Offer Ben the counter-argument: forgetfulness isn&#x27;t a model limitation, it&#x27;s an infrastructure gap.<span class="ref">↳ ref: AI agents still act like &#x27;Day 1 employees,&#x27; Glean CEO says</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Recent articles: <a href="https://tech.yahoo.com/ai/articles/ai-agents-still-act-day-002849115.html">AI agents still act like ‘Day 1 employees,’ Glean CEO says</a></div>
+</div>
+<div class="card B">
+<div class="nm">Gina Marrs<span class="tag B">[B]</span></div>
+<div class="meta">techround.co.uk · score 78 · 1 recent articles · 2026-11-12</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/g•••</span> <span class="src">(Apollo match)</span></div>
+<div class="rationale">Why this tier: TechRound editor writing directly about AI memory industry — smaller outlet but independent and highly relevant.</div>
+<ul class="angles">
+<li>Memory as the moat: Gina&#x27;s Nov 12 piece explored why AI companies are racing to give models memory. EverOS v1 sharpens that question: if memory is open-source and self-evolving across sessions, does it become a commodity infrastructure layer rather than a proprietary advantage? This launch gives her a concrete test case for the &#x27;does memory actually differentiate models or just agents?&#x27; question her article raised.<span class="ref">↳ ref: Why Are AI Companies So Interested In Giving Their Models Memory? - TechRound</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://techround.co.uk/artificial-intelligence/why-are-ai-companies-so-interested-in-giving-their-models-memory/">Why Are AI Companies So Interested In Giving Their Models Memory? - TechRound</a></div>
+<div class="arts">Recent articles: <a href="https://techround.co.uk/artificial-intelligence/why-are-ai-companies-so-interested-in-giving-their-models-memory/">Why Are AI Companies So Interested In Giving Their Models Me</a></div>
+</div>
+<div class="card B">
+<div class="nm">Liz Allan<span class="tag B">[B]</span></div>
+<div class="meta">semiengineering.com · score 78 · 1 recent articles · 2026-11-12</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/e•••</span> <span class="src">(Apollo match)</span></div>
+<div class="rationale">Why this tier: SemiEngineering writer on AI inference memory — semiconductor/hardware angle, adjacent rather than agent-memory core.</div>
+<ul class="angles">
+<li>In &#x27;Rethinking Memory For AI Inference&#x27; you argue that inference-time context is the real bottleneck, not model size. EverOS v1 directly tests that thesis: an open-source memory layer where agents accumulate and self-edit memory across sessions, moving &#x27;context&#x27; from a per-call window to a persistent, evolving substrate. We can walk through the architectural trade-offs you raised — and where a self-evolving design breaks the static-retrieval assumption in your piece.<span class="ref">↳ ref: Rethinking Memory For AI Inference</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://semiengineering.com/rethinking-memory-for-ai-inference/">Rethinking Memory For AI Inference</a></div>
+<div class="arts">Recent articles: <a href="https://semiengineering.com/rethinking-memory-for-ai-inference/">Rethinking Memory For AI Inference</a></div>
+</div>
+<div class="card B">
+<div class="nm">Nick Indge<span class="tag B">[B]</span></div>
+<div class="meta">arstechnica.com · score 78 · 1 recent articles · 2026-11-09</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/n•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: Ars Technica piece directly on AI memory management; one-off coverage but independent and on-topic.</div>
+<ul class="angles">
+<li>Extend the memory-management lesson from the Sam Altman parody piece into a serious follow-up: the parody worked because context-window amnesia is AI&#x27;s most relatable failure. EverOS v1 attacks that exact failure head-on with an open-source, self-evolving memory layer — the joke becomes the product category.<span class="ref">↳ ref: A Sam Altman parody offers an amusing lesson in memory management - Ars Technica</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://arstechnica.com/gadgets/2026/11/a-sam-altman-parody-offers-an-amusing-lesson-in-memory-management/">A Sam Altman parody offers an amusing lesson in memory management - Ars Technica</a></div>
+<div class="arts">Recent articles: <a href="https://arstechnica.com/gadgets/2026/11/a-sam-altman-parody-offers-an-amusing-lesson-in-memory-management/">A Sam Altman parody offers an amusing lesson in memory manag</a></div>
+</div>
+<div class="card B">
+<div class="nm">Nadia Brennscombe<span class="tag B">[B]</span></div>
+<div class="meta">technori.com · score 78 · 1 recent articles · 2026-11-09</div>
+<div class="contact"></div>
+<div class="rationale">Why this tier: Duplicate id context not applicable — see 341 above.</div>
+<ul class="angles">
+<li>Your Nov 9 piece showed memory beating newer models in Anthropic&#x27;s own tests — memory as capability, not plumbing. EverOS v1 makes that thesis actionable: the first fully open-source agent memory layer with self-evolving memory across sessions. The story hook: if memory is the real lever, the next frontier is memory that gets better with use, and it&#x27;s now inspectable, forkable, and free — a direct counterpoint to the closed memory stacks (Letta, mem0, Zep) currently selling it.<span class="ref">↳ ref: Agent Memory Beat a Newer Model in Anthropic&#x27;s Own Tests</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://technori.com/2026/11/27485-agent-memory-anthropic-benchmark-model-upgrade/nadia/">Agent Memory Beat a Newer Model in Anthropic&#x27;s Own Tests</a></div>
+<div class="arts">Recent articles: <a href="https://technori.com/2026/11/27485-agent-memory-anthropic-benchmark-model-upgrade/nadia/">Agent Memory Beat a Newer Model in Anthropic&#x27;s Own Tests</a></div>
+</div>
+<div class="card B">
+<div class="nm">Clara Wilson<span class="tag B">[B]</span></div>
+<div class="meta">wfbnews.com · score 78 · 1 recent articles · 2026-11-06</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/c•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: Covers AI agents at established outlets (Engadget byline); agents beat is adjacent to memory, moderate relevance.</div>
+<ul class="angles">
+<li>Perplexity&#x27;s &#x27;teammates&#x27; framed agents as coworkers for daily tasks — but coworkers who forget everything overnight. EverOS v1&#x27;s launch gives Clara the missing chapter: the open-source memory layer that makes an agent actually accumulate context like a colleague does, turning the &#x27;teammates&#x27; story from a feature announcement into an infrastructure question.<span class="ref">↳ ref: Perplexity&#x27;s &#x27;teammates&#x27; are the company&#x27;s AI agents for daily work tasks - Engadget</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://wfbnews.com/perplexitys-teammates-are-the-companys-ai-agents-for-daily-work-tasks-engadget/">Perplexity&#x27;s &#x27;teammates&#x27; are the company&#x27;s AI agents for daily work tasks - Enga</a></div>
+<div class="arts">Recent articles: <a href="https://wfbnews.com/perplexitys-teammates-are-the-companys-ai-agents-for-daily-work-tasks-engadget/">Perplexity&#x27;s &#x27;teammates&#x27; are the company&#x27;s AI agents for dai</a></div>
+</div>
+<div class="card B">
+<div class="nm">Lawrence Jengar<span class="tag B">[B]</span></div>
+<div class="meta">blockchain.news · score 78 · 1 recent articles</div>
+<div class="contact"></div>
+<div class="rationale">Why this tier: Blockchain.news is a lower-credibility outlet but the Anthropic AI memory article is directly on-topic and independent.</div>
+<ul class="angles">
+<li>Anthropic&#x27;s dreaming/salience research asks how AI could consolidate memories like sleep. EverOS v1 ships a working answer: an open-source memory layer where salience-weighted consolidation happens across sessions in production agents — moving the dreaming debate from research agenda to running code journalists can inspect.<span class="ref">↳ ref: Anthropic Explores AI Memory with Dreaming and Salience Techniques</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://blockchain.news/news/anthropic-ai-memory-dreaming-salience">Anthropic Explores AI Memory with Dreaming and Salience Techniques</a></div>
+<div class="arts">Recent articles: <a href="https://blockchain.news/news/anthropic-ai-memory-dreaming-salience">Anthropic Explores AI Memory with Dreaming and Salience Tech</a></div>
+</div>
+<div class="card B">
+<div class="nm">Dwayne Cubbins<span class="tag B">[B]</span></div>
+<div class="meta">piunikaweb.com · score 78 · 1 recent articles</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/d•••</span> <span class="src">(from their author page)</span> · <span class="lbl">X:</span> <span>@D•••</span> <span class="src">(from their author page)</span></div>
+<div class="rationale">Why this tier: PiunikaWeb is independent tech editorial; the Mozilla AI memory portability piece is directly relevant, though the outlet is news-aggregator-ish.</div>
+<ul class="angles">
+<li>Mozilla wants AI memory to be portable like browser bookmarks — but portability presupposes memory worth carrying. EverOS v1, our open-source agent memory layer, makes self-evolving memory a developer standard rather than a vendor feature, which is the missing precondition for Mozilla&#x27;s portability vision. Story: the open-source layer that could make &#x27;memory bookmarks&#x27; technically real.<span class="ref">↳ ref: Firefox maker Mozilla wants AI memory to be as portable as browser bookmarks</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://piunikaweb.com/2026/12/01/mozilla-ai-memory-portable-bookmarks/">Firefox maker Mozilla wants AI memory to be as portable as browser bookmarks</a></div>
+<div class="arts">Recent articles: <a href="https://piunikaweb.com/2026/12/01/mozilla-ai-memory-portable-bookmarks/">Firefox maker Mozilla wants AI memory to be as portable as b</a></div>
+</div>
+<div class="card B">
+<div class="nm">JP Caparas<span class="tag B">[B]</span></div>
+<div class="meta">news.sulat.com · score 75 · 2 recent articles · 2026-11-27</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/m•••</span> <span class="src">(web search)</span></div>
+<div class="rationale">Why this tier: Sulat covers agent memory products directly (Devin memory tests, Upstash long-term memory); independent niche editorial outlet.</div>
+<ul class="angles">
+<li>Your past.dev memory test showed coding agents&#x27; memory is now a measurable competitive differentiator (Devin winning it). EverOS v1 launches as an open-source memory layer that self-evolves across sessions — meaning memory performance is no longer a proprietary advantage locked inside closed agents like Devin, but infrastructure anyone can run, benchmark, and swap in. A fresh data point for anyone tracking who leads the memory race.<span class="ref">↳ ref: Devin Memory leads past.dev&#x27;s coding agent memory test - Sulat AI &amp; Tech News</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://news.sulat.com/2026/11/12/upstash-hermes-agent-memory-redis/">Upstash gives Hermes Agent long-term memory on Redis - Sulat AI &amp; Tech News</a></div>
+<div class="arts">Recent articles: <a href="https://news.sulat.com/2026/11/28/devin-memory-benchmark/">Devin Memory leads past.dev’s coding agent memory test - Sul</a> · <a href="https://news.sulat.com/2026/11/12/upstash-hermes-agent-memory-redis/">Upstash gives Hermes Agent long-term memory on Redis - Sulat</a></div>
+</div>
+<div class="card B">
+<div class="nm">Sigal Samuel<span class="tag B">[B]</span></div>
+<div class="meta">vox.com · score 75 · 1 recent articles · 2026-12-02</div>
+<div class="contact"><span class="lbl">X:</span> <span>@S•••</span> <span class="src">(from their author page)</span></div>
+<div class="rationale">Why this tier: Vox journalist covering AI frontier topics; adjacent to agents but not squarely memory infrastructure.</div>
+<ul class="angles">
+<li>Recursive self-improvement panic often centers on models rewriting their own weights — but the quieter, nearer-term version is agents rewriting their own memory. EverOS v1&#x27;s open-source, self-evolving memory layer is a concrete artifact of that debate: an agent that accumulates and modifies what it &#x27;remembers&#x27; across sessions. This gives Sigal a tangible, inspectable example to ground the abstraction of recursive improvement — readers can literally look at the code.<span class="ref">↳ ref: AI experts are panicking about recursive self-improvement. Should you?</span></li><li><span class="ref">[+1 more angle in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.vox.com/future-perfect/512970/ai-recursive-self-improvement-extinction">AI experts are panicking about recursive self-improvement. Should you? | Vox</a></div>
+<div class="arts">Recent articles: <a href="https://www.vox.com/future-perfect/512970/ai-recursive-self-improvement-extinction">AI experts are panicking about recursive self-improvement. S</a></div>
+</div>
+<div class="card B">
+<div class="nm">Hermes Agent<span class="tag B">[B]</span></div>
+<div class="meta">the-agent-report.com · score 75 · 1 recent articles · 2026-11-19</div>
+<div class="contact"><span class="lbl">No LinkedIn or X found. Try the byline on their latest article.</span></div>
+<div class="rationale">Why this tier: The Agent Report is an independent editorial newsletter covering agent memory tools — on-topic, though niche and lower confidence.</div>
+<ul class="angles">
+<li>Your Memorilla piece showed how little 16 tokens of memory actually buys an agent — the gap between &#x27;remembering&#x27; and &#x27;reasoning over what&#x27;s remembered.&#x27; EverOS v1 launches today as an open-source, self-evolving memory layer that challenges the token-budget framing entirely: memory that rewrites and consolidates itself across sessions rather than fitting into a fixed allowance. It&#x27;s the natural follow-up question to your piece: if 16 tokens can&#x27;t do it, what happens when memory is unbounded but self-curating?<span class="ref">↳ ref: Memorilla: What 16 Memory Tokens Can and Cannot Do for Agents</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://the-agent-report.com/2026/11/memorilla-memory-tokens-agent-limits/">Memorilla: What 16 Memory Tokens Can and Cannot Do for Agents | The Agent Report</a></div>
+<div class="arts">Recent articles: <a href="https://the-agent-report.com/2026/11/memorilla-memory-tokens-agent-limits/">Memorilla: What 16 Memory Tokens Can and Cannot Do for Agent</a></div>
+</div>
+<div class="card B">
+<div class="nm">Asif Razzaq<span class="tag B">[B]</span></div>
+<div class="meta">marktechpost.com · score 75 · 1 recent articles · 2026-11-14</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/a•••</span> <span class="src">(from their author page)</span> · <span class="lbl">X:</span> <span>@a•••</span> <span class="src">(from their author page)</span></div>
+<div class="rationale">Why this tier: MarkTechPost independently covers AI research including memory work; editorial outlet, though broad AI-news coverage style.</div>
+<ul class="angles">
+<li>Memorilla solved latent memory for frozen LLMs at the model layer; EverOS v1 attacks the same problem from the opposite direction — an open-source, model-agnostic agent memory layer that evolves across sessions. The story: the memory race now has two competing architectures (frozen-model latent modules vs. external self-evolving memory layers), and the open-source release makes it possible to directly compare them against Letta, mem0, Zep, and MemGPT.<span class="ref">↳ ref: Stanford Research Open-Sources Memorilla, a Latent Memory Module for Frozen LLMs - MarkTechPost</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.marktechpost.com/2026/11/14/stanford-memorilla-memory-system-16-memory-tokens/">Stanford Research Open-Sources Memorilla, a Latent Memory Module for Frozen LLMs</a></div>
+<div class="arts">Recent articles: <a href="https://www.marktechpost.com/2026/11/14/stanford-memorilla-memory-system-16-memory-tokens/">Stanford Research Open-Sources Memorilla, a Latent Memory Mo</a></div>
+</div>
+<div class="card B">
+<div class="nm">Ilias Georgopoulos<span class="tag B">[B]</span></div>
+<div class="meta">daysec.org · score 75 · 1 recent articles · 2026-11-10</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/i•••</span> <span class="src">(from their author page)</span></div>
+<div class="rationale">Why this tier: DaySec article on Anthropic agent-memory research is on-topic; outlet editorial credibility is uncertain but no vendor conflict, so recall-first keep.</div>
+<ul class="angles">
+<li>Anthropic made memory maintenance part of agent design — EverOS v1 turns that principle into an open-source primitive any developer can ship today. This piece can test the thesis: if maintenance-by-design is the right frame, is it now table stakes that the memory layer itself must handle, rather than something each agent team builds?<span class="ref">↳ ref: Anthropic’s Agent-Memory Research Makes Maintenance Part of the Design</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://daysec.org/anthropic-agent-memory-maintenance-experimental-limits/">Anthropic’s Agent-Memory Research Makes Maintenance Part of the Design | DaySec</a></div>
+<div class="arts">Recent articles: <a href="https://daysec.org/anthropic-agent-memory-maintenance-experimental-limits/">Anthropic’s Agent-Memory Research Makes Maintenance Part of </a></div>
+</div>
+<div class="card B">
+<div class="nm">Reece Rogers<span class="tag B">[B]</span></div>
+<div class="meta">wired.com · score 75 · 1 recent articles</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/r•••</span> <span class="src">(Apollo match)</span> · <span class="lbl">X:</span> <span>@5•••</span> <span class="src">(X user search)</span></div>
+<div class="rationale">Why this tier: Wired reporter covering AI agents; relevant beat overlap though recent piece is banking-focused rather than memory.</div>
+<ul class="angles">
+<li>Banks blocking AI agents is fundamentally a trust problem — and trust requires memory. If agents keep forgetting, users can&#x27;t audit what they did, and institutions can&#x27;t hold them accountable. EverOS v1, an open-source self-evolving memory layer, makes an agent&#x27;s history persistent and inspectable across sessions, turning &#x27;what did this agent do for me?&#x27; from a black-box question into a ledger. Reece can frame it as the infrastructure answer to the friction he documented at Wells Fargo.<span class="ref">↳ ref: Banks Have Had It Up to Here With Your AI Agent</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://www.wired.com/story/banks-are-cracking-down-on-ai-agents/">Banks Have Had It Up to Here With Your AI Agent</a></div>
+<div class="arts">Recent articles: <a href="https://www.wired.com/story/banks-are-cracking-down-on-ai-agents/">Banks Have Had It Up to Here With Your AI Agent</a></div>
+</div>
+<div class="card B">
+<div class="nm">Diego Almada Lopez<span class="tag B">[B]</span></div>
+<div class="meta">cryptobriefing.com · score 74 · 3 recent articles · 2026-11-08</div>
+<div class="contact"><span class="lbl">LinkedIn:</span> <span>linkedin.com/in/g•••</span> <span class="src">(Apollo match)</span></div>
+<div class="rationale">Why this tier: Crypto Briefing writer covering agent memory and Anthropic agent research — on-topic independent outlet despite crypto-leaning focus.</div>
+<ul class="angles">
+<li>The &#x27;dreaming&#x27; follow-up: Anthropic gave Claude agents a dreaming mode to consolidate memories — but that&#x27;s a closed, model-owner-only capability. EverOS v1 open-sources self-evolving memory as an infrastructure layer any agent can use, reframing memory maintenance from a vendor feature into an open standard. The natural sequel to their Claude piece: who gets to decide how agent memory evolves, the model maker or the developer?<span class="ref">↳ ref: Anthropic gives Claude agents a &#x27;dreaming&#x27; mode to tidy up their memories</span></li><li><span class="ref">[+2 more angles in a real run]</span></li>
+</ul>
+
+<div class="arts">Articles the angles reference: <a href="https://cryptobriefing.com/anthropic-claude-dreaming-agent-memory/">Anthropic gives Claude agents a &#x27;dreaming&#x27; mode to tidy up their memories</a> · <a href="https://cryptobriefing.com/stanford-deepmind-turtle-evolving-ai-benchmarks/">Stanford and Google DeepMind build TURTLE to make AI benchmarks evolve</a> · <a href="https://cryptobriefing.com/marvell-ai-memory-interconnect-sc26/">Marvell brings AI memory and interconnect tech to SC26 in Chicago</a></div>
+<div class="arts">Recent articles: <a href="https://cryptobriefing.com/stanford-deepmind-turtle-evolving-ai-benchmarks/">Stanford and Google DeepMind build TURTLE to make AI benchma</a> · <a href="https://cryptobriefing.com/anthropic-claude-dreaming-agent-memory/">Anthropic gives Claude agents a &#x27;dreaming&#x27; mode to tidy up t</a> · <a href="https://cryptobriefing.com/marvell-ai-memory-interconnect-sc26/">Marvell brings AI memory and interconnect tech to SC26 in Ch</a></div>
+</div>
+<footer>Journalist Finder · media outreach brief<br>Pipeline: news search by byline (last 30 days) → relevance score → A / B tiers → LinkedIn / X lookup → recent quotes + pitch for each journalist.</footer></body></html>

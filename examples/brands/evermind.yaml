@@ -1,0 +1,49 @@
+# Journalist Finder campaign config. Copy it and edit for your brand, then run:
+#   journofinder campaign examples/brands/<your-brand>.yaml
+#
+# The minimum is brand + positioning + themes; everything else has a default.
+
+brand: EverMind
+one_liner: "Memory is the defining line between a tool and an agent."
+positioning: >
+  EverMind builds long-term memory for AI agents (EverOS and EverMe): memory that
+  evolves across sessions instead of a one-off context window.
+launch: >
+  EverOS v1: an open-source agent memory layer with self-evolving memory across sessions.
+
+# Your category and vertical. Each one is a news search keyword.
+themes:
+  - AI memory
+  - long term memory for AI
+  - AI agents
+  - agent memory
+  - self-evolving AI
+
+# Competitors are keywords too: whoever covers them is likely to cover you.
+competitors:
+  - Letta
+  - mem0
+  - Zep
+  - MemGPT
+
+# Never put these in a pitch.
+do_not:
+  - invented benchmark numbers
+  - customer names or logos you have no permission to use
+
+discovery:
+  providers: [exa, firecrawl]   # benchmarks/discovery.md
+  date_window_days: 30
+  per_query: 100
+  web_augment: true
+
+tiering:
+  min_score: 60
+  max_journalists: 60
+
+enrich:
+  paid_lookups: true            # X user search + Apollo + web search after the free page lookup
+  quotes_top_n: 10
+
+budget:
+  pitch_b_top_n: 60
