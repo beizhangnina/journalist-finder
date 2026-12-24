@@ -163,9 +163,12 @@ h1{font-family:var(--display);font-weight:600;font-size:46px;line-height:1.05;le
 .legend b{color:var(--ink)}
 
 /* Tables */
-table.media{width:100%;border-collapse:collapse;font-size:14px;border:1px solid var(--rule);margin-bottom:10px}
-table.media th{text-align:left;background:var(--panel);padding:11px 12px;color:var(--muted);font-weight:600;
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:10px;border:1px solid var(--rule)}
+table.media{width:100%;border-collapse:collapse;font-size:14px}
+table.media th{text-align:left;background:var(--panel);padding:11px 12px;color:var(--muted);font-weight:600;white-space:nowrap;
   border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+table.media td.n{white-space:nowrap;width:1%;text-align:center}
+table.media td.who{min-width:180px}
 table.media td{padding:10px 12px;border-bottom:1px solid #efe9dc;vertical-align:top}
 table.media tr:last-child td{border-bottom:none}
 table.media .rp{color:var(--muted);font-size:12.5px}
@@ -185,7 +188,8 @@ table.media .rp{color:var(--muted);font-size:12.5px}
 .meta{color:var(--muted);font-family:var(--mono);font-size:12.5px;margin:6px 0 12px;letter-spacing:.02em}
 .contact{font-size:13.5px;margin:10px 0;padding:10px 13px;background:var(--accent-soft);border:1px solid #dbe3ec;border-radius:2px}
 .contact .lbl{color:var(--muted);font-family:var(--mono);font-size:11px}
-.src{color:var(--muted);font-family:var(--mono);font-size:10.5px}
+.quotes .lbl{white-space:nowrap}
+.src{color:var(--muted);font-family:var(--mono);font-size:10.5px;white-space:nowrap}
 .rationale{font-size:14px;color:#555;font-style:italic;margin:8px 0}
 .angles{margin:12px 0 0;padding-left:0;list-style:none}
 .angles li{background:var(--accent-soft);border-left:2px solid var(--accent);padding:9px 13px;margin:6px 0;font-size:14.5px}
@@ -202,7 +206,28 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);
   font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.03em;line-height:1.9}
 
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media(max-width:640px){.statbar{grid-template-columns:repeat(2,1fr)}h1{font-size:32px}}
+@media(max-width:640px){.statbar{grid-template-columns:repeat(2,1fr)}.stat:first-child{grid-column:1/-1}h1{font-size:32px}
+  .card{padding:18px 16px}.nm{font-size:21px}
+  /* tables become one compact card per row on phones */
+  .tw{overflow:visible;border:none}
+  table.media thead{display:none}
+  table.media,table.media tbody{display:block}
+  table.media tr{display:grid;grid-template-columns:1fr auto auto;column-gap:10px;row-gap:5px;align-items:baseline;
+    padding:12px 13px;background:var(--panel);border:1px solid var(--rule);border-top:none}
+  table.media tr:first-child{border-top:1px solid var(--rule)}
+  table.media td,table.media tr:last-child td{padding:0;border:none;min-width:0;width:auto;text-align:left}
+  table.media:not(.jt) td:nth-child(3){display:none}
+  table.media:not(.jt) td:nth-child(5){grid-column:1/-1}
+  table.media:not(.jt) td:nth-child(4):not(:empty){font-size:0}
+  table.media:not(.jt) td:nth-child(4):not(:empty)::after{content:"A";font-family:var(--mono);font-size:10.5px;font-weight:600;
+    padding:2px 8px;border-radius:2px;background:var(--tier-a-bg);color:var(--tier-a)}
+  table.media.jt td:nth-child(1){grid-row:1;grid-column:1}
+  table.media.jt td:nth-child(4){grid-row:1;grid-column:2}
+  table.media.jt td:nth-child(5){grid-row:1;grid-column:3}
+  table.media.jt td:nth-child(2){grid-row:2;grid-column:1;color:var(--muted);font-size:12.5px}
+  table.media.jt td:nth-child(3){grid-row:2;grid-column:2/-1}
+  table.media.jt td:nth-child(6){grid-row:3;grid-column:1/-1}
+  table.media.jt .tag{margin-left:0}}
 @media print{
   body{background:#fff;font-size:11pt;max-width:none}
   .letterhead,.statbar{animation:none}
@@ -328,20 +353,20 @@ def _media_list(records: list[dict]) -> list[dict]:
 
 
 def _media_list_html(records: list[dict]) -> str:
-    parts = ['<table class="media"><thead><tr><th>Outlet</th><th>Type</th><th>Journalists</th>'
+    parts = ['<div class="tw"><table class="media"><thead><tr><th>Outlet</th><th>Type</th><th>Journalists</th>'
              '<th>Tier A</th><th>Who</th></tr></thead><tbody>']
     for g in _media_list(records):
         reporters = ", ".join(html.escape(n) for n in g["reporters"] if n)
         parts.append(
             f'<tr><td><b>{html.escape(g["outlet"])}</b></td>'
             f'<td><span class="mt mt-{_TIER_ORDER.get(g["media_tier"], 9)}">{html.escape(g["media_tier"])}</span></td>'
-            f'<td>{g["n"]}</td><td>{"●" if g["has_A"] else ""}</td><td class="rp">{reporters}</td></tr>')
-    parts.append("</tbody></table>")
+            f'<td class="n">{g["n"]}</td><td class="n">{"●" if g["has_A"] else ""}</td><td class="rp who">{reporters}</td></tr>')
+    parts.append("</tbody></table></div>")
     return "\n".join(parts)
 
 
 def _journalist_table_html(records: list[dict]) -> str:
-    parts = ['<table class="media jt"><thead><tr><th>Journalist</th><th>Outlet</th><th>Type</th>'
+    parts = ['<div class="tw"><table class="media jt"><thead><tr><th>Journalist</th><th>Outlet</th><th>Type</th>'
              '<th>Tier</th><th>Score</th><th>LinkedIn / X</th></tr></thead><tbody>']
     for d in records:
         mt = _classify_outlet(d.get("outlet"), d.get("outlet_uri"))
@@ -350,8 +375,8 @@ def _journalist_table_html(records: list[dict]) -> str:
             f'<td>{html.escape(d.get("outlet") or d.get("outlet_uri") or "unknown")}</td>'
             f'<td><span class="mt mt-{_TIER_ORDER.get(mt, 9)}">{html.escape(mt)}</span></td>'
             f'<td><span class="tag {d["tier"]}">{d["tier"]}</span></td>'
-            f'<td>{d.get("score", "")}</td><td class="rp">{_contact_cell_html(d)}</td></tr>')
-    parts.append("</tbody></table>")
+            f'<td class="n">{d.get("score", "")}</td><td class="rp">{_contact_cell_html(d)}</td></tr>')
+    parts.append("</tbody></table></div>")
     return "\n".join(parts)
 
 

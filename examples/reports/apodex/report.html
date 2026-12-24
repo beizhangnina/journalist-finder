@@ -46,9 +46,12 @@ h1{font-family:var(--display);font-weight:600;font-size:46px;line-height:1.05;le
 .legend b{color:var(--ink)}
 
 /* Tables */
-table.media{width:100%;border-collapse:collapse;font-size:14px;border:1px solid var(--rule);margin-bottom:10px}
-table.media th{text-align:left;background:var(--panel);padding:11px 12px;color:var(--muted);font-weight:600;
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:10px;border:1px solid var(--rule)}
+table.media{width:100%;border-collapse:collapse;font-size:14px}
+table.media th{text-align:left;background:var(--panel);padding:11px 12px;color:var(--muted);font-weight:600;white-space:nowrap;
   border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+table.media td.n{white-space:nowrap;width:1%;text-align:center}
+table.media td.who{min-width:180px}
 table.media td{padding:10px 12px;border-bottom:1px solid #efe9dc;vertical-align:top}
 table.media tr:last-child td{border-bottom:none}
 table.media .rp{color:var(--muted);font-size:12.5px}
@@ -68,7 +71,8 @@ table.media .rp{color:var(--muted);font-size:12.5px}
 .meta{color:var(--muted);font-family:var(--mono);font-size:12.5px;margin:6px 0 12px;letter-spacing:.02em}
 .contact{font-size:13.5px;margin:10px 0;padding:10px 13px;background:var(--accent-soft);border:1px solid #dbe3ec;border-radius:2px}
 .contact .lbl{color:var(--muted);font-family:var(--mono);font-size:11px}
-.src{color:var(--muted);font-family:var(--mono);font-size:10.5px}
+.quotes .lbl{white-space:nowrap}
+.src{color:var(--muted);font-family:var(--mono);font-size:10.5px;white-space:nowrap}
 .rationale{font-size:14px;color:#555;font-style:italic;margin:8px 0}
 .angles{margin:12px 0 0;padding-left:0;list-style:none}
 .angles li{background:var(--accent-soft);border-left:2px solid var(--accent);padding:9px 13px;margin:6px 0;font-size:14.5px}
@@ -85,7 +89,28 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);
   font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.03em;line-height:1.9}
 
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media(max-width:640px){.statbar{grid-template-columns:repeat(2,1fr)}h1{font-size:32px}}
+@media(max-width:640px){.statbar{grid-template-columns:repeat(2,1fr)}.stat:first-child{grid-column:1/-1}h1{font-size:32px}
+  .card{padding:18px 16px}.nm{font-size:21px}
+  /* tables become one compact card per row on phones */
+  .tw{overflow:visible;border:none}
+  table.media thead{display:none}
+  table.media,table.media tbody{display:block}
+  table.media tr{display:grid;grid-template-columns:1fr auto auto;column-gap:10px;row-gap:5px;align-items:baseline;
+    padding:12px 13px;background:var(--panel);border:1px solid var(--rule);border-top:none}
+  table.media tr:first-child{border-top:1px solid var(--rule)}
+  table.media td,table.media tr:last-child td{padding:0;border:none;min-width:0;width:auto;text-align:left}
+  table.media:not(.jt) td:nth-child(3){display:none}
+  table.media:not(.jt) td:nth-child(5){grid-column:1/-1}
+  table.media:not(.jt) td:nth-child(4):not(:empty){font-size:0}
+  table.media:not(.jt) td:nth-child(4):not(:empty)::after{content:"A";font-family:var(--mono);font-size:10.5px;font-weight:600;
+    padding:2px 8px;border-radius:2px;background:var(--tier-a-bg);color:var(--tier-a)}
+  table.media.jt td:nth-child(1){grid-row:1;grid-column:1}
+  table.media.jt td:nth-child(4){grid-row:1;grid-column:2}
+  table.media.jt td:nth-child(5){grid-row:1;grid-column:3}
+  table.media.jt td:nth-child(2){grid-row:2;grid-column:1;color:var(--muted);font-size:12.5px}
+  table.media.jt td:nth-child(3){grid-row:2;grid-column:2/-1}
+  table.media.jt td:nth-child(6){grid-row:3;grid-column:1/-1}
+  table.media.jt .tag{margin-left:0}}
 @media print{
   body{background:#fff;font-size:11pt;max-width:none}
   .letterhead,.statbar{animation:none}
@@ -114,107 +139,107 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);
 <div class="chips-label">Competitors</div><div class="chips"><span class="chip comp">OpenAI o3 research</span><span class="chip comp">Gemini thinking</span><span class="chip comp">Kimi k2 thinking</span><span class="chip comp">Claude Opus 4.8 adaptive</span><span class="chip comp">axiommath.ai</span><span class="chip comp">recursive.com</span></div>
 <div class="legend"><b>Tier A</b>: highly relevant, pitch first. <b>Tier B</b>: relevant, worth a pitch. Contacts are LinkedIn and X from real sources only; when none was found the field stays empty.</div>
 <div class="sec">Outlets</div>
-<table class="media"><thead><tr><th>Outlet</th><th>Type</th><th>Journalists</th><th>Tier A</th><th>Who</th></tr></thead><tbody>
-<tr><td><b>nytimes.com</b></td><td><span class="mt mt-0">Tier-1 national</span></td><td>1</td><td>●</td><td class="rp">Kenneth Chang</td></tr>
-<tr><td><b>theguardian.com</b></td><td><span class="mt mt-0">Tier-1 national</span></td><td>1</td><td>●</td><td class="rp">José Olivares</td></tr>
-<tr><td><b>wired.com</b></td><td><span class="mt mt-1">Tech</span></td><td>3</td><td>●</td><td class="rp">Isabella Ward, Will Knight, Lily Hay Newman</td></tr>
-<tr><td><b>techcrunch.com</b></td><td><span class="mt mt-1">Tech</span></td><td>1</td><td>●</td><td class="rp">Aditya Mehta</td></tr>
-<tr><td><b>semafor.com</b></td><td><span class="mt mt-1">Tech</span></td><td>1</td><td>●</td><td class="rp">Brendan Ruberry</td></tr>
-<tr><td><b>startupwiredaily.com</b></td><td><span class="mt mt-1">Tech</span></td><td>1</td><td></td><td class="rp">Priya Shah</td></tr>
-<tr><td><b>nature.com</b></td><td><span class="mt mt-4">Health / science</span></td><td>2</td><td>●</td><td class="rp">Kaia Glickman, Davide Castelvecchi</td></tr>
-<tr><td><b>science.org</b></td><td><span class="mt mt-4">Health / science</span></td><td>1</td><td>●</td><td class="rp">Zack Savitsky</td></tr>
-<tr><td><b>thesequence.substack.com</b></td><td><span class="mt mt-8">Newsletter / blog</span></td><td>1</td><td>●</td><td class="rp">Jesus Rodriguez</td></tr>
-<tr><td><b>stackoverflow.blog</b></td><td><span class="mt mt-8">Newsletter / blog</span></td><td>1</td><td></td><td class="rp">Paolo Montemurro</td></tr>
-<tr><td><b>medium.com</b></td><td><span class="mt mt-8">Newsletter / blog</span></td><td>1</td><td></td><td class="rp">Adnan Masood</td></tr>
-<tr><td><b>scientificamerican.com</b></td><td><span class="mt mt-9">Other</span></td><td>3</td><td>●</td><td class="rp">Anil Ananthaswamy, Clara Moskowitz, Dan Garisto</td></tr>
-<tr><td><b>spectrum.ieee.org</b></td><td><span class="mt mt-9">Other</span></td><td>2</td><td>●</td><td class="rp">Edd Gent, Matthew S. Smith</td></tr>
-<tr><td><b>newscientist.com</b></td><td><span class="mt mt-9">Other</span></td><td>2</td><td>●</td><td class="rp">Karmela Padavic-Callaghan, Matthew Sparkes</td></tr>
-<tr><td><b>hpcwire.com</b></td><td><span class="mt mt-9">Other</span></td><td>2</td><td></td><td class="rp">Ali Azhar, Alex Woodie</td></tr>
-<tr><td><b>newscientist.yesdonations.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Jacob Aron</td></tr>
-<tr><td><b>quantamagazine.org</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Erica Klarreich</td></tr>
-<tr><td><b>CIO</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Maria Korolov</td></tr>
-<tr><td><b>smithsonianmag.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Ellen Wexler</td></tr>
-<tr><td><b>lhc.media</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Les Heures Claires</td></tr>
-<tr><td><b>arstechnica.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Kyle Orland</td></tr>
-<tr><td><b>heise.de</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Tomislav Bezmalinović</td></tr>
-<tr><td><b>theverge.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Robert Hart</td></tr>
-<tr><td><b>the-decoder.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Maximilian Schreiner</td></tr>
-<tr><td><b>technologyreview.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Sudhi Sinha</td></tr>
-<tr><td><b>thenextweb.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Ana Maria Constantin</td></tr>
-<tr><td><b>sciencenews.org</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Emily Conover</td></tr>
-<tr><td><b>theconversation.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Courtney Gibbons</td></tr>
-<tr><td><b>adjacent.media</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Jonathan Greene</td></tr>
-<tr><td><b>newstimes.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td>●</td><td class="rp">Courtney Gibbons</td></tr>
-<tr><td><b>cryptobriefing.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Diego Almada Lopez</td></tr>
-<tr><td><b>huggingface.co</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Kyle Wiggers</td></tr>
-<tr><td><b>gadgetsnow.indiatimes.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Sahil Mohan Gupta</td></tr>
-<tr><td><b>dongascience.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Hyewon Moon</td></tr>
-<tr><td><b>latent.space</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Richard MacManus</td></tr>
-<tr><td><b>en.ilsole24ore.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Luca Tremolada</td></tr>
-<tr><td><b>tbreak.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Abbas Jaffar Ali</td></tr>
-<tr><td><b>tokenpost.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Simon Yoon</td></tr>
-<tr><td><b>theplainsignal.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Zak Novak</td></tr>
-<tr><td><b>thenextgentechinsider.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Hiren Dave</td></tr>
-<tr><td><b>casrai.org</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Gabriel Nieves Castro</td></tr>
-<tr><td><b>magazine.mindplex.ai</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Giulio Prisco</td></tr>
-<tr><td><b>scienmag.com</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Reid Dalton</td></tr>
-<tr><td><b>nzz.ch</b></td><td><span class="mt mt-9">Other</span></td><td>1</td><td></td><td class="rp">Marie-Astrid Langer</td></tr>
-</tbody></table>
+<div class="tw"><table class="media"><thead><tr><th>Outlet</th><th>Type</th><th>Journalists</th><th>Tier A</th><th>Who</th></tr></thead><tbody>
+<tr><td><b>nytimes.com</b></td><td><span class="mt mt-0">Tier-1 national</span></td><td class="n">1</td><td class="n">●</td><td class="rp who">Kenneth Chang</td></tr>
+<tr><td><b>theguardian.com</b></td><td><span class="mt mt-0">Tier-1 national</span></td><td class="n">1</td><td class="n">●</td><td class="rp who">José Olivares</td></tr>
+<tr><td><b>wired.com</b></td><td><span class="mt mt-1">Tech</span></td><td class="n">3</td><td class="n">●</td><td class="rp who">Isabella Ward, Will Knight, Lily Hay Newman</td></tr>
+<tr><td><b>techcrunch.com</b></td><td><span class="mt mt-1">Tech</span></td><td class="n">1</td><td class="n">●</td><td class="rp who">Aditya Mehta</td></tr>
+<tr><td><b>semafor.com</b></td><td><span class="mt mt-1">Tech</span></td><td class="n">1</td><td class="n">●</td><td class="rp who">Brendan Ruberry</td></tr>
+<tr><td><b>startupwiredaily.com</b></td><td><span class="mt mt-1">Tech</span></td><td class="n">1</td><td class="n"></td><td class="rp who">Priya Shah</td></tr>
+<tr><td><b>nature.com</b></td><td><span class="mt mt-4">Health / science</span></td><td class="n">2</td><td class="n">●</td><td class="rp who">Kaia Glickman, Davide Castelvecchi</td></tr>
+<tr><td><b>science.org</b></td><td><span class="mt mt-4">Health / science</span></td><td class="n">1</td><td class="n">●</td><td class="rp who">Zack Savitsky</td></tr>
+<tr><td><b>thesequence.substack.com</b></td><td><span class="mt mt-8">Newsletter / blog</span></td><td class="n">1</td><td class="n">●</td><td class="rp who">Jesus Rodriguez</td></tr>
+<tr><td><b>stackoverflow.blog</b></td><td><span class="mt mt-8">Newsletter / blog</span></td><td class="n">1</td><td class="n"></td><td class="rp who">Paolo Montemurro</td></tr>
+<tr><td><b>medium.com</b></td><td><span class="mt mt-8">Newsletter / blog</span></td><td class="n">1</td><td class="n"></td><td class="rp who">Adnan Masood</td></tr>
+<tr><td><b>scientificamerican.com</b></td><td><span class="mt mt-9">Other</span></td><td class="n">3</td><td class="n">●</td><td class="rp who">Anil Ananthaswamy, Clara Moskowitz, Dan Garisto</td></tr>
+<tr><td><b>spectrum.ieee.org</b></td><td><span class="mt mt-9">Other</span></td><td class="n">2</td><td class="n">●</td><td class="rp who">Edd Gent, Matthew S. Smith</td></tr>
+<tr><td><b>newscientist.com</b></td><td><span class="mt mt-9">Other</span></td><td class="n">2</td><td class="n">●</td><td class="rp who">Karmela Padavic-Callaghan, Matthew Sparkes</td></tr>
+<tr><td><b>hpcwire.com</b></td><td><span class="mt mt-9">Other</span></td><td class="n">2</td><td class="n"></td><td class="rp who">Ali Azhar, Alex Woodie</td></tr>
+<tr><td><b>newscientist.yesdonations.com</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n">●</td><td class="rp who">Jacob Aron</td></tr>
+<tr><td><b>quantamagazine.org</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n">●</td><td class="rp who">Erica Klarreich</td></tr>
+<tr><td><b>CIO</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n">●</td><td class="rp who">Maria Korolov</td></tr>
+<tr><td><b>smithsonianmag.com</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n">●</td><td class="rp who">Ellen Wexler</td></tr>
+<tr><td><b>lhc.media</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n">●</td><td class="rp who">Les Heures Claires</td></tr>
+<tr><td><b>arstechnica.com</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n">●</td><td class="rp who">Kyle Orland</td></tr>
+<tr><td><b>heise.de</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n">●</td><td class="rp who">Tomislav Bezmalinović</td></tr>
+<tr><td><b>theverge.com</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n">●</td><td class="rp who">Robert Hart</td></tr>
+<tr><td><b>the-decoder.com</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n">●</td><td class="rp who">Maximilian Schreiner</td></tr>
+<tr><td><b>technologyreview.com</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n">●</td><td class="rp who">Sudhi Sinha</td></tr>
+<tr><td><b>thenextweb.com</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n">●</td><td class="rp who">Ana Maria Constantin</td></tr>
+<tr><td><b>sciencenews.org</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n">●</td><td class="rp who">Emily Conover</td></tr>
+<tr><td><b>theconversation.com</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n">●</td><td class="rp who">Courtney Gibbons</td></tr>
+<tr><td><b>adjacent.media</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n">●</td><td class="rp who">Jonathan Greene</td></tr>
+<tr><td><b>newstimes.com</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n">●</td><td class="rp who">Courtney Gibbons</td></tr>
+<tr><td><b>cryptobriefing.com</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n"></td><td class="rp who">Diego Almada Lopez</td></tr>
+<tr><td><b>huggingface.co</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n"></td><td class="rp who">Kyle Wiggers</td></tr>
+<tr><td><b>gadgetsnow.indiatimes.com</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n"></td><td class="rp who">Sahil Mohan Gupta</td></tr>
+<tr><td><b>dongascience.com</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n"></td><td class="rp who">Hyewon Moon</td></tr>
+<tr><td><b>latent.space</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n"></td><td class="rp who">Richard MacManus</td></tr>
+<tr><td><b>en.ilsole24ore.com</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n"></td><td class="rp who">Luca Tremolada</td></tr>
+<tr><td><b>tbreak.com</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n"></td><td class="rp who">Abbas Jaffar Ali</td></tr>
+<tr><td><b>tokenpost.com</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n"></td><td class="rp who">Simon Yoon</td></tr>
+<tr><td><b>theplainsignal.com</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n"></td><td class="rp who">Zak Novak</td></tr>
+<tr><td><b>thenextgentechinsider.com</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n"></td><td class="rp who">Hiren Dave</td></tr>
+<tr><td><b>casrai.org</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n"></td><td class="rp who">Gabriel Nieves Castro</td></tr>
+<tr><td><b>magazine.mindplex.ai</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n"></td><td class="rp who">Giulio Prisco</td></tr>
+<tr><td><b>scienmag.com</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n"></td><td class="rp who">Reid Dalton</td></tr>
+<tr><td><b>nzz.ch</b></td><td><span class="mt mt-9">Other</span></td><td class="n">1</td><td class="n"></td><td class="rp who">Marie-Astrid Langer</td></tr>
+</tbody></table></div>
 <div class="sec">Journalists · 52</div>
-<table class="media jt"><thead><tr><th>Journalist</th><th>Outlet</th><th>Type</th><th>Tier</th><th>Score</th><th>LinkedIn / X</th></tr></thead><tbody>
-<tr><td><b>Isabella Ward</b></td><td>wired.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag A">A</span></td><td>92</td><td class="rp"><span>LinkedIn: i•••</span></td></tr>
-<tr><td><b>Jacob Aron</b></td><td>newscientist.yesdonations.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>92</td><td class="rp"><span>LinkedIn: j•••</span></td></tr>
-<tr><td><b>Anil Ananthaswamy</b></td><td>scientificamerican.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>92</td><td class="rp"><span>LinkedIn: a•••</span> · <span>@a•••</span></td></tr>
-<tr><td><b>Erica Klarreich</b></td><td>quantamagazine.org</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>92</td><td class="rp"><span>@E•••</span></td></tr>
-<tr><td><b>Aditya Mehta</b></td><td>techcrunch.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag A">A</span></td><td>92</td><td class="rp"><span>LinkedIn: a•••</span> · <span>@a•••</span></td></tr>
-<tr><td><b>Maria Korolov</b></td><td>CIO</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>91</td><td class="rp"><span>LinkedIn: m•••</span> · <span>@M•••</span></td></tr>
-<tr><td><b>Kaia Glickman</b></td><td>nature.com</td><td><span class="mt mt-4">Health / science</span></td><td><span class="tag A">A</span></td><td>90</td><td class="rp"><span>LinkedIn: k•••</span></td></tr>
-<tr><td><b>Edd Gent</b></td><td>spectrum.ieee.org</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>90</td><td class="rp"><span>LinkedIn: e•••</span> · <span>@e•••</span></td></tr>
-<tr><td><b>Ellen Wexler</b></td><td>smithsonianmag.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>90</td><td class="rp"><span>LinkedIn: e•••</span> · <span>@E•••</span></td></tr>
-<tr><td><b>Les Heures Claires</b></td><td>lhc.media</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span class="lbl">not found</span></td></tr>
-<tr><td><b>Zack Savitsky</b></td><td>science.org</td><td><span class="mt mt-4">Health / science</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: z•••</span></td></tr>
-<tr><td><b>Davide Castelvecchi</b></td><td>nature.com</td><td><span class="mt mt-4">Health / science</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: d•••</span></td></tr>
-<tr><td><b>Karmela Padavic-Callaghan</b></td><td>newscientist.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: k•••</span></td></tr>
-<tr><td><b>Will Knight</b></td><td>wired.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: w•••</span> · <span>@w•••</span></td></tr>
-<tr><td><b>Kyle Orland</b></td><td>arstechnica.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: k•••</span> · <span>@K•••</span></td></tr>
-<tr><td><b>Kenneth Chang</b></td><td>nytimes.com</td><td><span class="mt mt-0">Tier-1 national</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: k•••</span> · <span>@k•••</span></td></tr>
-<tr><td><b>Tomislav Bezmalinović</b></td><td>heise.de</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span class="lbl">not found</span></td></tr>
-<tr><td><b>Matthew Sparkes</b></td><td>newscientist.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: m•••</span></td></tr>
-<tr><td><b>Brendan Ruberry</b></td><td>semafor.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: b•••</span> · <span>@b•••</span></td></tr>
-<tr><td><b>Clara Moskowitz</b></td><td>scientificamerican.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: c•••</span> · <span>@C•••</span></td></tr>
-<tr><td><b>Robert Hart</b></td><td>theverge.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: t•••</span> · <span>@T•••</span></td></tr>
-<tr><td><b>Matthew S. Smith</b></td><td>spectrum.ieee.org</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: m•••</span> · <span>@M•••</span></td></tr>
-<tr><td><b>Dan Garisto</b></td><td>scientificamerican.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>88</td><td class="rp"><span>LinkedIn: d•••</span> · <span>@d•••</span></td></tr>
-<tr><td><b>Maximilian Schreiner</b></td><td>the-decoder.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>85</td><td class="rp"><span>LinkedIn: m•••</span></td></tr>
-<tr><td><b>José Olivares</b></td><td>theguardian.com</td><td><span class="mt mt-0">Tier-1 national</span></td><td><span class="tag A">A</span></td><td>85</td><td class="rp"><span>LinkedIn: j•••</span> · <span>@j•••</span></td></tr>
-<tr><td><b>Sudhi Sinha</b></td><td>technologyreview.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>85</td><td class="rp"><span>LinkedIn: s•••</span></td></tr>
-<tr><td><b>Lily Hay Newman</b></td><td>wired.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag A">A</span></td><td>85</td><td class="rp"><span>LinkedIn: l•••</span> · <span>@l•••</span></td></tr>
-<tr><td><b>Jesus Rodriguez</b></td><td>thesequence.substack.com</td><td><span class="mt mt-8">Newsletter / blog</span></td><td><span class="tag A">A</span></td><td>85</td><td class="rp"><span>LinkedIn: j•••</span> · <span>@j•••</span></td></tr>
-<tr><td><b>Ana Maria Constantin</b></td><td>thenextweb.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>82</td><td class="rp"><span>LinkedIn: a•••</span></td></tr>
-<tr><td><b>Emily Conover</b></td><td>sciencenews.org</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>82</td><td class="rp"><span>LinkedIn: e•••</span> · <span>@e•••</span></td></tr>
-<tr><td><b>Courtney Gibbons</b></td><td>theconversation.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>82</td><td class="rp"><span>LinkedIn: c•••</span></td></tr>
-<tr><td><b>Jonathan Greene</b></td><td>adjacent.media</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>82</td><td class="rp"><span>LinkedIn: j•••</span></td></tr>
-<tr><td><b>Courtney Gibbons</b></td><td>newstimes.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td>82</td><td class="rp"><span>LinkedIn: c•••</span></td></tr>
-<tr><td><b>Diego Almada Lopez</b></td><td>cryptobriefing.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>88</td><td class="rp"><span>LinkedIn: g•••</span></td></tr>
-<tr><td><b>Kyle Wiggers</b></td><td>huggingface.co</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>88</td><td class="rp"><span>LinkedIn: k•••</span></td></tr>
-<tr><td><b>Sahil Mohan Gupta</b></td><td>gadgetsnow.indiatimes.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>88</td><td class="rp"><span>LinkedIn: s•••</span></td></tr>
-<tr><td><b>Hyewon Moon</b></td><td>dongascience.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>88</td><td class="rp"><span>LinkedIn: h•••</span></td></tr>
-<tr><td><b>Richard MacManus</b></td><td>latent.space</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>88</td><td class="rp"><span>LinkedIn: r•••</span> · <span>@r•••</span></td></tr>
-<tr><td><b>Luca Tremolada</b></td><td>en.ilsole24ore.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>88</td><td class="rp"><span>LinkedIn: l•••</span></td></tr>
-<tr><td><b>Paolo Montemurro</b></td><td>stackoverflow.blog</td><td><span class="mt mt-8">Newsletter / blog</span></td><td><span class="tag B">B</span></td><td>85</td><td class="rp"><span>LinkedIn: p•••</span></td></tr>
-<tr><td><b>Abbas Jaffar Ali</b></td><td>tbreak.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>85</td><td class="rp"><span>LinkedIn: a•••</span> · <span>@a•••</span></td></tr>
-<tr><td><b>Priya Shah</b></td><td>startupwiredaily.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag B">B</span></td><td>84</td><td class="rp"><span>LinkedIn: p•••</span></td></tr>
-<tr><td><b>Simon Yoon</b></td><td>tokenpost.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: s•••</span></td></tr>
-<tr><td><b>Ali Azhar</b></td><td>hpcwire.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: a•••</span></td></tr>
-<tr><td><b>Zak Novak</b></td><td>theplainsignal.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: z•••</span></td></tr>
-<tr><td><b>Hiren Dave</b></td><td>thenextgentechinsider.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: h•••</span> · <span>@h•••</span></td></tr>
-<tr><td><b>Gabriel Nieves Castro</b></td><td>casrai.org</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: g•••</span></td></tr>
-<tr><td><b>Alex Woodie</b></td><td>hpcwire.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: a•••</span> · <span>@a•••</span></td></tr>
-<tr><td><b>Giulio Prisco</b></td><td>magazine.mindplex.ai</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: g•••</span></td></tr>
-<tr><td><b>Adnan Masood</b></td><td>medium.com</td><td><span class="mt mt-8">Newsletter / blog</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: a•••</span> · <span>@a•••</span></td></tr>
-<tr><td><b>Reid Dalton</b></td><td>scienmag.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: r•••</span></td></tr>
-<tr><td><b>Marie-Astrid Langer</b></td><td>nzz.ch</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td>82</td><td class="rp"><span>LinkedIn: m•••</span></td></tr>
-</tbody></table>
+<div class="tw"><table class="media jt"><thead><tr><th>Journalist</th><th>Outlet</th><th>Type</th><th>Tier</th><th>Score</th><th>LinkedIn / X</th></tr></thead><tbody>
+<tr><td><b>Isabella Ward</b></td><td>wired.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag A">A</span></td><td class="n">92</td><td class="rp"><span>LinkedIn: i•••</span></td></tr>
+<tr><td><b>Jacob Aron</b></td><td>newscientist.yesdonations.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td class="n">92</td><td class="rp"><span>LinkedIn: j•••</span></td></tr>
+<tr><td><b>Anil Ananthaswamy</b></td><td>scientificamerican.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td class="n">92</td><td class="rp"><span>LinkedIn: a•••</span> · <span>@a•••</span></td></tr>
+<tr><td><b>Erica Klarreich</b></td><td>quantamagazine.org</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td class="n">92</td><td class="rp"><span>@E•••</span></td></tr>
+<tr><td><b>Aditya Mehta</b></td><td>techcrunch.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag A">A</span></td><td class="n">92</td><td class="rp"><span>LinkedIn: a•••</span> · <span>@a•••</span></td></tr>
+<tr><td><b>Maria Korolov</b></td><td>CIO</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td class="n">91</td><td class="rp"><span>LinkedIn: m•••</span> · <span>@M•••</span></td></tr>
+<tr><td><b>Kaia Glickman</b></td><td>nature.com</td><td><span class="mt mt-4">Health / science</span></td><td><span class="tag A">A</span></td><td class="n">90</td><td class="rp"><span>LinkedIn: k•••</span></td></tr>
+<tr><td><b>Edd Gent</b></td><td>spectrum.ieee.org</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td class="n">90</td><td class="rp"><span>LinkedIn: e•••</span> · <span>@e•••</span></td></tr>
+<tr><td><b>Ellen Wexler</b></td><td>smithsonianmag.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td class="n">90</td><td class="rp"><span>LinkedIn: e•••</span> · <span>@E•••</span></td></tr>
+<tr><td><b>Les Heures Claires</b></td><td>lhc.media</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td class="n">88</td><td class="rp"><span class="lbl">not found</span></td></tr>
+<tr><td><b>Zack Savitsky</b></td><td>science.org</td><td><span class="mt mt-4">Health / science</span></td><td><span class="tag A">A</span></td><td class="n">88</td><td class="rp"><span>LinkedIn: z•••</span></td></tr>
+<tr><td><b>Davide Castelvecchi</b></td><td>nature.com</td><td><span class="mt mt-4">Health / science</span></td><td><span class="tag A">A</span></td><td class="n">88</td><td class="rp"><span>LinkedIn: d•••</span></td></tr>
+<tr><td><b>Karmela Padavic-Callaghan</b></td><td>newscientist.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td class="n">88</td><td class="rp"><span>LinkedIn: k•••</span></td></tr>
+<tr><td><b>Will Knight</b></td><td>wired.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag A">A</span></td><td class="n">88</td><td class="rp"><span>LinkedIn: w•••</span> · <span>@w•••</span></td></tr>
+<tr><td><b>Kyle Orland</b></td><td>arstechnica.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td class="n">88</td><td class="rp"><span>LinkedIn: k•••</span> · <span>@K•••</span></td></tr>
+<tr><td><b>Kenneth Chang</b></td><td>nytimes.com</td><td><span class="mt mt-0">Tier-1 national</span></td><td><span class="tag A">A</span></td><td class="n">88</td><td class="rp"><span>LinkedIn: k•••</span> · <span>@k•••</span></td></tr>
+<tr><td><b>Tomislav Bezmalinović</b></td><td>heise.de</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td class="n">88</td><td class="rp"><span class="lbl">not found</span></td></tr>
+<tr><td><b>Matthew Sparkes</b></td><td>newscientist.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td class="n">88</td><td class="rp"><span>LinkedIn: m•••</span></td></tr>
+<tr><td><b>Brendan Ruberry</b></td><td>semafor.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag A">A</span></td><td class="n">88</td><td class="rp"><span>LinkedIn: b•••</span> · <span>@b•••</span></td></tr>
+<tr><td><b>Clara Moskowitz</b></td><td>scientificamerican.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td class="n">88</td><td class="rp"><span>LinkedIn: c•••</span> · <span>@C•••</span></td></tr>
+<tr><td><b>Robert Hart</b></td><td>theverge.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td class="n">88</td><td class="rp"><span>LinkedIn: t•••</span> · <span>@T•••</span></td></tr>
+<tr><td><b>Matthew S. Smith</b></td><td>spectrum.ieee.org</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td class="n">88</td><td class="rp"><span>LinkedIn: m•••</span> · <span>@M•••</span></td></tr>
+<tr><td><b>Dan Garisto</b></td><td>scientificamerican.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td class="n">88</td><td class="rp"><span>LinkedIn: d•••</span> · <span>@d•••</span></td></tr>
+<tr><td><b>Maximilian Schreiner</b></td><td>the-decoder.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td class="n">85</td><td class="rp"><span>LinkedIn: m•••</span></td></tr>
+<tr><td><b>José Olivares</b></td><td>theguardian.com</td><td><span class="mt mt-0">Tier-1 national</span></td><td><span class="tag A">A</span></td><td class="n">85</td><td class="rp"><span>LinkedIn: j•••</span> · <span>@j•••</span></td></tr>
+<tr><td><b>Sudhi Sinha</b></td><td>technologyreview.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td class="n">85</td><td class="rp"><span>LinkedIn: s•••</span></td></tr>
+<tr><td><b>Lily Hay Newman</b></td><td>wired.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag A">A</span></td><td class="n">85</td><td class="rp"><span>LinkedIn: l•••</span> · <span>@l•••</span></td></tr>
+<tr><td><b>Jesus Rodriguez</b></td><td>thesequence.substack.com</td><td><span class="mt mt-8">Newsletter / blog</span></td><td><span class="tag A">A</span></td><td class="n">85</td><td class="rp"><span>LinkedIn: j•••</span> · <span>@j•••</span></td></tr>
+<tr><td><b>Ana Maria Constantin</b></td><td>thenextweb.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td class="n">82</td><td class="rp"><span>LinkedIn: a•••</span></td></tr>
+<tr><td><b>Emily Conover</b></td><td>sciencenews.org</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td class="n">82</td><td class="rp"><span>LinkedIn: e•••</span> · <span>@e•••</span></td></tr>
+<tr><td><b>Courtney Gibbons</b></td><td>theconversation.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td class="n">82</td><td class="rp"><span>LinkedIn: c•••</span></td></tr>
+<tr><td><b>Jonathan Greene</b></td><td>adjacent.media</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td class="n">82</td><td class="rp"><span>LinkedIn: j•••</span></td></tr>
+<tr><td><b>Courtney Gibbons</b></td><td>newstimes.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag A">A</span></td><td class="n">82</td><td class="rp"><span>LinkedIn: c•••</span></td></tr>
+<tr><td><b>Diego Almada Lopez</b></td><td>cryptobriefing.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td class="n">88</td><td class="rp"><span>LinkedIn: g•••</span></td></tr>
+<tr><td><b>Kyle Wiggers</b></td><td>huggingface.co</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td class="n">88</td><td class="rp"><span>LinkedIn: k•••</span></td></tr>
+<tr><td><b>Sahil Mohan Gupta</b></td><td>gadgetsnow.indiatimes.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td class="n">88</td><td class="rp"><span>LinkedIn: s•••</span></td></tr>
+<tr><td><b>Hyewon Moon</b></td><td>dongascience.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td class="n">88</td><td class="rp"><span>LinkedIn: h•••</span></td></tr>
+<tr><td><b>Richard MacManus</b></td><td>latent.space</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td class="n">88</td><td class="rp"><span>LinkedIn: r•••</span> · <span>@r•••</span></td></tr>
+<tr><td><b>Luca Tremolada</b></td><td>en.ilsole24ore.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td class="n">88</td><td class="rp"><span>LinkedIn: l•••</span></td></tr>
+<tr><td><b>Paolo Montemurro</b></td><td>stackoverflow.blog</td><td><span class="mt mt-8">Newsletter / blog</span></td><td><span class="tag B">B</span></td><td class="n">85</td><td class="rp"><span>LinkedIn: p•••</span></td></tr>
+<tr><td><b>Abbas Jaffar Ali</b></td><td>tbreak.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td class="n">85</td><td class="rp"><span>LinkedIn: a•••</span> · <span>@a•••</span></td></tr>
+<tr><td><b>Priya Shah</b></td><td>startupwiredaily.com</td><td><span class="mt mt-1">Tech</span></td><td><span class="tag B">B</span></td><td class="n">84</td><td class="rp"><span>LinkedIn: p•••</span></td></tr>
+<tr><td><b>Simon Yoon</b></td><td>tokenpost.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td class="n">82</td><td class="rp"><span>LinkedIn: s•••</span></td></tr>
+<tr><td><b>Ali Azhar</b></td><td>hpcwire.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td class="n">82</td><td class="rp"><span>LinkedIn: a•••</span></td></tr>
+<tr><td><b>Zak Novak</b></td><td>theplainsignal.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td class="n">82</td><td class="rp"><span>LinkedIn: z•••</span></td></tr>
+<tr><td><b>Hiren Dave</b></td><td>thenextgentechinsider.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td class="n">82</td><td class="rp"><span>LinkedIn: h•••</span> · <span>@h•••</span></td></tr>
+<tr><td><b>Gabriel Nieves Castro</b></td><td>casrai.org</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td class="n">82</td><td class="rp"><span>LinkedIn: g•••</span></td></tr>
+<tr><td><b>Alex Woodie</b></td><td>hpcwire.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td class="n">82</td><td class="rp"><span>LinkedIn: a•••</span> · <span>@a•••</span></td></tr>
+<tr><td><b>Giulio Prisco</b></td><td>magazine.mindplex.ai</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td class="n">82</td><td class="rp"><span>LinkedIn: g•••</span></td></tr>
+<tr><td><b>Adnan Masood</b></td><td>medium.com</td><td><span class="mt mt-8">Newsletter / blog</span></td><td><span class="tag B">B</span></td><td class="n">82</td><td class="rp"><span>LinkedIn: a•••</span> · <span>@a•••</span></td></tr>
+<tr><td><b>Reid Dalton</b></td><td>scienmag.com</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td class="n">82</td><td class="rp"><span>LinkedIn: r•••</span></td></tr>
+<tr><td><b>Marie-Astrid Langer</b></td><td>nzz.ch</td><td><span class="mt mt-9">Other</span></td><td><span class="tag B">B</span></td><td class="n">82</td><td class="rp"><span>LinkedIn: m•••</span></td></tr>
+</tbody></table></div>
 <div class="sec">Tier A · pitch first · 33</div>
 <div class="card A">
 <div class="nm">Isabella Ward<span class="tag A">[A]</span></div>
